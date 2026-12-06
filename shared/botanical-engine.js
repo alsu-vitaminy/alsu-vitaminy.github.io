@@ -434,28 +434,6 @@
         openCart();
         return;
       }
-      var maxOpen = e.target.closest("[data-open-max]");
-      if (maxOpen) {
-        S.copyOrPrompt("Здравствуйте, Алсу! Хочу задать вопрос по витаминам из каталога.", {
-          title: "Написать в MAX (+7 937 528-07-89)",
-          hint: "Скопируйте текст или номер +7 937 528-07-89 и откройте MAX:",
-          openUrl: S.getMaxUrl(),
-          openLabel: "Открыть MAX",
-          onCopied: function () { toast("Текст скопирован! Откройте чат с +7 937 528-07-89 в MAX"); }
-        });
-        return;
-      }
-      var maxCopy = e.target.closest("[data-copy-max]");
-      if (maxCopy) {
-        S.copyOrPrompt("+7 937 528-07-89", {
-          title: "Номер Алсу для MAX",
-          hint: "Скопируйте номер телефона для сообщения в MAX:",
-          openUrl: S.getMaxUrl(),
-          openLabel: "Открыть MAX",
-          onCopied: function () { toast("Номер +7 937 528-07-89 скопирован для MAX"); }
-        });
-        return;
-      }
       var cl = e.target.closest("[data-close]");
       if (cl) {
         var target = document.getElementById(cl.getAttribute("data-close"));

@@ -297,7 +297,7 @@
   </main>
 
   <footer class="wrap">
-    Алсу · Витамины и БАДы · Telegram @budem_zdorovimy · MAX и WhatsApp: +7 937 528-07-89 · БАД не является лекарством.
+    Алсу · Витамины и БАДы · Telegram и WhatsApp: +7 937 528-07-89 · БАД не является лекарством.
   </footer>
 
   <div class="ov" id="detailOv"><div class="dlg" id="detailDlg"></div></div>
@@ -414,7 +414,7 @@
         var sum = S.getCartSummary();
         var box = document.getElementById("cartDlg");
         if (!sum.items.length) {
-          box.innerHTML = '<div class="dlg-head"><strong>Ваш набор пока пуст</strong><button type="button" class="x" data-close="cartOv">×</button></div><p style="color:var(--ink-soft);">Отметьте нужные витамины — сформируется готовый список для Telegram, MAX или WhatsApp.</p>';
+          box.innerHTML = '<div class="dlg-head"><strong>Ваш набор пока пуст</strong><button type="button" class="x" data-close="cartOv">×</button></div><p style="color:var(--ink-soft);">Отметьте нужные витамины — сформируется готовый список для Telegram или WhatsApp.</p>';
           return;
         }
         var txt = S.buildOrderText(sum.items);
@@ -430,22 +430,14 @@
           }).join("") +
           '<div style="display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin:12px 0;"><span>Итого</span><span>' + esc(sum.totalFormatted) + '</span></div>' +
           '<button type="button" class="ch-btn" style="background:#229ED9;" id="tgBtn">Скопировать набор и открыть Telegram</button>' +
-          '<button type="button" class="ch-btn" style="background:#5B46F6;" id="maxBtn">Скопировать набор для MAX (+7 937 528-07-89)</button>' +
           '<a class="ch-btn" style="background:#166B5A;" href="' + esc(S.getWhatsAppOrderUrl(txt)) + '" target="_blank" rel="noopener">Отправить в WhatsApp</a>';
         document.getElementById("tgBtn").onclick = function () {
           S.copyOrPrompt(txt, {
             title: "Скопируйте набор для Telegram",
-            hint: "Автокопирование недоступно. Скопируйте список ниже и отправьте Алсу в Telegram (@budem_zdorovimy):",
+            hint: "Автокопирование недоступно. Скопируйте список ниже и отправьте Алсу в Telegram (+7 937 528-07-89):",
             openUrl: S.getTelegramUrl(),
             openLabel: "Открыть Telegram Алсу",
             onCopied: function () { toast("Скопировано! Вставьте в Telegram Алсу"); }
-          });
-        };
-        document.getElementById("maxBtn").onclick = function () {
-          S.copyOrPrompt(txt, {
-            title: "Скопируйте набор для MAX",
-            hint: "Автокопирование недоступно. Скопируйте список ниже и отправьте в MAX (+7 937 528-07-89):",
-            onCopied: function () { toast("Набор скопирован для MAX (+7 937 528-07-89)"); }
           });
         };
       }

@@ -1,6 +1,6 @@
 {
   "version": "2026-12-06",
-  "totalCount": 35,
+  "totalCount": 59,
   "storeInfo": {
     "name": "Алсу · Витамины и БАДы",
     "brandShort": "Alsu Wellness",
@@ -12,8 +12,6 @@
     "telegramUrl": "https://t.me/+79375280789",
     "telegramHandle": "+7 937 528-07-89",
     "whatsappUrl": "https://wa.me/79375280789",
-    "maxUrl": "",
-    "maxHint": "MAX по номеру +7 937 528-07-89",
     "hours": "Ежедневно 09:00-22:00",
     "deliveryNote": "В наличии в Казани и под заказ с доставкой",
     "categories": [
@@ -495,8 +493,8 @@
       "country": "",
       "pack": "",
       "form": "таблетки",
-      "price": 1500,
-      "priceLabel": "1 500,00 ₽",
+      "price": 1400,
+      "priceLabel": "1 400 ₽",
       "categories": [
         "kids",
         "magnesium"
@@ -506,8 +504,8 @@
       "goals": [
         "kids"
       ],
-      "shortDesc": "Кальций с магнием для детей от California Gold Nutrition 🌷\nЖевательные таблетки с ванильным вкусом.\nСостав на порцию из 2 таблеток:\n• Кальций - 250 мг.\n• Магний - 50 мг.\nБез глютена, искусственных красителей и консервантов.\nДля детей от 3 лет. В упаковке 90 вегетарианских жевательных таблеток.\nЦена 1500 рублей.",
-      "fullText": "Кальций с магнием для детей от California Gold Nutrition 🌷\nЖевательные таблетки с ванильным вкусом.\nСостав на порцию из 2 таблеток:\n• Кальций - 250 мг.\n• Магний - 50 мг.\nБез глютена, искусственных красителей и консервантов.\nДля детей от 3 лет. В упаковке 90 вегетарианских жевательных таблеток.\nЦена 1500 рублей.",
+      "shortDesc": "Кальций с магнием для детей от California Gold Nutrition 🌷\nЖевательные вкусные таблетки с ванильным вкусом.\nСостав на порцию из 2 таблеток:\n• Кальций - 250 мг.\n• Магний - 50 мг.\nБез глютена, искусственных красителей и консервантов.\nДля детей от 3 лет. В упаковке 90 вегетарианских жевательных таблеток.\nЦена 1 400 рублей.",
+      "fullText": "Кальций с магнием для детей от California Gold Nutrition 🌷\nЖевательные вкусные таблетки с ванильным вкусом.\nСостав на порцию из 2 таблеток:\n• Кальций - 250 мг.\n• Магний - 50 мг.\nБез глютена, искусственных красителей и консервантов.\nДля детей от 3 лет. В упаковке 90 вегетарианских жевательных таблеток.\nЦена 1 400 рублей.",
       "composition": [],
       "image": "assets/products/cgn-kids-calcium-magnesium.jpg",
       "isHit": false,
@@ -1027,10 +1025,10 @@
       "title": "Железо Hema-Plex NaturesPlus",
       "brand": "NaturesPlus",
       "country": "США",
-      "pack": "30 таблеток",
+      "pack": "30 табл. / 60 капсул",
       "form": "таблетки",
       "price": 1700,
-      "priceLabel": "1 700 ₽",
+      "priceLabel": "от 1 700 ₽",
       "categories": [
         "women",
         "magnesium"
@@ -1041,14 +1039,14 @@
         "energy",
         "beauty"
       ],
-      "shortDesc": "Железо Hema-Plex от NaturesPlus 🍀\nКомплекс с железом и дополнительными питательными веществами в таблетках с постепенным высвобождением.\nВ упаковке 30 таблеток. Производство - США.\nЦена 1 700 ₽.",
+      "shortDesc": "Железо Хемаплекс с кофакторами для усвоения.\nЛегендарное железо 👍🏻\nСамые лучшие отзывы. Быстро поднимает ферритин и гемоглобин.\n\n🌿 30 таблеток - 1 700 ₽\n🌿 60 мягких капсул - 1 900 ₽",
       "composition": [
         "Комплекс железа с питательными кофакторами",
         "Таблетки с постепенным высвобождением",
         "30 таблеток в упаковке",
         "Производство - США"
       ],
-      "fullText": "Железо Hema-Plex от NaturesPlus 🍀\nКомплекс с железом и дополнительными питательными веществами в таблетках с постепенным высвобождением.\nВ упаковке 30 таблеток. Производство - США.\nЦена 1 700 ₽.",
+      "fullText": "Железо Хемаплекс с кофакторами для усвоения.\nЛегендарное железо 👍🏻\nСамые лучшие отзывы. Быстро поднимает ферритин и гемоглобин.\n\n🌿 30 таблеток - 1 700 ₽\n🌿 60 мягких капсул - 1 900 ₽",
       "image": "assets/products/naturesplus-hema-plex-30.jpg",
       "isHit": false,
       "isNew": false,
@@ -1085,6 +1083,674 @@
       "isNew": false,
       "badge": "",
       "num": 35
+    },
+    {
+      "id": "solaray-vitamin-b-complex-50",
+      "title": "Витамины группы B Solaray · 50 капсул",
+      "brand": "Solaray",
+      "country": "США",
+      "pack": "50 капсул",
+      "form": "капсулы",
+      "price": 1480,
+      "priceLabel": "1 480 ₽",
+      "categories": [
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "energy",
+        "calm"
+      ],
+      "shortDesc": "Витамины группы B от фирмы Solaray (Vitamin B-Complex 50).\nВысокое качество. В баночке 50 вегетарианских капсул.\nЦена 1 480 ₽.",
+      "fullText": "Витамины группы B от фирмы Solaray (Vitamin B-Complex 50).\nВысокое качество. В баночке 50 вегетарианских капсул.\nЦена 1 480 ₽.",
+      "composition": [],
+      "image": "assets/products/solaray-vitamin-b-complex-50.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 36
+    },
+    {
+      "id": "kal-kids-zinc-elderberry-90",
+      "title": "Детский цинк с чёрной бузиной KAL · 90 таблеток",
+      "brand": "KAL",
+      "country": "США",
+      "pack": "90 таблеток",
+      "form": "таблетки",
+      "price": 1480,
+      "priceLabel": "1 480 ₽",
+      "categories": [
+        "kids",
+        "vitamins",
+        "magnesium"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "immunity"
+      ],
+      "shortDesc": "Детский цинк с чёрной бузиной KAL Dinosaurs.\nБыстрорастворимые таблетки с ягодным вкусом.\nВ баночке 90 шт.\nЦена 1 480 ₽.",
+      "fullText": "Детский цинк с чёрной бузиной KAL Dinosaurs.\nБыстрорастворимые таблетки с ягодным вкусом.\nВ баночке 90 шт.\nЦена 1 480 ₽.",
+      "composition": [],
+      "image": "assets/products/kal-kids-zinc-elderberry-90.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 37
+    },
+    {
+      "id": "kal-kids-magnesium-gummies-60",
+      "title": "Магний для детей KAL · 60 мармеладок",
+      "brand": "KAL",
+      "country": "США",
+      "pack": "60 мармеладок",
+      "form": "мармеладки",
+      "price": null,
+      "priceLabel": "По запросу",
+      "categories": [
+        "kids",
+        "magnesium"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "calm"
+      ],
+      "shortDesc": "Магний для детей KAL в форме жевательных мармеладок с апельсиновым вкусом.\nВ баночке 60 мармеладок.\nАктуальную цену уточню в сообщении.",
+      "fullText": "Магний для детей KAL в форме жевательных мармеладок с апельсиновым вкусом.\nВ баночке 60 мармеладок.\nАктуальную цену уточню в сообщении.",
+      "composition": [],
+      "image": "assets/products/kal-kids-magnesium-gummies-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 38
+    },
+    {
+      "id": "life-extension-bioactive-b-complex-60",
+      "title": "Витамины группы B Life Extension · 60 капсул",
+      "brand": "Life Extension",
+      "country": "США",
+      "pack": "60 капсул",
+      "form": "капсулы",
+      "price": 1500,
+      "priceLabel": "1 500 ₽",
+      "categories": [
+        "vitamins",
+        "women"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "energy",
+        "calm"
+      ],
+      "shortDesc": "Витамины группы B от Life Extension (BioActive Complete B-Complex).\nСамый популярный комплекс витаминов группы B на сайте iHerb.\nМетильные формы витаминов ‼️\nВ баночке 60 вегетарианских капсул.\nЦена 1 500 ₽.",
+      "fullText": "Витамины группы B от Life Extension (BioActive Complete B-Complex).\nСамый популярный комплекс витаминов группы B на сайте iHerb.\nМетильные формы витаминов ‼️\nВ баночке 60 вегетарианских капсул.\nЦена 1 500 ₽.",
+      "composition": [],
+      "image": "assets/products/life-extension-bioactive-b-complex-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 39
+    },
+    {
+      "id": "solaray-vitamin-c-bioflavonoids-100",
+      "title": "Витамин C с биофлавоноидами Solaray · 100 капсул",
+      "brand": "Solaray",
+      "country": "США",
+      "pack": "100 капсул",
+      "form": "капсулы",
+      "price": 1500,
+      "priceLabel": "1 500 ₽",
+      "categories": [
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "immunity",
+        "beauty"
+      ],
+      "shortDesc": "Витамин C с биофлавоноидами (1:1 Ratio) от Solaray.\nВ составе витамин C, рутин, гесперидин.\nВ баночке 100 вегетарианских капсул.\nЦена 1 500 ₽.",
+      "fullText": "Витамин C с биофлавоноидами (1:1 Ratio) от Solaray.\nВ составе витамин C, рутин, гесперидин.\nВ баночке 100 вегетарианских капсул.\nЦена 1 500 ₽.",
+      "composition": [],
+      "image": "assets/products/solaray-vitamin-c-bioflavonoids-100.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 40
+    },
+    {
+      "id": "natural-factors-magnesium-citrate-powder",
+      "title": "Магний цитрат в порошке Natural Factors · 250 г",
+      "brand": "Natural Factors",
+      "country": "Канада",
+      "pack": "Порошок · 250 г",
+      "form": "порошок",
+      "price": 2500,
+      "priceLabel": "2 500 ₽",
+      "categories": [
+        "magnesium",
+        "kids"
+      ],
+      "mainSection": "adults",
+      "audience": "family",
+      "goals": [
+        "calm",
+        "kids"
+      ],
+      "shortDesc": "Магний цитрат в порошке Stress-Relax от Natural Factors!\nСо вкусом ягод, без добавленного сахара.\nПодходит для детей и для взрослых.\nВ баночке 250 г (75-100 порций).\nЦена 2 500 ₽.",
+      "fullText": "Магний цитрат в порошке Stress-Relax от Natural Factors!\nСо вкусом ягод, без добавленного сахара.\nПодходит для детей и для взрослых.\nВ баночке 250 г (75-100 порций).\nЦена 2 500 ₽.",
+      "composition": [],
+      "image": "assets/products/natural-factors-magnesium-citrate-powder.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 41
+    },
+    {
+      "id": "cgn-kids-immune-blend-90",
+      "title": "Иммунная поддержка для детей California Gold · 90 таблеток",
+      "brand": "California Gold Nutrition",
+      "country": "США",
+      "pack": "90 таблеток",
+      "form": "таблетки",
+      "price": 1600,
+      "priceLabel": "1 600 ₽",
+      "categories": [
+        "kids",
+        "vitamins"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "immunity"
+      ],
+      "shortDesc": "Иммунная поддержка для детей California Gold Nutrition Kids Immune Blend.\nВкус тропических ягод.\n90 жевательных таблеток.\nЦена 1 600 ₽.",
+      "fullText": "Иммунная поддержка для детей California Gold Nutrition Kids Immune Blend.\nВкус тропических ягод.\n90 жевательных таблеток.\nЦена 1 600 ₽.",
+      "composition": [],
+      "image": "assets/products/cgn-kids-immune-blend-90.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 42
+    },
+    {
+      "id": "solaray-kids-vitamins-minerals-60",
+      "title": "Витамины и минералы для детей Solaray · 60 таблеток",
+      "brand": "Solaray",
+      "country": "США",
+      "pack": "60 таблеток",
+      "form": "таблетки",
+      "price": 1490,
+      "priceLabel": "1 490 ₽",
+      "categories": [
+        "kids",
+        "vitamins"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "immunity"
+      ],
+      "shortDesc": "Витамины и минералы для детей от Solaray.\n60 жевательных таблеток со вкусом натуральной вишни 🍒\nЦена 1 490 ₽.",
+      "fullText": "Витамины и минералы для детей от Solaray.\n60 жевательных таблеток со вкусом натуральной вишни 🍒\nЦена 1 490 ₽.",
+      "composition": [],
+      "image": "assets/products/solaray-kids-vitamins-minerals-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 43
+    },
+    {
+      "id": "yumvs-multi-for-teens-60",
+      "title": "Мультивитамины для подростков YumVs · 60 мармеладок",
+      "brand": "YumVs",
+      "country": "США",
+      "pack": "60 мармеладок",
+      "form": "мармеладки",
+      "price": 1900,
+      "priceLabel": "1 900 ₽",
+      "categories": [
+        "kids",
+        "vitamins"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "energy",
+        "immunity"
+      ],
+      "shortDesc": "Мультивитамины для подростков YumVs Multi For Teens ‼️\nКак редко бывают витамины именно для подростков. То для малышей, то для взрослых. А эти как раз для поддержки подростков в период активного роста 👍🏻\nС биотином и антиоксидантами, вкус малины, 60 мармеладок.\nЦена 1 900 ₽.",
+      "fullText": "Мультивитамины для подростков YumVs Multi For Teens ‼️\nКак редко бывают витамины именно для подростков. То для малышей, то для взрослых. А эти как раз для поддержки подростков в период активного роста 👍🏻\nС биотином и антиоксидантами, вкус малины, 60 мармеладок.\nЦена 1 900 ₽.",
+      "composition": [],
+      "image": "assets/products/yumvs-multi-for-teens-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 44
+    },
+    {
+      "id": "kal-enhanced-energy-teen-60",
+      "title": "Мультивитамины для подростков KAL Teen · 60 таблеток",
+      "brand": "KAL",
+      "country": "США",
+      "pack": "60 таблеток",
+      "form": "таблетки",
+      "price": 2490,
+      "priceLabel": "2 490 ₽",
+      "categories": [
+        "kids",
+        "vitamins"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "energy",
+        "immunity"
+      ],
+      "shortDesc": "Мультивитамины для подростков KAL Enhanced Energy Whole Food Teen.\n24 основных витамина и минерала, 60 вегетарианских таблеток.\nЦена 2 490 ₽.",
+      "fullText": "Мультивитамины для подростков KAL Enhanced Energy Whole Food Teen.\n24 основных витамина и минерала, 60 вегетарианских таблеток.\nЦена 2 490 ₽.",
+      "composition": [],
+      "image": "assets/products/kal-enhanced-energy-teen-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 45
+    },
+    {
+      "id": "now-kids-dha-fish-oil-60",
+      "title": "Рыбий жир для детей NOW Kids DHA · 60 капсул",
+      "brand": "NOW Foods",
+      "country": "США",
+      "pack": "60 капсул",
+      "form": "капсулы",
+      "price": 1800,
+      "priceLabel": "1 800 ₽",
+      "categories": [
+        "kids",
+        "omega"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "energy"
+      ],
+      "shortDesc": "Рыбий жир для детей NOW Kids DHA со вкусом фруктов.\n100 мг DHA, 60 жевательных капсул в форме рыбок.\nЦена 1 800 ₽.",
+      "fullText": "Рыбий жир для детей NOW Kids DHA со вкусом фруктов.\n100 мг DHA, 60 жевательных капсул в форме рыбок.\nЦена 1 800 ₽.",
+      "composition": [],
+      "image": "assets/products/now-kids-dha-fish-oil-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 46
+    },
+    {
+      "id": "cgn-kids-omega3-strawberry-60",
+      "title": "Омега-3 для детей California Gold · 60 капсул",
+      "brand": "California Gold Nutrition",
+      "country": "США",
+      "pack": "60 капсул",
+      "form": "капсулы",
+      "price": 1800,
+      "priceLabel": "1 800 ₽",
+      "categories": [
+        "kids",
+        "omega"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "energy"
+      ],
+      "shortDesc": "Омега-3 для детей с клубничным вкусом от California Gold Nutrition.\n330 мг Омега-3 (EPA 165 мг / DHA 110 мг).\n60 маленьких мягких капсул.\nЦена 1 800 ₽.",
+      "fullText": "Омега-3 для детей с клубничным вкусом от California Gold Nutrition.\n330 мг Омега-3 (EPA 165 мг / DHA 110 мг).\n60 маленьких мягких капсул.\nЦена 1 800 ₽.",
+      "composition": [],
+      "image": "assets/products/cgn-kids-omega3-strawberry-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 47
+    },
+    {
+      "id": "carlson-kids-chewable-dha-60",
+      "title": "Омега-3 для детей Carlson DHA · 60 капсул",
+      "brand": "Carlson",
+      "country": "США",
+      "pack": "60 капсул",
+      "form": "капсулы",
+      "price": 1590,
+      "priceLabel": "1 590 ₽",
+      "categories": [
+        "kids",
+        "omega"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "energy"
+      ],
+      "shortDesc": "Омега-3 для детей от фирмы Carlson (Kid's Chewable DHA, 100 мг DHA).\n60 мягких капсул с апельсиновым вкусом.\nЦена 1 590 ₽.",
+      "fullText": "Омега-3 для детей от фирмы Carlson (Kid's Chewable DHA, 100 мг DHA).\n60 мягких капсул с апельсиновым вкусом.\nЦена 1 590 ₽.",
+      "composition": [],
+      "image": "assets/products/carlson-kids-chewable-dha-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 48
+    },
+    {
+      "id": "enzymedica-kids-digest-90",
+      "title": "Детские пищеварительные ферменты Enzymedica · 90 таблеток",
+      "brand": "Enzymedica",
+      "country": "США",
+      "pack": "90 таблеток",
+      "form": "таблетки",
+      "price": 2800,
+      "priceLabel": "2 800 ₽",
+      "categories": [
+        "kids",
+        "detox"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "digestion"
+      ],
+      "shortDesc": "Детские пищеварительные ферменты Enzymedica Kids Digest.\nЖевательные таблетки без сахара со вкусом фруктового пунша.\n90 таблеток.\nЦена 2 800 ₽.",
+      "fullText": "Детские пищеварительные ферменты Enzymedica Kids Digest.\nЖевательные таблетки без сахара со вкусом фруктового пунша.\n90 таблеток.\nЦена 2 800 ₽.",
+      "composition": [],
+      "image": "assets/products/enzymedica-kids-digest-90.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 49
+    },
+    {
+      "id": "carlson-kids-vitamin-c-60",
+      "title": "Детский витамин C Carlson · 60 таблеток",
+      "brand": "Carlson",
+      "country": "США",
+      "pack": "60 таблеток",
+      "form": "таблетки",
+      "price": 1500,
+      "priceLabel": "1 500 ₽",
+      "categories": [
+        "kids",
+        "vitamins"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "immunity"
+      ],
+      "shortDesc": "Детский витамин C от Carlson (250 мг).\n60 жевательных таблеток с натуральным вкусом мандарина.\nЦена 1 500 ₽.",
+      "fullText": "Детский витамин C от Carlson (250 мг).\n60 жевательных таблеток с натуральным вкусом мандарина.\nЦена 1 500 ₽.",
+      "composition": [],
+      "image": "assets/products/carlson-kids-vitamin-c-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 50
+    },
+    {
+      "id": "carlson-chewable-iron-27mg-30",
+      "title": "Жевательное железо Carlson 27 мг · 30 таблеток",
+      "brand": "Carlson",
+      "country": "США",
+      "pack": "30 таблеток",
+      "form": "таблетки",
+      "price": 1200,
+      "priceLabel": "1 200 ₽",
+      "categories": [
+        "kids",
+        "magnesium"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "energy"
+      ],
+      "shortDesc": "Легкоусвояемое железо для детей Carlson с натуральным вкусом винограда.\nДозировка 27 мг. 30 жевательных таблеток.\nЦена 1 200 ₽.",
+      "fullText": "Легкоусвояемое железо для детей Carlson с натуральным вкусом винограда.\nДозировка 27 мг. 30 жевательных таблеток.\nЦена 1 200 ₽.",
+      "composition": [],
+      "image": "assets/products/carlson-chewable-iron-27mg-30.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 51
+    },
+    {
+      "id": "carlson-kids-iron-15mg-30",
+      "title": "Детское железо Carlson 15 мг · 30 таблеток",
+      "brand": "Carlson",
+      "country": "США",
+      "pack": "30 таблеток",
+      "form": "таблетки",
+      "price": 1100,
+      "priceLabel": "1 100 ₽",
+      "categories": [
+        "kids",
+        "magnesium"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "energy"
+      ],
+      "shortDesc": "Легкоусвояемое детское железо Carlson с натуральным клубнично-ягодным вкусом.\nДозировка 15 мг. 30 жевательных таблеток.\nЦена 1 100 ₽.",
+      "fullText": "Легкоусвояемое детское железо Carlson с натуральным клубнично-ягодным вкусом.\nДозировка 15 мг. 30 жевательных таблеток.\nЦена 1 100 ₽.",
+      "composition": [],
+      "image": "assets/products/carlson-kids-iron-15mg-30.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 52
+    },
+    {
+      "id": "now-inositol-500mg-100",
+      "title": "Инозитол NOW 500 мг · 100 капсул",
+      "brand": "NOW Foods",
+      "country": "США",
+      "pack": "100 капсул",
+      "form": "капсулы",
+      "price": 1800,
+      "priceLabel": "1 800 ₽",
+      "categories": [
+        "women"
+      ],
+      "mainSection": "adults",
+      "audience": "women",
+      "goals": [
+        "beauty",
+        "calm"
+      ],
+      "shortDesc": "Инозитол NOW (форма мио-инозитол).\nДозировка 500 мг, 100 растительных капсул.\nЦена 1 800 ₽.",
+      "fullText": "Инозитол NOW (форма мио-инозитол).\nДозировка 500 мг, 100 растительных капсул.\nЦена 1 800 ₽.",
+      "composition": [],
+      "image": "assets/products/now-inositol-500mg-100.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 53
+    },
+    {
+      "id": "kal-melatonin-1mg-120",
+      "title": "Мелатонин KAL 1 мг · 120 таблеток",
+      "brand": "KAL",
+      "country": "США",
+      "pack": "120 таблеток",
+      "form": "таблетки",
+      "price": 1300,
+      "priceLabel": "1 300 ₽",
+      "categories": [
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "calm"
+      ],
+      "shortDesc": "Мелатонин KAL в дозировке 1 мг.\nПоддержка здорового цикла сна. В баночке 120 таблеток.\nЦена 1 300 ₽.",
+      "fullText": "Мелатонин KAL в дозировке 1 мг.\nПоддержка здорового цикла сна. В баночке 120 таблеток.\nЦена 1 300 ₽.",
+      "composition": [],
+      "image": "assets/products/kal-melatonin-1mg-120.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 54
+    },
+    {
+      "id": "solaray-folic-acid-800-100",
+      "title": "Фолиевая кислота Solaray 800 мкг · 100 капсул",
+      "brand": "Solaray",
+      "country": "США",
+      "pack": "100 капсул",
+      "form": "капсулы",
+      "price": 1400,
+      "priceLabel": "1 400 ₽",
+      "categories": [
+        "women",
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "women",
+      "goals": [
+        "beauty",
+        "energy"
+      ],
+      "shortDesc": "Фолиевая кислота Solaray, дозировка 800 мкг DFE (470 мкг).\n100 вегетарианских капсул.\nЦена 1 400 ₽.",
+      "fullText": "Фолиевая кислота Solaray, дозировка 800 мкг DFE (470 мкг).\n100 вегетарианских капсул.\nЦена 1 400 ₽.",
+      "composition": [],
+      "image": "assets/products/solaray-folic-acid-800-100.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 55
+    },
+    {
+      "id": "jarrow-methyl-folate-400-60",
+      "title": "Метилфолат Jarrow 400 мкг · 60 капсул",
+      "brand": "Jarrow Formulas",
+      "country": "США",
+      "pack": "60 капсул",
+      "form": "капсулы",
+      "price": 1700,
+      "priceLabel": "1 700 ₽",
+      "categories": [
+        "women",
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "women",
+      "goals": [
+        "beauty",
+        "energy"
+      ],
+      "shortDesc": "Метилфолат от фирмы Jarrow Formulas - биоактивная форма фолата.\nДозировка 400 мкг, 60 вегетарианских капсул.\nЦена 1 700 ₽.",
+      "fullText": "Метилфолат от фирмы Jarrow Formulas - биоактивная форма фолата.\nДозировка 400 мкг, 60 вегетарианских капсул.\nЦена 1 700 ₽.",
+      "composition": [],
+      "image": "assets/products/jarrow-methyl-folate-400-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 56
+    },
+    {
+      "id": "source-naturals-megafolinic-800-120",
+      "title": "Фолиновая кислота Source Naturals 800 мкг · 120 таблеток",
+      "brand": "Source Naturals",
+      "country": "США",
+      "pack": "120 таблеток",
+      "form": "таблетки",
+      "price": 2190,
+      "priceLabel": "2 190 ₽",
+      "categories": [
+        "women",
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "women",
+      "goals": [
+        "beauty",
+        "energy"
+      ],
+      "shortDesc": "Фолиновая кислота Source Naturals MegaFolinic - биоактивная форма фолиевой кислоты.\nДозировка 800 мкг, 120 таблеток.\nЦена 2 190 ₽.",
+      "fullText": "Фолиновая кислота Source Naturals MegaFolinic - биоактивная форма фолиевой кислоты.\nДозировка 800 мкг, 120 таблеток.\nЦена 2 190 ₽.",
+      "composition": [],
+      "image": "assets/products/source-naturals-megafolinic-800-120.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 57
+    },
+    {
+      "id": "nordic-naturals-kids-omega-30",
+      "title": "Омега-3 для детей Nordic Naturals · 30 капсул",
+      "brand": "Nordic Naturals",
+      "country": "США",
+      "pack": "30 капсул",
+      "form": "капсулы",
+      "price": 1500,
+      "priceLabel": "1 500 ₽",
+      "categories": [
+        "kids",
+        "omega"
+      ],
+      "mainSection": "kids",
+      "audience": "kids",
+      "goals": [
+        "kids",
+        "energy"
+      ],
+      "shortDesc": "Омега-3 кислоты для детей Nordic Naturals Daily Omega с натуральным клубнично-ягодным вкусом.\n30 мягких капсул.\nЦена 1 500 ₽.",
+      "fullText": "Омега-3 кислоты для детей Nordic Naturals Daily Omega с натуральным клубнично-ягодным вкусом.\n30 мягких капсул.\nЦена 1 500 ₽.",
+      "composition": [],
+      "image": "assets/products/nordic-naturals-kids-omega-30.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 58
+    },
+    {
+      "id": "now-melatonin-3mg-60",
+      "title": "Мелатонин NOW 3 мг · 60 капсул",
+      "brand": "NOW Foods",
+      "country": "США",
+      "pack": "60 капсул",
+      "form": "капсулы",
+      "price": 1099,
+      "priceLabel": "1 099 ₽",
+      "categories": [
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "calm"
+      ],
+      "shortDesc": "Мелатонин NOW для быстрого засыпания.\nДозировка 3 мг, 60 растительных капсул.\nЦена 1 099 ₽.",
+      "fullText": "Мелатонин NOW для быстрого засыпания.\nДозировка 3 мг, 60 растительных капсул.\nЦена 1 099 ₽.",
+      "composition": [],
+      "image": "assets/products/now-melatonin-3mg-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 59
     }
   ]
 }

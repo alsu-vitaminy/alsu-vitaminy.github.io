@@ -461,7 +461,7 @@
   <div class="trust-strip">
     <span>Оригинальные витамины из Турции, США и Канады</span> ·
     <span>Реальные фото упаковок и состав с этикетки</span> ·
-    <span>Заказ в Telegram, MAX и WhatsApp</span>
+    <span>Заказ в Telegram и WhatsApp</span>
   </div>
 
   <header class="site-header">
@@ -491,7 +491,7 @@
         <div class="eyebrow">01 · Скандинавская чистота и прозрачность</div>
         <h1>Витамины с понятным составом для женщин и всей семьи</h1>
         <p class="hero-lead">
-          Полный каталог Алсу без ограничений модерации: все позиции с реальными фотографиями упаковок, формами веществ и ценами. Выбирайте спокойно и отправляйте список в Telegram, MAX или WhatsApp.
+          Полный каталог Алсу без ограничений модерации: все позиции с реальными фотографиями упаковок, формами веществ и ценами. Выбирайте спокойно и отправляйте список в Telegram или WhatsApp.
         </p>
         <div class="hero-ctas">
           <a href="#catalog" class="btn">Смотреть каталог</a>
@@ -508,7 +508,7 @@
           <div class="metric-lbl">Турция, США и Канада — проверенные производители</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-val">TG / MAX / WA</div>
+          <div class="metric-val">TG / WA</div>
           <div class="metric-lbl">Удобное оформление заказа в любом мессенджере</div>
         </div>
         <div class="metric-cell">
@@ -538,7 +538,7 @@
       <span class="std-num">03</span>
       <div>
         <h3>Один список для любого мессенджера</h3>
-        <p>Соберите корзину здесь и отправьте готовый заказ Алсу в Telegram, MAX или WhatsApp.</p>
+        <p>Соберите корзину здесь и отправьте готовый заказ Алсу в Telegram или WhatsApp.</p>
       </div>
     </div>
   </section>
@@ -579,8 +579,7 @@
           </div>
         </div>
         <div class="footer-links">
-          <a class="icon-btn" href="https://t.me/budem_zdorovimy" target="_blank" rel="noopener">Telegram @budem_zdorovimy</a>
-          <button type="button" class="icon-btn" id="copyMaxPhoneBtn">MAX: +7 937 528-07-89</button>
+          <a class="icon-btn" href="https://t.me/+79375280789" target="_blank" rel="noopener">Telegram</a>
           <a class="icon-btn" href="https://wa.me/79375280789" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
@@ -759,8 +758,8 @@
         document.getElementById("detailCopyBtn").onclick = function () {
           S.copyOrPrompt("Здравствуйте, Алсу! Подскажите наличие и детали по товару: " + p.title + " (" + p.brand + ", " + p.pack + ").", {
             title: "Скопируйте вопрос для Алсу",
-            hint: "Скопируйте текст ниже и вставьте его в Telegram или MAX (+7 937 528-07-89):",
-            onCopied: function () { showToast("Текст вопроса скопирован — можно вставить в MAX или Telegram"); }
+            hint: "Скопируйте текст ниже и вставьте его в Telegram или WhatsApp (+7 937 528-07-89):",
+            onCopied: function () { showToast("Текст вопроса скопирован — можно вставить в Telegram или WhatsApp"); }
           });
         };
         document.getElementById("detailOverlay").classList.add("is-open");
@@ -771,7 +770,7 @@
         var $body = document.getElementById("cartBody");
         var $foot = document.getElementById("cartFoot");
         if (!sum.items.length) {
-          $body.innerHTML = '<div class="empty-state"><h3>Список заказа пока пуст</h3><p style="color:var(--ink-soft);">Добавьте нужные баночки из каталога, а затем отправьте готовый список Алсу в Telegram, MAX или WhatsApp.</p></div>';
+          $body.innerHTML = '<div class="empty-state"><h3>Список заказа пока пуст</h3><p style="color:var(--ink-soft);">Добавьте нужные баночки из каталога, а затем отправьте готовый список Алсу в Telegram или WhatsApp.</p></div>';
           $foot.innerHTML = '<button type="button" class="btn btn-ghost" data-close="cartOverlay">Вернуться в каталог</button>';
           return;
         }
@@ -808,7 +807,6 @@
           '</div>' +
           '<div class="msg-channels">' +
             '<button type="button" class="ch-btn ch-tg" id="sendTgBtn">Скопировать заказ и открыть Telegram</button>' +
-            '<button type="button" class="ch-btn ch-max" id="sendMaxBtn">Скопировать заказ для MAX (+7 937 528-07-89)</button>' +
             '<a class="ch-btn ch-wa" id="sendWaBtn" target="_blank" rel="noopener">Отправить готовый список в WhatsApp</a>' +
           '</div>' +
           '<button type="button" class="btn-sm btn-sm-outline" id="clearCartBtn" style="margin-top:4px;">Очистить список</button>';
@@ -828,13 +826,6 @@
             openUrl: S.getTelegramUrl(),
             openLabel: "Открыть Telegram Алсу",
             onCopied: function () { showToast("Заказ скопирован! Вставьте его в чат Telegram Алсу"); }
-          });
-        };
-        document.getElementById("sendMaxBtn").onclick = function () {
-          S.copyOrPrompt(getOrderText(), {
-            title: "Скопируйте заказ для MAX",
-            hint: "Автокопирование недоступно. Скопируйте текст заказа ниже и отправьте его Алсу в MAX на номер +7 937 528-07-89:",
-            onCopied: function () { showToast("Заказ скопирован! Отправьте в MAX на +7 937 528-07-89"); }
           });
         };
         document.getElementById("clearCartBtn").onclick = function () {
@@ -883,14 +874,6 @@
       document.getElementById("openCartBtn").addEventListener("click", function () {
         renderCartDrawer();
         document.getElementById("cartOverlay").classList.add("is-open");
-      });
-
-      document.getElementById("copyMaxPhoneBtn").addEventListener("click", function () {
-        S.copyOrPrompt("+7 937 528-07-89", {
-          title: "Номер Алсу для MAX",
-          hint: "Скопируйте номер телефона ниже для отправки сообщения в MAX:",
-          onCopied: function () { showToast("Номер +7 937 528-07-89 скопирован для MAX"); }
-        });
       });
 
       document.body.addEventListener("click", function (e) {

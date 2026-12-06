@@ -314,7 +314,7 @@
           <span class="kicker">02 · Тёплая ботаника и забота</span>
           <h1>Ежедневный ритуал <em>заботы о себе</em> и близких</h1>
           <p>
-            Оригинальные витамины из Турции, США и Канады в наличии и под заказ. Спокойный выбор без суеты: реальные упаковки, понятный состав и быстрая отправка заказа в Telegram, MAX или WhatsApp.
+            Оригинальные витамины из Турции, США и Канады в наличии и под заказ. Спокойный выбор без суеты: реальные упаковки, понятный состав и быстрая отправка заказа в Telegram или WhatsApp.
           </p>
           <div class="hero-btns">
             <a href="#catalog" class="btn-sage">Открыть каталог</a>
@@ -366,8 +366,7 @@
         </p>
       </div>
       <div class="help-actions">
-        <a class="help-btn is-white" href="https://t.me/budem_zdorovimy" target="_blank" rel="noopener">Написать в Telegram</a>
-        <button type="button" class="help-btn" id="copyMaxBtn">MAX · +7 937 528-07-89</button>
+        <a class="help-btn is-white" href="https://t.me/+79375280789" target="_blank" rel="noopener">Написать в Telegram</a>
         <a class="help-btn" href="https://wa.me/79375280789" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </section>
@@ -486,13 +485,13 @@
           '<p style="font-size:14px;line-height:1.65;color:var(--ink-soft);white-space:pre-line;margin:0 0 20px;">' + esc(p.fullText) + '</p>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
             '<button type="button" class="btn-sage" id="dAdd">' + (qty ? 'В корзине: ' + qty + ' (+1)' : 'Добавить в корзину') + '</button>' +
-            '<button type="button" class="btn-soft" id="dAsk">Скопировать вопрос для MAX / TG</button>' +
+            '<button type="button" class="btn-soft" id="dAsk">Скопировать вопрос для Telegram / WhatsApp</button>' +
           '</div>';
         document.getElementById("dAdd").onclick = function () { S.add(p.id); toast("Добавлено в корзину"); openDetail(p.id); };
         document.getElementById("dAsk").onclick = function () {
           S.copyOrPrompt("Здравствуйте, Алсу! Подскажите по товару: " + p.title + " (" + p.brand + ", " + p.pack + ").", {
             title: "Скопируйте вопрос для Алсу",
-            hint: "Скопируйте текст ниже и вставьте в Telegram или MAX (+7 937 528-07-89):",
+            hint: "Скопируйте текст ниже и вставьте в Telegram или WhatsApp (+7 937 528-07-89):",
             onCopied: function () { toast("Текст скопирован для отправки Алсу"); }
           });
         };
@@ -522,7 +521,6 @@
           '<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:14px 0;"><span>Итого</span><span>' + esc(totalStr) + '</span></div>' +
           '<div class="channel-stack">' +
             '<button type="button" class="ch-link" style="background:#229ED9;" id="cTg">Скопировать заказ и открыть Telegram</button>' +
-            '<button type="button" class="ch-link" style="background:#5B46F6;" id="cMax">Скопировать заказ для MAX (+7 937 528-07-89)</button>' +
             '<a class="ch-link" style="background:#3D5A47;" id="cWa" target="_blank" rel="noopener">Отправить в WhatsApp</a>' +
           '</div>';
         var txt = S.buildOrderText(sum.items);
@@ -530,17 +528,10 @@
         document.getElementById("cTg").onclick = function () {
           S.copyOrPrompt(txt, {
             title: "Скопируйте заказ для Telegram",
-            hint: "Автокопирование недоступно. Скопируйте список ниже и вставьте в чат Telegram Алсу (@budem_zdorovimy):",
+            hint: "Автокопирование недоступно. Скопируйте список ниже и вставьте в чат Telegram Алсу (+7 937 528-07-89):",
             openUrl: S.getTelegramUrl(),
             openLabel: "Открыть Telegram Алсу",
             onCopied: function () { toast("Скопировано! Вставьте в Telegram Алсу"); }
-          });
-        };
-        document.getElementById("cMax").onclick = function () {
-          S.copyOrPrompt(txt, {
-            title: "Скопируйте заказ для MAX",
-            hint: "Автокопирование недоступно. Скопируйте список ниже и отправьте в MAX на номер +7 937 528-07-89:",
-            onCopied: function () { toast("Список скопирован для MAX (+7 937 528-07-89)"); }
           });
         };
       }
@@ -567,13 +558,6 @@
 
       document.getElementById("openCartBtn").addEventListener("click", function () {
         renderCart(); document.getElementById("cartModal").classList.add("is-open");
-      });
-      document.getElementById("copyMaxBtn").addEventListener("click", function () {
-        S.copyOrPrompt("+7 937 528-07-89", {
-          title: "Номер Алсу для MAX",
-          hint: "Скопируйте номер телефона для сообщения в MAX:",
-          onCopied: function () { toast("Номер +7 937 528-07-89 скопирован для MAX"); }
-        });
       });
 
       document.body.addEventListener("click", function (e) {

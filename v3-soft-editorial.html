@@ -243,7 +243,7 @@
     <section class="hero-strip">
       <div>
         <h1>Любимые витамины в одном месте 🌷</h1>
-        <p>Больше не нужно искать старые статусы в WhatsApp — вся витрина открывается по одной ссылке и работает с Telegram, MAX и WhatsApp.</p>
+        <p>Больше не нужно искать старые статусы в WhatsApp — вся витрина открывается по одной ссылке и работает с Telegram и WhatsApp.</p>
       </div>
       <div class="hero-search">
         <input type="search" id="searchInput" placeholder="Поиск: коллаген, магний, инозитол..." />
@@ -270,8 +270,7 @@
         <p>Алсу на связи ежедневно 09:00-22:00 · +7 937 528-07-89</p>
       </div>
       <div class="c-btns">
-        <a class="c-btn is-rose" href="https://t.me/budem_zdorovimy" target="_blank" rel="noopener">Telegram</a>
-        <button type="button" class="c-btn" id="copyMax">MAX · +7 937 528-07-89</button>
+        <a class="c-btn is-rose" href="https://t.me/+79375280789" target="_blank" rel="noopener">Telegram</a>
         <a class="c-btn" href="https://wa.me/79375280789" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </section>
@@ -409,22 +408,14 @@
         document.getElementById("cFoot").innerHTML =
           '<div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;"><span>Итого (' + sum.count + ')</span><span>' + esc(sum.totalFormatted) + '</span></div>' +
           '<button type="button" class="pill-btn is-plum" style="justify-content:center;background:#229ED9;border-color:#229ED9;" id="tgGo">Скопировать и открыть Telegram</button>' +
-          '<button type="button" class="pill-btn is-plum" style="justify-content:center;background:#5B46F6;border-color:#5B46F6;" id="maxGo">Скопировать для MAX</button>' +
           '<a class="pill-btn is-plum" style="justify-content:center;text-decoration:none;background:#1F9D55;border-color:#1F9D55;" href="' + esc(S.getWhatsAppOrderUrl(txt)) + '" target="_blank" rel="noopener">Отправить в WhatsApp</a>';
         document.getElementById("tgGo").onclick = function () {
           S.copyOrPrompt(txt, {
             title: "Скопируйте заказ для Telegram",
-            hint: "Автокопирование недоступно. Скопируйте текст ниже и отправьте Алсу в Telegram (@budem_zdorovimy):",
+            hint: "Автокопирование недоступно. Скопируйте текст ниже и отправьте Алсу в Telegram (+7 937 528-07-89):",
             openUrl: S.getTelegramUrl(),
             openLabel: "Открыть Telegram Алсу",
             onCopied: function () { toast("Скопировано! Вставьте в Telegram Алсу"); }
-          });
-        };
-        document.getElementById("maxGo").onclick = function () {
-          S.copyOrPrompt(txt, {
-            title: "Скопируйте заказ для MAX",
-            hint: "Автокопирование недоступно. Скопируйте текст ниже и отправьте Алсу в MAX (+7 937 528-07-89):",
-            onCopied: function () { toast("Скопировано для MAX (+7 937 528-07-89)"); }
           });
         };
       }
@@ -440,13 +431,6 @@
       document.getElementById("sortSelect").addEventListener("change", function (e) { state.sort = e.target.value; renderGrid(); });
       document.getElementById("favOnlyBtn").addEventListener("click", function () { state.onlyFavs = !state.onlyFavs; renderStories(); renderGrid(); });
       document.getElementById("cartBtn").addEventListener("click", function () { renderCart(); document.getElementById("cartSheet").classList.add("is-open"); });
-      document.getElementById("copyMax").addEventListener("click", function () {
-        S.copyOrPrompt("+7 937 528-07-89", {
-          title: "Номер Алсу для MAX",
-          hint: "Скопируйте номер телефона для MAX:",
-          onCopied: function () { toast("Номер скопирован для MAX"); }
-        });
-      });
 
       document.body.addEventListener("click", function (e) {
         var add = e.target.closest("[data-add]");

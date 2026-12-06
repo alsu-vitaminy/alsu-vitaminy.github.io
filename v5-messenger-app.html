@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Вариант 5 · Мобильное приложение для Telegram / MAX — Каталог Алсу</title>
+  <title>Вариант 5 · Мобильное приложение для Telegram и WhatsApp — Каталог Алсу</title>
   <style>
     :root {
       --bg: #F3F5F7;
@@ -189,7 +189,7 @@
           <div class="shop-av">А</div>
           <div>
             <div class="shop-name">Алсу · Витамины и БАДы</div>
-            <div class="shop-status">● На связи 09:00-22:00 · TG / MAX / WA</div>
+            <div class="shop-status">● На связи 09:00-22:00 · TG / WA</div>
           </div>
         </div>
         <div class="view-toggle">
@@ -208,7 +208,7 @@
     <div class="info-banner">
       <div>
         <strong>05 · Формат мобильного мини-приложения</strong>
-        Нажимайте «+» на нужных баночках — внизу сразу соберётся готовый заказ для Telegram, MAX или WhatsApp.
+        Нажимайте «+» на нужных баночках — внизу сразу соберётся готовый заказ для Telegram или WhatsApp.
       </div>
       <button type="button" id="quickHelp">Связаться</button>
     </div>
@@ -337,25 +337,17 @@
           '<div class="bs-handle"></div>' +
           '<div class="bs-head"><strong>' + (sum.count ? 'Ваш заказ · ' + sum.totalFormatted : 'Связаться с Алсу') + '</strong><button type="button" class="bs-x" data-close="cartSheet">×</button></div>' +
           itemsHtml +
-          '<button type="button" class="send-btn" style="background:#229ED9;" id="goTg">Скопировать и открыть Telegram (@budem_zdorovimy)</button>' +
-          '<button type="button" class="send-btn" style="background:#5B46F6;" id="goMax">Скопировать для MAX (+7 937 528-07-89)</button>' +
+          '<button type="button" class="send-btn" style="background:#229ED9;" id="goTg">Скопировать и открыть Telegram (+7 937 528-07-89)</button>' +
           '<a class="send-btn" style="background:#1F9D55;" href="' + esc(S.getWhatsAppOrderUrl(txt)) + '" target="_blank" rel="noopener">Отправить в WhatsApp</a>' +
           (sum.count ? '<button type="button" class="send-btn" style="background:var(--bg);color:var(--muted);" id="clrBtn">Очистить корзину</button>' : '');
 
         document.getElementById("goTg").onclick = function () {
           S.copyOrPrompt(txt, {
             title: "Скопируйте заказ для Telegram",
-            hint: "Автокопирование недоступно. Скопируйте текст ниже и отправьте Алсу в Telegram (@budem_zdorovimy):",
+            hint: "Автокопирование недоступно. Скопируйте текст ниже и отправьте Алсу в Telegram (+7 937 528-07-89):",
             openUrl: S.getTelegramUrl(),
             openLabel: "Открыть Telegram Алсу",
             onCopied: function () { toast("Скопировано! Вставьте в Telegram Алсу"); }
-          });
-        };
-        document.getElementById("goMax").onclick = function () {
-          S.copyOrPrompt(txt, {
-            title: "Скопируйте заказ для MAX",
-            hint: "Автокопирование недоступно. Скопируйте текст ниже и отправьте в MAX на +7 937 528-07-89:",
-            onCopied: function () { toast("Скопировано! Отправьте в MAX на +7 937 528-07-89"); }
           });
         };
         var clr = document.getElementById("clrBtn");

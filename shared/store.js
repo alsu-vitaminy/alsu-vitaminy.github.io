@@ -348,16 +348,6 @@
     return telegramLink(text || "Здравствуйте, Алсу! Хочу задать вопрос по витаминам из каталога.");
   }
 
-  function getMaxUrl() {
-    var info = getStoreInfo();
-    return String(info.maxUrl || "").trim() || "https://max.ru/";
-  }
-
-  function hasPersonalMaxUrl() {
-    var info = getStoreInfo();
-    return Boolean(String(info.maxUrl || "").trim());
-  }
-
   function copyText(text) {
     if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
       return global.navigator.clipboard.writeText(text).then(function () {
@@ -513,8 +503,6 @@
     getTelegramOrderUrl: getTelegramOrderUrl,
     getProductTelegramUrl: getProductTelegramUrl,
     getGeneralTelegramUrl: getGeneralTelegramUrl,
-    getMaxUrl: getMaxUrl,
-    hasPersonalMaxUrl: hasPersonalMaxUrl,
     copyText: copyText,
     copyOrPrompt: copyOrPrompt,
     showManualCopyDialog: showManualCopyDialog,

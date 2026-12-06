@@ -232,7 +232,7 @@
           <div class="lux-kicker">06 · Восточно-аптекарский бутик · Коллекция оригиналов</div>
           <h1>Оригинальные витамины и нутрицевтики из Турции, США и Канады</h1>
           <p>
-            Отобранные бренды с прозрачным составом: Universe Vitamins, Ocean Orzax, Debavit, NOW Foods, Natural Factors и NaturesPlus. Оформляйте заказ напрямую у Алсу через Telegram, MAX или WhatsApp.
+            Отобранные бренды с прозрачным составом: Universe Vitamins, Ocean Orzax, Debavit, NOW Foods, Natural Factors и NaturesPlus. Оформляйте заказ напрямую у Алсу через Telegram или WhatsApp.
           </p>
           <div class="lux-actions">
             <a href="#catalog" class="gold-btn">Открыть коллекцию</a>
@@ -266,8 +266,7 @@
         <div style="font-size:13px;color:rgba(248,244,236,.75);margin-top:4px;">Ежедневно 09:00-22:00 · +7 937 528-07-89 · В наличии и под заказ</div>
       </div>
       <div class="lf-btns">
-        <a class="gold-btn" href="https://t.me/budem_zdorovimy" target="_blank" rel="noopener">Telegram</a>
-        <button type="button" class="outline-btn" id="copyMax">MAX: +7 937 528-07-89</button>
+        <a class="gold-btn" href="https://t.me/+79375280789" target="_blank" rel="noopener">Telegram</a>
         <a class="outline-btn" href="https://wa.me/79375280789" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
@@ -393,23 +392,15 @@
           '<div style="display:flex;justify-content:space-between;font-family:var(--serif);font-size:24px;font-weight:700;margin:14px 0;"><span>Итого</span><span>' + esc(sum.totalFormatted) + '</span></div>' +
           '<div class="ch-row">' +
             '<button type="button" class="ch-a" style="background:#229ED9;" id="tgBtn">Скопировать заказ и открыть Telegram</button>' +
-            '<button type="button" class="ch-a" style="background:#5B46F6;" id="maxBtn">Скопировать заказ для MAX (+7 937 528-07-89)</button>' +
             '<a class="ch-a" style="background:var(--emerald);" href="' + esc(S.getWhatsAppOrderUrl(txt)) + '" target="_blank" rel="noopener">Отправить в WhatsApp</a>' +
           '</div>';
         document.getElementById("tgBtn").onclick = function () {
           S.copyOrPrompt(txt, {
             title: "Скопируйте заказ для Telegram",
-            hint: "Автокопирование недоступно. Скопируйте текст ниже и вставьте в чат Telegram Алсу (@budem_zdorovimy):",
+            hint: "Автокопирование недоступно. Скопируйте текст ниже и вставьте в чат Telegram Алсу (+7 937 528-07-89):",
             openUrl: S.getTelegramUrl(),
             openLabel: "Открыть Telegram Алсу",
             onCopied: function () { toast("Заказ скопирован! Вставьте в Telegram Алсу"); }
-          });
-        };
-        document.getElementById("maxBtn").onclick = function () {
-          S.copyOrPrompt(txt, {
-            title: "Скопируйте заказ для MAX",
-            hint: "Автокопирование недоступно. Скопируйте текст ниже и отправьте Алсу в MAX (+7 937 528-07-89):",
-            onCopied: function () { toast("Заказ скопирован для MAX (+7 937 528-07-89)"); }
           });
         };
       }
@@ -435,13 +426,6 @@
       });
       document.getElementById("searchInput").addEventListener("input", function (e) { state.query = e.target.value; renderGrid(); });
       document.getElementById("cartBtn").addEventListener("click", function () { renderCart(); document.getElementById("cartOv").classList.add("is-open"); });
-      document.getElementById("copyMax").addEventListener("click", function () {
-        S.copyOrPrompt("+7 937 528-07-89", {
-          title: "Номер Алсу для MAX",
-          hint: "Скопируйте номер телефона для сообщения в MAX:",
-          onCopied: function () { toast("Номер скопирован для MAX"); }
-        });
-      });
 
       document.body.addEventListener("click", function (e) {
         var a = e.target.closest("[data-add]"); if (a) { S.add(a.getAttribute("data-add")); toast("Добавлено в заказ"); return; }
