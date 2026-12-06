@@ -198,7 +198,7 @@
         var waUrl = S.getProductWhatsAppUrl(p);
         var cartCtrl = qty > 0
           ? '<div class="qty-pill"><button type="button" data-dec="' + esc(p.id) + '" aria-label="Уменьшить">-</button><span>' + qty + '</span><button type="button" data-add="' + esc(p.id) + '" aria-label="Добавить">+</button></div>'
-          : '<button type="button" class="btn-cart-add" data-add="' + esc(p.id) + '">Купить</button>';
+          : '<button type="button" class="btn-cart-add" data-add="' + esc(p.id) + '">В корзину</button>';
 
         return (
           '<article class="p-card">' +

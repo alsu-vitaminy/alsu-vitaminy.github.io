@@ -512,7 +512,7 @@
             '<div class="wm-prod-price">' + esc(p.priceLabel) + '</div>' +
           '</div>' +
           '<div class="wm-prod-btns">' +
-            '<button type="button" class="wm-mini-add" data-wm-add="' + esc(p.id) + '">' + (qty > 0 ? "В корзине: " + qty : "Купить") + '</button>' +
+            '<button type="button" class="wm-mini-add" data-wm-add="' + esc(p.id) + '">' + (qty > 0 ? "В корзине: " + qty : "В корзину") + '</button>' +
             '<button type="button" class="wm-mini-open" data-wm-open="' + esc(p.id) + '">Подробнее</button>' +
           '</div>' +
         '</div>'
@@ -553,7 +553,7 @@
           '<button type="button" class="btn-outline" id="wmCloseBottomBtn">Закрыть подбор</button>' +
           '<button type="button" class="wm-link-btn" id="wmRestartBtn" style="text-align:center;">Пройти подбор заново</button>' +
         '</div>' +
-        '<p class="wm-disclaimer">Подборка сформирована по составу и формату из каталога. БАД не является лекарством.</p>' +
+        '<p class="wm-disclaimer">Подборка сформирована по составу и формату из каталога.</p>' +
       '</div>';
 
     card.querySelector("#wmCloseBtn").onclick = closeMatcher;

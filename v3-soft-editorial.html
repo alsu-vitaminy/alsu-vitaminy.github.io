@@ -349,7 +349,7 @@
           var fav = S.isFav(p.id);
           var act = q > 0
             ? '<div class="b-qty"><button type="button" data-dec="' + esc(p.id) + '">-</button><span>' + q + '</span><button type="button" data-add="' + esc(p.id) + '">+</button></div>'
-            : '<button type="button" class="b-add" data-add="' + esc(p.id) + '">+ В заказ</button>';
+            : '<button type="button" class="b-add" data-add="' + esc(p.id) + '">В корзину</button>';
           return (
             '<article class="b-card">' +
               '<div class="b-media" data-open="' + esc(p.id) + '">' +
@@ -384,8 +384,8 @@
           '</ul>' +
           '<div style="font-size:13px;line-height:1.6;color:var(--plum-soft);white-space:pre-line;">' + esc(p.fullText) + '</div>';
         document.getElementById("dFoot").innerHTML =
-          '<button type="button" class="pill-btn is-plum" style="justify-content:center;padding:13px;" id="dAddBtn">Добавить в заказ</button>';
-        document.getElementById("dAddBtn").onclick = function () { S.add(p.id); toast("Добавлено в заказ"); };
+          '<button type="button" class="pill-btn is-plum" style="justify-content:center;padding:13px;" id="dAddBtn">Добавить в корзину</button>';
+        document.getElementById("dAddBtn").onclick = function () { S.add(p.id); toast("Добавлено в корзину"); };
         document.getElementById("detailSheet").classList.add("is-open");
       }
 
@@ -434,7 +434,7 @@
 
       document.body.addEventListener("click", function (e) {
         var add = e.target.closest("[data-add]");
-        if (add) { S.add(add.getAttribute("data-add")); toast("Добавлено в заказ"); return; }
+        if (add) { S.add(add.getAttribute("data-add")); toast("Добавлено в корзину"); return; }
         var dec = e.target.closest("[data-dec]");
         if (dec) { S.dec(dec.getAttribute("data-dec")); return; }
         var fav = e.target.closest("[data-fav]");

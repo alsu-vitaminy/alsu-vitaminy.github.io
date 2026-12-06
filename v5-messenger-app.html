@@ -269,7 +269,7 @@
           var q = S.getQty(p.id);
           var ctrl = q > 0
             ? '<div class="m-stepper"><button type="button" data-dec="' + esc(p.id) + '">-</button><span>' + q + '</span><button type="button" data-add="' + esc(p.id) + '">+</button></div>'
-            : '<button type="button" class="m-add-btn" data-add="' + esc(p.id) + '">+ В заказ</button>';
+            : '<button type="button" class="m-add-btn" data-add="' + esc(p.id) + '">В корзину</button>';
           return (
             '<article class="m-card">' +
               '<div class="m-pic" data-open="' + esc(p.id) + '">' +
@@ -313,7 +313,7 @@
           '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">' + esc(p.pack) + ' · ' + esc(p.form) + '</div>' +
           '<ul style="padding-left:18px;margin:0 0 12px;font-size:13px;line-height:1.55;">' + p.composition.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
           '<p style="font-size:13px;color:var(--muted);line-height:1.55;white-space:pre-line;margin:0 0 14px;">' + esc(p.fullText) + '</p>' +
-          '<button type="button" class="send-btn" style="background:var(--teal);" id="dAdd">+ Добавить в заказ</button>';
+          '<button type="button" class="send-btn" style="background:var(--teal);" id="dAdd">+ Добавить в корзину</button>';
         document.getElementById("dAdd").onclick = function () { S.add(p.id); toast("Добавлено"); document.getElementById("detailSheet").classList.remove("is-open"); };
         document.getElementById("detailSheet").classList.add("is-open");
       }

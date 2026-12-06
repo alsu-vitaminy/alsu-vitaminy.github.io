@@ -334,7 +334,7 @@
           var q = S.getQty(p.id);
           var act = q > 0
             ? '<div class="a-qty"><button type="button" data-dec="' + esc(p.id) + '">-</button><span>' + q + '</span><button type="button" data-add="' + esc(p.id) + '">+</button></div>'
-            : '<button type="button" class="a-btn" data-add="' + esc(p.id) + '">В заказ</button>';
+            : '<button type="button" class="a-btn" data-add="' + esc(p.id) + '">В корзину</button>';
           return (
             '<article class="a-card">' +
               '<div class="a-media" data-open="' + esc(p.id) + '">' +
@@ -366,8 +366,8 @@
           '<div style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--emerald);margin-bottom:14px;">' + esc(p.priceLabel) + ' · ' + esc(p.pack) + '</div>' +
           '<ul style="padding-left:18px;margin:0 0 14px;font-size:13px;line-height:1.65;">' + p.composition.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
           '<div style="font-size:13px;line-height:1.65;color:var(--ink-soft);white-space:pre-line;margin-bottom:16px;">' + esc(p.fullText) + '</div>' +
-          '<button type="button" class="gold-btn" style="width:100%;" id="dAdd">Добавить в заказ</button>';
-        document.getElementById("dAdd").onclick = function () { S.add(p.id); toast("Добавлено в заказ"); };
+          '<button type="button" class="gold-btn" style="width:100%;" id="dAdd">Добавить в корзину</button>';
+        document.getElementById("dAdd").onclick = function () { S.add(p.id); toast("Добавлено в корзину"); };
         document.getElementById("detailOv").classList.add("is-open");
       }
 
@@ -428,7 +428,7 @@
       document.getElementById("cartBtn").addEventListener("click", function () { renderCart(); document.getElementById("cartOv").classList.add("is-open"); });
 
       document.body.addEventListener("click", function (e) {
-        var a = e.target.closest("[data-add]"); if (a) { S.add(a.getAttribute("data-add")); toast("Добавлено в заказ"); return; }
+        var a = e.target.closest("[data-add]"); if (a) { S.add(a.getAttribute("data-add")); toast("Добавлено в корзину"); return; }
         var d = e.target.closest("[data-dec]"); if (d) { S.dec(d.getAttribute("data-dec")); return; }
         var o = e.target.closest("[data-open]"); if (o) { openDetail(o.getAttribute("data-open")); return; }
         var c = e.target.closest("[data-close]"); if (c) { document.getElementById(c.getAttribute("data-close")).classList.remove("is-open"); return; }
