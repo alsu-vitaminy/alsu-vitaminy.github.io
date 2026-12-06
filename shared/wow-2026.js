@@ -424,11 +424,18 @@
     if (tmp.parentNode) tmp.parentNode.removeChild(tmp);
   }
 
-  function renderMatcher() {
+  function resetMatcherScroll() {
+    var body = document.querySelector("#wowMatcherCard .wm-body-scroll");
+    if (body) body.scrollTop = 0;
+  }
+
+  function renderMatcher(preserveScroll) {
     var S = global.AlsuStore;
     var esc = S ? S.escapeHtml : function (v) { return String(v || ""); };
     var card = document.getElementById("wowMatcherCard");
     if (!card) return;
+    var prevScrollEl = preserveScroll ? card.querySelector(".wm-body-scroll") : null;
+    var savedScrollTop = prevScrollEl ? prevScrollEl.scrollTop : 0;
 
     var isResult = matcherState.step >= STEPS.length;
     var progressHtml =
@@ -451,19 +458,24 @@
       }).join("");
 
       card.innerHTML =
-        '<div class="wm-top">' +
-          '<div>' +
-            '<span class="wm-eyebrow">Умный подбор · Шаг ' + (matcherState.step + 1) + ' из ' + STEPS.length + '</span>' +
-            '<h3 class="wm-title" id="wmTitle">Подбор за 15 секунд</h3>' +
+        '<div class="wm-head-sticky">' +
+          '<div class="wm-handle" aria-hidden="true"></div>' +
+          '<div class="wm-top">' +
+            '<div>' +
+              '<span class="wm-eyebrow">Умный подбор · Шаг ' + (matcherState.step + 1) + ' из ' + STEPS.length + '</span>' +
+              '<h3 class="wm-title" id="wmTitle">Подбор за 15 секунд</h3>' +
+            '</div>' +
+            '<button type="button" class="wm-close" id="wmCloseBtn" aria-label="Закрыть">×</button>' +
           '</div>' +
-          '<button type="button" class="wm-close" id="wmCloseBtn" aria-label="Закрыть">×</button>' +
+          progressHtml +
         '</div>' +
-        progressHtml +
-        '<p class="wm-question">' + esc(st.title) + '</p>' +
-        '<div class="wm-options">' + optsHtml + '</div>' +
-        '<div class="wm-nav">' +
-          (matcherState.step > 0 ? '<button type="button" class="wm-link-btn" id="wmBackBtn">← Назад</button>' : '<span></span>') +
-          '<button type="button" class="wm-link-btn" id="wmResetBtn">Сначала</button>' +
+        '<div class="wm-body-scroll">' +
+          '<p class="wm-question">' + esc(st.title) + '</p>' +
+          '<div class="wm-options">' + optsHtml + '</div>' +
+          '<div class="wm-nav">' +
+            (matcherState.step > 0 ? '<button type="button" class="wm-link-btn" id="wmBackBtn">← Назад</button>' : '<span></span>') +
+            '<button type="button" class="wm-link-btn" id="wmResetBtn">Сначала</button>' +
+          '</div>' +
         '</div>';
 
       card.querySelector("#wmCloseBtn").onclick = closeMatcher;
@@ -484,6 +496,7 @@
           renderMatcher();
         };
       }
+      resetMatcherScroll();
       return;
     }
 
@@ -519,32 +532,39 @@
     var tgUrl = S ? S.getGeneralTelegramUrl(summaryText) : "https://t.me/+79375280789";
 
     card.innerHTML =
-      '<div class="wm-top">' +
-        '<div>' +
-          '<span class="wm-eyebrow">Готовая подборка</span>' +
-          '<h3 class="wm-title" id="wmTitle">Подобранные варианты (' + items.length + ')</h3>' +
+      '<div class="wm-head-sticky">' +
+        '<div class="wm-handle" aria-hidden="true"></div>' +
+        '<div class="wm-top">' +
+          '<div>' +
+            '<span class="wm-eyebrow">Готовая подборка</span>' +
+            '<h3 class="wm-title" id="wmTitle">Подобранные варианты (' + items.length + ')</h3>' +
+          '</div>' +
+          '<button type="button" class="wm-close" id="wmCloseBtn" aria-label="Закрыть">×</button>' +
         '</div>' +
-        '<button type="button" class="wm-close" id="wmCloseBtn" aria-label="Закрыть">×</button>' +
+        progressHtml +
       '</div>' +
-      progressHtml +
-      (res.note ? '<p class="wm-note">' + esc(res.note) + '</p>' : "") +
-      '<div class="wm-results">' + rowsHtml + '</div>' +
-      '<div class="wm-res-actions">' +
-        '<a class="btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">Уточнить подборку в WhatsApp</a>' +
-        '<a class="btn-tg" href="' + esc(tgUrl) + '" target="_blank" rel="noopener">Уточнить подборку в Telegram</a>' +
-        '<button type="button" class="btn-outline" id="wmAddAllBtn">Добавить всю подборку в заказ</button>' +
-        '<button type="button" class="wm-link-btn" id="wmRestartBtn" style="text-align:center;">Пройти подбор заново</button>' +
-      '</div>' +
-      '<p class="wm-disclaimer">Подборка сформирована по составу и формату из каталога. БАД не является лекарством.</p>';
+      '<div class="wm-body-scroll">' +
+        (res.note ? '<p class="wm-note">' + esc(res.note) + '</p>' : "") +
+        '<div class="wm-results">' + rowsHtml + '</div>' +
+        '<div class="wm-res-actions">' +
+          '<a class="btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">Уточнить подборку в WhatsApp</a>' +
+          '<a class="btn-tg" href="' + esc(tgUrl) + '" target="_blank" rel="noopener">Уточнить подборку в Telegram</a>' +
+          '<button type="button" class="btn-outline" id="wmAddAllBtn">Добавить всю подборку в заказ</button>' +
+          '<button type="button" class="btn-outline" id="wmCloseBottomBtn">Закрыть подбор</button>' +
+          '<button type="button" class="wm-link-btn" id="wmRestartBtn" style="text-align:center;">Пройти подбор заново</button>' +
+        '</div>' +
+        '<p class="wm-disclaimer">Подборка сформирована по составу и формату из каталога. БАД не является лекарством.</p>' +
+      '</div>';
 
     card.querySelector("#wmCloseBtn").onclick = closeMatcher;
+    card.querySelector("#wmCloseBottomBtn").onclick = closeMatcher;
     card.querySelector("#wmRestartBtn").onclick = resetMatcher;
     card.querySelector("#wmAddAllBtn").onclick = function () {
       if (!S) return;
       for (var k = 0; k < items.length; k++) {
         S.add(items[k].id);
       }
-      renderMatcher();
+      renderMatcher(true);
     };
 
     var addBtns = card.querySelectorAll("[data-wm-add]");
@@ -552,7 +572,7 @@
       addBtns[j].onclick = function () {
         if (!S) return;
         S.add(this.getAttribute("data-wm-add"));
-        renderMatcher();
+        renderMatcher(true);
       };
     }
 
@@ -561,6 +581,13 @@
       openBtns[m].onclick = function () {
         openProductDetailById(this.getAttribute("data-wm-open"));
       };
+    }
+
+    if (preserveScroll) {
+      var nextScrollEl = card.querySelector(".wm-body-scroll");
+      if (nextScrollEl) nextScrollEl.scrollTop = savedScrollTop;
+    } else {
+      resetMatcherScroll();
     }
   }
 

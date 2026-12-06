@@ -1,6 +1,6 @@
 {
   "version": "2026-12-06",
-  "totalCount": 59,
+  "totalCount": 61,
   "storeInfo": {
     "name": "Алсу · Витамины и БАДы",
     "brandShort": "Alsu Wellness",
@@ -904,18 +904,20 @@
       "title": "Пищеварительные ферменты Digest Basic",
       "brand": "Enzymedica",
       "country": "США",
-      "pack": "90 капсул",
+      "pack": "30 / 90 капсул",
       "form": "капсулы",
-      "price": 2600,
-      "priceLabel": "2 600 ₽",
+      "price": 1300,
+      "priceLabel": "от 1 300 ₽",
       "categories": [
         "detox"
       ],
       "mainSection": "adults",
       "audience": "adults",
-      "goals": [],
-      "shortDesc": "Пищеварительные ферменты . Самые популярные ферменты на сайте iherb. Много положительных отзывов на этот препарат. Не вызывают привыкания.\n\n🌿 30 капсул - 1300 ₽\n🌿 90 капсул - 2600 ₽\n🌿 180 капсул - 3900 ₽",
-      "fullText": "Пищеварительные ферменты . Самые популярные ферменты на сайте iherb. Много положительных отзывов на этот препарат. Не вызывают привыкания.\n\n🌿 30 капсул - 1300 ₽\n🌿 90 капсул - 2600 ₽\n🌿 180 капсул - 3900 ₽",
+      "goals": [
+        "digestion"
+      ],
+      "shortDesc": "Базовые пищеварительные ферменты для взрослых от Enzymedica Digest Basic 🌿\nВеганская и кошерная формула (Vegan & Kosher).\n\n🌿 30 капсул - 1 300 ₽\n🌿 90 капсул - 2 600 ₽",
+      "fullText": "Базовые пищеварительные ферменты для взрослых от Enzymedica Digest Basic 🌿\nВеганская и кошерная формула (Vegan & Kosher).\n\n🌿 30 капсул - 1 300 ₽\n🌿 90 капсул - 2 600 ₽",
       "composition": [],
       "image": "assets/products/enzymedica-digest-basic.jpg",
       "isHit": false,
@@ -1751,6 +1753,62 @@
       "isNew": true,
       "badge": "",
       "num": 59
+    },
+    {
+      "id": "bimmunal-9-50ml",
+      "title": "Биммунал 9 · йодорганический комплекс · 50 мл",
+      "brand": "Bimmunal",
+      "country": "Казахстан",
+      "pack": "50 мл",
+      "form": "жидкость",
+      "price": 1900,
+      "priceLabel": "1 900 ₽",
+      "categories": [
+        "vitamins",
+        "magnesium"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "immunity",
+        "energy"
+      ],
+      "shortDesc": "Биммунал 9 — йодорганическое соединение с комплексом микроэлементов (железо, медь, марганец, цинк, кобальт) и природными моно-олиго-полисахаридами.\n\nСостав: водорастворимые высокомолекулярные соединения, йодорганические соединения, природные моно-олиго-полисахариды, микроэлементы — Fe, Cu, Mn, Zn, Co.\n\nФормат: жидкий концентрат во флаконе 50 мл.\nЦена 1 900 ₽.",
+      "fullText": "Биммунал 9 — йодорганическое соединение с комплексом микроэлементов (железо, медь, марганец, цинк, кобальт) и природными моно-олиго-полисахаридами.\n\nСостав: водорастворимые высокомолекулярные соединения, йодорганические соединения, природные моно-олиго-полисахариды, микроэлементы — Fe, Cu, Mn, Zn, Co.\n\nФормат: жидкий концентрат во флаконе 50 мл.\nЦена 1 900 ₽.",
+      "composition": [],
+      "image": "assets/products/bimmunal-9-50ml.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 60
+    },
+    {
+      "id": "nordic-bork-omega3-200",
+      "title": "Омега-3 Nordic Bork Ultimate · 200 капсул",
+      "brand": "Nordic Bork",
+      "country": "Турция",
+      "pack": "200 капсул",
+      "form": "капсулы",
+      "price": 2500,
+      "priceLabel": "2 500 ₽",
+      "categories": [
+        "omega",
+        "women"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "energy",
+        "beauty"
+      ],
+      "shortDesc": "Омега-3 от фирмы Nordic Bork (Ultimate Omega-3) со вкусом лимона.\nВ баночке 200 мягких капсул (softgels), рыбий жир 2500 мг, стандарт GMP.\nПроизводство — Турция.\nЦена 2 500 ₽.",
+      "fullText": "Омега-3 от фирмы Nordic Bork (Ultimate Omega-3) со вкусом лимона.\nВ баночке 200 мягких капсул (softgels), рыбий жир 2500 мг, стандарт GMP.\nПроизводство — Турция.\nЦена 2 500 ₽.",
+      "composition": [],
+      "image": "assets/products/nordic-bork-omega3-200.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "num": 61
     }
   ]
 }
