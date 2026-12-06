@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вариант 5 · Мобильное приложение для Telegram / MAX — Каталог Алсу</title>
+  <style>
+    :root {
+      --bg: #F3F5F7;
+      --surface: #FFFFFF;
+      --ink: #121821;
+      --muted: #667384;
+      --teal: #0D8A76;
+      --teal-soft: #E5F6F3;
+      --coral: #E55849;
+      --line: #E5E9EF;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); padding-bottom: 84px; }
+    img { max-width: 100%; display: block; }
+    button, input { font-family: inherit; }
+
+    .app-shell { max-width: 820px; margin: 0 auto; }
+
+    /* Sticky app header */
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px 10px;
+    }
+    .app-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .shop-id { display: flex; align-items: center; gap: 10px; }
+    .shop-av {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), #15B29A);
+      color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 16px;
+    }
+    .shop-name { font-weight: 800; font-size: 15px; line-height: 1.2; }
+    .shop-status { font-size: 11px; color: var(--teal); font-weight: 600; }
+
+    .view-toggle {
+      display: inline-flex; background: var(--bg); padding: 3px; border-radius: 10px; border: 1px solid var(--line);
+    }
+    .view-toggle button {
+      border: 0; background: transparent; padding: 6px 10px; border-radius: 7px;
+      font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .view-toggle button.is-on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+    .search-box {
+      position: relative;
+    }
+    .search-box input {
+      width: 100%; height: 42px; padding: 0 14px 0 38px;
+      border-radius: 12px; border: 1px solid var(--line); background: var(--bg);
+      font-size: 14px; color: var(--ink); outline: none;
+    }
+    .search-box input:focus { background: #fff; border-color: var(--teal); }
+    .search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; }
+
+    /* Horizontal quick chips */
+    .chips-rail {
+      display: flex; gap: 8px; overflow-x: auto; padding: 12px 14px 6px;
+      scrollbar-width: none;
+    }
+    .chips-rail::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .chip.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Quick info strip */
+    .info-banner {
+      margin: 8px 14px 12px;
+      padding: 12px 14px; border-radius: 14px;
+      background: linear-gradient(120deg, #0D8A76, #136B78); color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; line-height: 1.4;
+    }
+    .info-banner strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .info-banner button {
+      flex: 0 0 auto; border: 0; background: rgba(255,255,255,.18); color: #fff;
+      padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Product grid (2-col mobile, 3-col tablet/desktop) */
+    .items-wrap { padding: 4px 14px 20px; }
+    .items-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    .items-grid.is-list { grid-template-columns: 1fr; }
+
+    .m-card {
+      background: var(--surface); border-radius: 16px; border: 1px solid var(--line);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .items-grid.is-list .m-card {
+      flex-direction: row; align-items: center; padding: 10px; gap: 12px;
+    }
+    .m-pic {
+      position: relative; aspect-ratio: 1/1; background: #EEF1F4; overflow: hidden; cursor: pointer;
+    }
+    .items-grid.is-list .m-pic { width: 88px; height: 88px; flex: 0 0 88px; border-radius: 12px; }
+    .m-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .m-hit {
+      position: absolute; top: 7px; left: 7px;
+      background: var(--coral); color: #fff; font-size: 10px; font-weight: 800;
+      padding: 3px 7px; border-radius: 6px;
+    }
+    .m-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
+    .items-grid.is-list .m-body { padding: 0; }
+    .m-price { font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+    .m-price.is-req { font-size: 13px; color: var(--teal); }
+    .m-title {
+      font-size: 13px; font-weight: 700; line-height: 1.28; margin: 0 0 3px; cursor: pointer;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .m-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; flex: 1; }
+    .m-add-btn {
+      width: 100%; height: 36px; border-radius: 10px; border: 0;
+      background: var(--teal-soft); color: var(--teal); font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .m-add-btn:hover { background: var(--teal); color: #fff; }
+    .m-stepper {
+      width: 100%; height: 36px; border-radius: 10px;
+      background: var(--teal); color: #fff;
+      display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; text-align: center;
+      font-weight: 800; font-size: 14px;
+    }
+    .m-stepper button { border: 0; background: none; color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; height: 100%; }
+    .items-grid.is-list .m-add-btn, .items-grid.is-list .m-stepper { max-width: 150px; }
+
+    /* Sticky bottom cart bar */
+    .bottom-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      padding: 10px 14px 14px;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+    }
+    .bottom-inner { max-width: 820px; margin: 0 auto; display: flex; gap: 10px; }
+    .checkout-pill {
+      flex: 1; height: 50px; border-radius: 14px; border: 0;
+      background: var(--teal); color: #fff;
+      padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
+      font-weight: 800; font-size: 15px; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(13, 138, 118, .28);
+    }
+    .checkout-pill.is-empty { background: var(--ink); box-shadow: none; }
+
+    /* Bottom sheet modal */
+    .bs-bg {
+      position: fixed; inset: 0; z-index: 100; background: rgba(18, 24, 33, .48);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .bs-bg.is-open { display: flex; }
+    .bs-card {
+      width: min(640px, 100vw); max-height: 88vh; overflow-y: auto;
+      background: #fff; border-radius: 24px 24px 0 0; padding: 14px 18px 24px;
+    }
+    .bs-handle { width: 42px; height: 4px; border-radius: 999px; background: #D1D8E0; margin: 0 auto 14px; }
+    .bs-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .bs-x { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--bg); font-size: 18px; cursor: pointer; }
+    .send-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; height: 48px; border-radius: 13px; border: 0;
+      color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none; margin-top: 8px;
+    }
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.is-show { opacity: 1; }
+
+    @media (max-width: 600px) {
+      .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-top">
+        <div class="shop-id">
+          <div class="shop-av">А</div>
+          <div>
+            <div class="shop-name">Алсу · Витамины и БАДы</div>
+            <div class="shop-status">● На связи 09:00-22:00 · TG / MAX / WA</div>
+          </div>
+        </div>
+        <div class="view-toggle">
+          <button type="button" id="vGrid" class="is-on">Сетка</button>
+          <button type="button" id="vList">Список</button>
+        </div>
+      </div>
+      <div class="search-box">
+        <span class="search-ico">⌕</span>
+        <input type="search" id="search" placeholder="Быстрый поиск по 38 товарам и составу..." />
+      </div>
+    </header>
+
+    <div class="chips-rail" id="chips"></div>
+
+    <div class="info-banner">
+      <div>
+        <strong>05 · Формат мобильного мини-приложения</strong>
+        Нажимайте «+» на нужных баночках — внизу сразу соберётся готовый заказ для Telegram, MAX или WhatsApp.
+      </div>
+      <button type="button" id="quickHelp">Связаться</button>
+    </div>
+
+    <main class="items-wrap">
+      <div class="items-grid" id="grid"></div>
+    </main>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="checkout-pill is-empty" id="checkoutBar">
+        <span id="barLeft">Корзина пуста · Выберите товары</span>
+        <span id="barRight">0 ₽</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="bs-bg" id="detailSheet"><div class="bs-card" id="detailInner"></div></div>
+  <div class="bs-bg" id="cartSheet"><div class="bs-card" id="cartInner"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="shared/store.js"></script>
+  <script src="shared/switcher.js"></script>
+  <script>
+    (function () {
+      AlsuSwitcher.mount("v5");
+      var S = window.AlsuStore;
+      var esc = S.escapeHtml;
+      var catalog = S.getCatalog();
+      var products = catalog.products;
+      var info = catalog.storeInfo;
+
+      var state = { category: "all", onlyHits: false, query: "", view: "grid" };
+      var $toast = document.getElementById("toast");
+      var tt = null;
+      function toast(m) { $toast.textContent = m; $toast.classList.add("is-show"); clearTimeout(tt); tt = setTimeout(function () { $toast.classList.remove("is-show"); }, 2300); }
+
+      function renderChips() {
+        var html = '<button type="button" class="chip' + (state.category === "all" && !state.onlyHits ? ' is-on' : '') + '" data-chip="all">Все (' + products.length + ')</button>' +
+          '<button type="button" class="chip' + (state.onlyHits ? ' is-on' : '') + '" data-chip="hits">🔥 Хиты</button>';
+        info.categories.forEach(function (c) {
+          html += '<button type="button" class="chip' + (state.category === c.id ? ' is-on' : '') + '" data-chip="' + esc(c.id) + '">' + esc(c.shortLabel) + '</button>';
+        });
+        document.getElementById("chips").innerHTML = html;
+      }
+
+      function renderGrid() {
+        var $g = document.getElementById("grid");
+        $g.className = "items-grid" + (state.view === "list" ? " is-list" : "");
+        var list = S.filterProducts(products, { category: state.category, onlyHits: state.onlyHits, query: state.query, sort: "popular" });
+        if (!list.length) {
+          $g.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;background:#fff;border-radius:16px;color:var(--muted);">По запросу ничего не найдено</div>';
+          return;
+        }
+        $g.innerHTML = list.map(function (p) {
+          var q = S.getQty(p.id);
+          var ctrl = q > 0
+            ? '<div class="m-stepper"><button type="button" data-dec="' + esc(p.id) + '">-</button><span>' + q + '</span><button type="button" data-add="' + esc(p.id) + '">+</button></div>'
+            : '<button type="button" class="m-add-btn" data-add="' + esc(p.id) + '">+ В заказ</button>';
+          return (
+            '<article class="m-card">' +
+              '<div class="m-pic" data-open="' + esc(p.id) + '">' +
+                '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" />' +
+                (p.isHit ? '<span class="m-hit">ХИТ</span>' : '') +
+              '</div>' +
+              '<div class="m-body">' +
+                '<div class="m-price' + (p.price == null ? ' is-req' : '') + '">' + esc(p.priceLabel) + '</div>' +
+                '<h3 class="m-title" data-open="' + esc(p.id) + '">' + esc(p.title) + '</h3>' +
+                '<div class="m-meta">' + esc(p.brand) + ' · ' + esc(p.pack) + '</div>' +
+                ctrl +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function updateBar() {
+        var sum = S.getCartSummary();
+        var bar = document.getElementById("checkoutBar");
+        if (sum.count > 0) {
+          bar.classList.remove("is-empty");
+          document.getElementById("barLeft").textContent = "Оформить заказ · " + sum.count + " шт.";
+          document.getElementById("barRight").textContent = sum.totalFormatted + " →";
+        } else {
+          bar.classList.add("is-empty");
+          document.getElementById("barLeft").textContent = "Выберите товары или напишите Алсу";
+          document.getElementById("barRight").textContent = "0 ₽";
+        }
+      }
+
+      function openDetail(id) {
+        var p = S.getProductById(id);
+        if (!p) return;
+        document.getElementById("detailInner").innerHTML =
+          '<div class="bs-handle"></div>' +
+          '<div class="bs-head"><strong>' + esc(p.brand) + ' · ' + esc(p.country) + '</strong><button type="button" class="bs-x" data-close="detailSheet">×</button></div>' +
+          '<img src="' + esc(p.image) + '" style="width:100%;max-height:270px;object-fit:cover;border-radius:16px;margin-bottom:12px;" />' +
+          '<div style="font-size:20px;font-weight:800;margin-bottom:4px;">' + esc(p.priceLabel) + '</div>' +
+          '<h3 style="margin:0 0 6px;font-size:18px;">' + esc(p.title) + '</h3>' +
+          '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">' + esc(p.pack) + ' · ' + esc(p.form) + '</div>' +
+          '<ul style="padding-left:18px;margin:0 0 12px;font-size:13px;line-height:1.55;">' + p.composition.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
+          '<p style="font-size:13px;color:var(--muted);line-height:1.55;white-space:pre-line;margin:0 0 14px;">' + esc(p.fullText) + '</p>' +
+          '<button type="button" class="send-btn" style="background:var(--teal);" id="dAdd">+ Добавить в заказ</button>';
+        document.getElementById("dAdd").onclick = function () { S.add(p.id); toast("Добавлено"); document.getElementById("detailSheet").classList.remove("is-open"); };
+        document.getElementById("detailSheet").classList.add("is-open");
+      }
+
+      function openCart() {
+        var sum = S.getCartSummary();
+        var el = document.getElementById("cartInner");
+        var txt = sum.items.length ? S.buildOrderText(sum.items) : "Здравствуйте, Алсу! Подскажите, пожалуйста, по наличию витаминов.";
+        var itemsHtml = sum.items.length
+          ? sum.items.map(function (it) {
+              var p = it.product;
+              return '<div style="display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;">' +
+                '<img src="' + esc(p.image) + '" style="width:48px;height:48px;object-fit:cover;border-radius:10px;" />' +
+                '<div style="flex:1;"><div style="font-weight:700;font-size:13px;">' + esc(p.title) + '</div><div style="font-size:12px;color:var(--muted);">' + esc(p.priceLabel) + '</div></div>' +
+                '<div class="m-stepper" style="width:94px;height:32px;"><button type="button" data-dec="' + esc(p.id) + '">-</button><span>' + it.qty + '</span><button type="button" data-add="' + esc(p.id) + '">+</button></div>' +
+              '</div>';
+            }).join("")
+          : '<p style="color:var(--muted);font-size:13px;margin:0 0 12px;">Корзина пуста — вы можете сразу написать Алсу в удобный мессенджер или добавить товары из каталога.</p>';
+
+        el.innerHTML =
+          '<div class="bs-handle"></div>' +
+          '<div class="bs-head"><strong>' + (sum.count ? 'Ваш заказ · ' + sum.totalFormatted : 'Связаться с Алсу') + '</strong><button type="button" class="bs-x" data-close="cartSheet">×</button></div>' +
+          itemsHtml +
+          '<button type="button" class="send-btn" style="background:#229ED9;" id="goTg">Скопировать и открыть Telegram (@budem_zdorovimy)</button>' +
+          '<button type="button" class="send-btn" style="background:#5B46F6;" id="goMax">Скопировать для MAX (+7 937 528-07-89)</button>' +
+          '<a class="send-btn" style="background:#1F9D55;" href="' + esc(S.getWhatsAppOrderUrl(txt)) + '" target="_blank" rel="noopener">Отправить в WhatsApp</a>' +
+          (sum.count ? '<button type="button" class="send-btn" style="background:var(--bg);color:var(--muted);" id="clrBtn">Очистить корзину</button>' : '');
+
+        document.getElementById("goTg").onclick = function () {
+          S.copyOrPrompt(txt, {
+            title: "Скопируйте заказ для Telegram",
+            hint: "Автокопирование недоступно. Скопируйте текст ниже и отправьте Алсу в Telegram (@budem_zdorovimy):",
+            openUrl: S.getTelegramUrl(),
+            openLabel: "Открыть Telegram Алсу",
+            onCopied: function () { toast("Скопировано! Вставьте в Telegram Алсу"); }
+          });
+        };
+        document.getElementById("goMax").onclick = function () {
+          S.copyOrPrompt(txt, {
+            title: "Скопируйте заказ для MAX",
+            hint: "Автокопирование недоступно. Скопируйте текст ниже и отправьте в MAX на +7 937 528-07-89:",
+            onCopied: function () { toast("Скопировано! Отправьте в MAX на +7 937 528-07-89"); }
+          });
+        };
+        var clr = document.getElementById("clrBtn");
+        if (clr) clr.onclick = function () { S.clear(); openCart(); };
+        document.getElementById("cartSheet").classList.add("is-open");
+      }
+
+      document.getElementById("chips").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-chip]"); if (!b) return;
+        var v = b.getAttribute("data-chip");
+        if (v === "hits") { state.onlyHits = true; state.category = "all"; }
+        else { state.onlyHits = false; state.category = v; }
+        renderChips(); renderGrid();
+      });
+      document.getElementById("search").addEventListener("input", function (e) { state.query = e.target.value; renderGrid(); });
+      document.getElementById("vGrid").addEventListener("click", function () { state.view = "grid"; this.classList.add("is-on"); document.getElementById("vList").classList.remove("is-on"); renderGrid(); });
+      document.getElementById("vList").addEventListener("click", function () { state.view = "list"; this.classList.add("is-on"); document.getElementById("vGrid").classList.remove("is-on"); renderGrid(); });
+      document.getElementById("checkoutBar").addEventListener("click", openCart);
+      document.getElementById("quickHelp").addEventListener("click", openCart);
+
+      document.body.addEventListener("click", function (e) {
+        var a = e.target.closest("[data-add]"); if (a) { S.add(a.getAttribute("data-add")); return; }
+        var d = e.target.closest("[data-dec]"); if (d) { S.dec(d.getAttribute("data-dec")); return; }
+        var o = e.target.closest("[data-open]"); if (o) { openDetail(o.getAttribute("data-open")); return; }
+        var c = e.target.closest("[data-close]"); if (c) { document.getElementById(c.getAttribute("data-close")).classList.remove("is-open"); return; }
+        if (e.target.classList.contains("bs-bg")) e.target.classList.remove("is-open");
+      });
+
+      S.subscribe(function () {
+        updateBar(); renderGrid();
+        if (document.getElementById("cartSheet").classList.contains("is-open")) openCart();
+      });
+      renderChips(); renderGrid(); updateBar();
+    })();
+  </script>
+</body>
+</html>

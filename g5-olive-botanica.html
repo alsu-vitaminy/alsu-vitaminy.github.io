@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зелёный 5 · Оливковая роща — Каталог витаминов Алсу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/botanical-base.css" />
+  <style>
+    :root {
+      --bg: #F9FAF3;
+      --surface: #FFFFFF;
+      --ink: #2B331E;
+      --ink-soft: #636B54;
+      --primary: #526B2E;
+      --primary-soft: #ECF2E1;
+      --warm: #D5C59A;
+      --line: #E2E6D5;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    img { max-width: 100%; display: block; }
+    button, input, select { font-family: inherit; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+    .top-strip {
+      background: var(--primary); color: #F9FAF3; font-size: 12px; padding: 8px 14px; text-align: center;
+    }
+    .top-strip a { color: #FFF5C8; font-weight: 800; text-decoration: none; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(249,250,243,.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .h-row { min-height: 68px; padding: 8px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 28px; font-weight: 700; }
+    .h-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .h-tel { padding: 8px 13px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .h-wa { padding: 8px 14px; border-radius: 10px; background: #20A055; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .h-cart { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--primary); background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+    /* Split Olive Hero */
+    .hero { padding: 28px 0 22px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.3fr .9fr; gap: 20px; align-items: stretch;
+    }
+    .hero-main {
+      background: linear-gradient(145deg, #EEF3E2 0%, #F9FAF3 65%, #F2EDE0 100%);
+      border: 1px solid var(--line); border-radius: 26px; padding: clamp(24px, 4vw, 42px);
+      position: relative; overflow: hidden;
+    }
+    .olive-svg { position: absolute; right: -14px; bottom: -14px; width: 210px; opacity: .28; pointer-events: none; }
+    .hero-main h1 { font-family: var(--serif); font-size: clamp(32px, 4.4vw, 48px); line-height: 1.06; margin: 10px 0 12px; position: relative; z-index: 2; }
+    .hero-main p { margin: 0 0 20px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; position: relative; z-index: 2; max-width: 520px; }
+    .hero-side {
+      background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .hero-side h3 { font-family: var(--serif); font-size: 26px; margin: 0; }
+    .contact-big-num { font-size: 22px; font-weight: 800; color: var(--primary); text-decoration: none; display: inline-block; margin: 4px 0; }
+    .contact-big-num:hover { text-decoration: underline; }
+
+    /* Sections */
+    .sec-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0 22px; }
+    .sec-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+      text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+    }
+    .sec-card.is-active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sec-card-top { display: flex; justify-content: space-between; align-items: center; }
+    .sec-card-title { font-size: 16px; font-weight: 800; }
+    .sec-card-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .sec-card.is-active .sec-card-badge { background: rgba(255,255,255,.22); color: #fff; }
+    .sec-card-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+    .sec-card.is-active .sec-card-desc { color: rgba(255,255,255,.86); }
+
+    .controls { display: grid; gap: 10px; margin-bottom: 18px; }
+    .sec-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sec-tab { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .sec-tab.is-active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sub-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+    .sub-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-soft); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .sub-chip.is-active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); font-weight: 700; }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-row input { flex: 1 1 240px; height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 14px; outline: none; }
+    .search-row select { height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 13px; }
+    .sec-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .sec-meta h2 { font-family: var(--serif); font-size: 32px; margin: 0; }
+    .sec-meta span { font-size: 12px; color: var(--ink-soft); }
+
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-bottom: 46px; }
+    .p-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .p-media { position: relative; aspect-ratio: 4/3; background: #EFF2E6; overflow: hidden; cursor: pointer; }
+    .p-media img { width: 100%; height: 100%; object-fit: cover; }
+    .p-badge { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 8px; background: rgba(249,250,243,.94); color: var(--primary); font-size: 11px; font-weight: 800; }
+    .p-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .p-meta { font-size: 11.5px; color: var(--ink-soft); margin-bottom: 4px; }
+    .p-title { margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.3; cursor: pointer; }
+    .p-desc { margin: 0 0 12px; font-size: 13px; color: var(--ink-soft); line-height: 1.5; flex: 1; }
+    .p-price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .p-price { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .p-more-link { border: 0; background: none; color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-wa-sm { display: inline-flex; align-items: center; justify-content: center; height: 38px; border-radius: 10px; background: #20A055; color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 700; }
+    .btn-cart-add { height: 38px; border-radius: 10px; border: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .qty-pill { height: 38px; border-radius: 10px; background: var(--primary); color: #fff; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; text-align: center; font-weight: 800; }
+    .qty-pill button { border: 0; background: none; color: #fff; font-size: 16px; cursor: pointer; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; text-align: center; font-size: 12.5px; color: var(--ink-soft); }
+
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .sec-cards, .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .sec-cards, .catalog-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    🌿 Витамины из Турции, США и Канады · По вопросам покупки: <a href="tel:+79375280789">+7 937 528-07-89</a> · <a href="https://wa.me/79375280789" target="_blank" rel="noopener">Написать в WhatsApp</a>
+  </div>
+
+  <header>
+    <div class="wrap h-row">
+      <a href="#top" class="brand">Оливковая роща · Алсу</a>
+      <div class="h-acts">
+        <a class="h-tel" href="tel:+79375280789">+7 937 528-07-89</a>
+        <a class="h-wa" href="https://wa.me/79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!" target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" class="h-cart" data-open-cart>Корзина (<span data-cart-count>0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+        <svg class="olive-svg" viewBox="0 0 220 200" fill="none" aria-hidden="true">
+          <path d="M10 190C70 140 130 95 205 28" stroke="#526B2E" stroke-width="3"/>
+          <ellipse cx="95" cy="115" rx="28" ry="11" transform="rotate(-32 95 115)" fill="#7A964D"/>
+          <ellipse cx="140" cy="88" rx="26" ry="10" transform="rotate(24 140 88)" fill="#526B2E"/>
+          <ellipse cx="158" cy="52" rx="24" ry="9" transform="rotate(-22 158 52)" fill="#95B068"/>
+          <circle cx="118" cy="108" r="7" fill="#415325"/>
+          <circle cx="164" cy="76" r="7" fill="#415325"/>
+        </svg>
+        <span style="font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.08em;">Зелёный вариант 05 · Оливковая роща</span>
+        <h1>Натуральные витамины и БАДы с честным составом</h1>
+        <p>Отдельные разделы для детей, взрослых и коллагенов. Все фотографии упаковок реальные — можно спокойно изучить описание, состав и цены.</p>
+      </div>
+      <div class="hero-side">
+        <div>
+          <h3>Связаться с Алсу</h3>
+          <p style="margin:6px 0 8px;font-size:13px;color:var(--ink-soft);">Нажмите на номер или кнопку ниже, чтобы сразу перейти в WhatsApp:</p>
+          <a class="contact-big-num" href="tel:+79375280789">+7 937 528-07-89</a>
+        </div>
+        <div style="display:grid;gap:8px;">
+          <a class="btn-wa" href="https://wa.me/79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BE%D0%B1%D1%80%D0%B5%D1%81%D1%82%D0%B8%20%D0%B2%D0%B8%D1%82%D0%B0%D0%BC%D0%B8%D0%BD%D1%8B." target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <a class="btn-outline" href="https://t.me/budem_zdorovimy" target="_blank" rel="noopener" style="padding:9px;">Telegram</a>
+            <button type="button" class="btn-outline" data-copy-max style="padding:9px;">MAX</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="catalog">
+    <div class="sec-cards" id="sectionCards"></div>
+
+    <div class="controls">
+      <div class="sec-tabs" id="sectionTabs"></div>
+      <div class="sub-tags" id="subTags"></div>
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="Поиск по названию, бренду или составу..." />
+        <select id="sortSelect">
+          <option value="popular">По популярности</option>
+          <option value="price_asc">Дешевле</option>
+          <option value="price_desc">Дороже</option>
+          <option value="new">Новинки</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sec-meta">
+      <h2 id="catalogHeading">Весь каталог</h2>
+      <span id="catalogCount">38 позиций</span>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </main>
+
+  <footer class="wrap">
+    Алсу · Витамины и БАДы · <a href="tel:+79375280789" style="color:var(--primary);font-weight:700;">+7 937 528-07-89</a> · Ежедневно 09:00-22:00 · БАД не является лекарством.
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="shared/store.js"></script>
+  <script src="shared/switcher.js"></script>
+  <script src="shared/botanical-engine.js"></script>
+  <script>AlsuBotanical.init({ id: "g5" });</script>
+</body>
+</html>

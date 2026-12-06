@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зелёный 1 · Весенний сад — Каталог витаминов Алсу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/botanical-base.css" />
+  <style>
+    :root {
+      --bg: #F4FAF5;
+      --surface: #FFFFFF;
+      --ink: #173022;
+      --ink-soft: #4F6B5A;
+      --primary: #257A4B;
+      --primary-soft: #E3F4E9;
+      --blossom: #E68A9E;
+      --blossom-soft: #FFF0F3;
+      --line: #D4E8DA;
+      --font: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); }
+    img { max-width: 100%; display: block; }
+    button, input, select { font-family: inherit; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    .hdr {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(244, 250, 245, .94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .hdr-row {
+      min-height: 68px; padding: 8px 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-leaf {
+      width: 38px; height: 38px; border-radius: 14px;
+      background: linear-gradient(135deg, #2B8A56, #4BAE74);
+      display: grid; place-items: center; flex: 0 0 38px;
+    }
+    .brand b { display: block; font-size: 16px; line-height: 1.15; }
+    .brand small { display: block; font-size: 11px; color: var(--ink-soft); }
+
+    .hdr-contacts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tel-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+      color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 700;
+    }
+    .tel-link:hover { border-color: var(--primary); color: var(--primary); }
+    .wa-top {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: #20A055; color: #fff; text-decoration: none;
+      font-size: 13px; font-weight: 700;
+    }
+    .cart-top {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 999px; border: 0;
+      background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .cnt-dot {
+      min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+      background: #76D69B; color: #0F291A; font-size: 11px; font-weight: 800;
+      display: inline-grid; place-items: center;
+    }
+
+    /* Spring Garden Hero with leaves & blossoms SVG */
+    .hero { padding: 24px 0 18px; }
+    .hero-box {
+      position: relative; overflow: hidden;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #E7F6EC 0%, #F7FCF8 55%, #FFF4F6 100%);
+      border: 1px solid var(--line);
+      padding: clamp(24px, 4vw, 46px);
+    }
+    .flora-tr { position: absolute; top: -12px; right: -12px; width: 220px; opacity: .9; pointer-events: none; }
+    .flora-bl { position: absolute; bottom: -18px; left: -14px; width: 170px; opacity: .7; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 2; max-width: 660px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(255,255,255,.92); border: 1px solid var(--line);
+      color: var(--primary); font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(26px, 4.2vw, 44px); line-height: 1.1; letter-spacing: -.025em; }
+    .hero p { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-btns .btn-wa { width: auto; padding: 13px 22px; border-radius: 999px; }
+    .hero-btns .tel-hero {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 13px 20px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--primary); color: var(--primary);
+      text-decoration: none; font-size: 14px; font-weight: 700;
+    }
+
+    /* 3 Main Sections Requested by Alsu */
+    .sec-cards {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+      margin: 18px 0 22px;
+    }
+    .sec-card {
+      text-align: left; padding: 18px; border-radius: 22px;
+      border: 1.5px solid var(--line); background: var(--surface);
+      cursor: pointer; transition: all .16s;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .sec-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .sec-card.is-active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 12px 26px rgba(37, 122, 75, .22);
+    }
+    .sec-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sec-card-title { font-size: 17px; font-weight: 800; }
+    .sec-card-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .sec-card.is-active .sec-card-badge { background: rgba(255,255,255,.22); color: #fff; }
+    .sec-card-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+    .sec-card.is-active .sec-card-desc { color: rgba(255,255,255,.86); }
+
+    /* Tabs + search */
+    .cat-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .sec-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .sec-tabs::-webkit-scrollbar { display: none; }
+    .sec-tab {
+      flex: 0 0 auto; padding: 9px 15px; border-radius: 999px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .sec-tab.is-active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-cnt { opacity: .75; font-size: 12px; margin-left: 3px; }
+    .sub-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+    .sub-chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(255,255,255,.7); color: var(--ink-soft); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .sub-chip.is-active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); font-weight: 700; }
+
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-row input {
+      flex: 1 1 240px; height: 44px; padding: 0 16px; border-radius: 14px;
+      border: 1px solid var(--line); background: #fff; font-size: 14px; color: var(--ink); outline: none;
+    }
+    .search-row input:focus { border-color: var(--primary); }
+    .search-row select {
+      height: 44px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); font-size: 13px;
+    }
+    .sec-meta { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 14px; }
+    .sec-meta h2 { margin: 0; font-size: 22px; font-weight: 800; }
+    .sec-meta span { font-size: 12px; color: var(--ink-soft); font-weight: 600; }
+
+    /* Grid & Cards */
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 44px; }
+    .p-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .16s, box-shadow .16s;
+    }
+    .p-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(37,122,75,.09); }
+    .p-media { position: relative; aspect-ratio: 4/3; background: #ECF5EE; overflow: hidden; cursor: pointer; }
+    .p-media img { width: 100%; height: 100%; object-fit: cover; }
+    .p-badge {
+      position: absolute; top: 10px; left: 10px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.94); color: var(--primary); font-size: 11px; font-weight: 800;
+    }
+    .p-body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+    .p-meta { font-size: 11.5px; color: var(--ink-soft); font-weight: 600; margin-bottom: 4px; }
+    .p-title { margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.3; cursor: pointer; }
+    .p-desc { margin: 0 0 12px; font-size: 13px; line-height: 1.48; color: var(--ink-soft); flex: 1; }
+    .p-price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .p-price { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .p-price.is-req { font-size: 14px; color: var(--primary); }
+    .p-more-link { border: 0; background: none; color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
+    .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-wa-sm {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 38px; border-radius: 12px; background: #20A055; color: #fff;
+      text-decoration: none; font-size: 12.5px; font-weight: 700;
+    }
+    .btn-cart-add {
+      height: 38px; border-radius: 12px; border: 1px solid var(--primary);
+      background: var(--primary-soft); color: var(--primary); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-cart-add:hover { background: var(--primary); color: #fff; }
+    .qty-pill {
+      height: 38px; border-radius: 12px; background: var(--primary); color: #fff;
+      display: grid; grid-template-columns: 32px 1fr 32px; align-items: center; text-align: center; font-weight: 800; font-size: 13px;
+    }
+    .qty-pill button { border: 0; background: none; color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; }
+
+    /* Contact Footer */
+    .contact-card {
+      background: linear-gradient(135deg, #1E5F3B, #2E8454); color: #fff;
+      border-radius: 26px; padding: 26px; margin-bottom: 34px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .contact-card h3 { margin: 0 0 6px; font-size: 22px; }
+    .contact-card p { margin: 0; font-size: 14px; opacity: .9; }
+    .contact-card a.big-tel { color: #FFF8D6; font-weight: 800; text-decoration: underline; }
+    .cc-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cc-btn {
+      padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.14); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .cc-btn.is-white { background: #fff; color: #1E5F3B; border-color: #fff; }
+    footer { text-align: center; font-size: 12px; color: var(--ink-soft); padding-bottom: 36px; }
+
+    @media (max-width: 900px) {
+      .sec-cards, .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .sec-cards { grid-template-columns: 1fr; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .flora-tr { width: 135px; opacity: .55; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap hdr-row">
+      <a href="#top" class="brand">
+        <span class="brand-leaf" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 19C5 10 11 5 20 4C19 13 14 19 5 19Z" fill="#fff"/><path d="M5 19L14 10" stroke="#257A4B" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <b>Алсу · Витамины и БАДы</b>
+          <small>Природная забота о здоровье семьи</small>
+        </div>
+      </a>
+      <div class="hdr-contacts">
+        <a class="tel-link" href="tel:+79375280789">📞 +7 937 528-07-89</a>
+        <a class="wa-top" href="https://wa.me/79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%20%D0%B2%D0%B8%D1%82%D0%B0%D0%BC%D0%B8%D0%BD%D0%B0%D0%BC." target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" class="cart-top" data-open-cart>Заказ <span class="cnt-dot" data-cart-count>0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-box">
+        <!-- Decorative botanical leaves & flowers (no living creatures) -->
+        <svg class="flora-tr" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+          <path d="M210 10C155 45 120 95 95 165" stroke="#2D8655" stroke-width="3" stroke-linecap="round"/>
+          <path d="M165 42C130 30 108 42 102 68C134 72 155 62 165 42Z" fill="#77C794"/>
+          <path d="M138 82C174 72 196 86 202 114C168 118 148 106 138 82Z" fill="#4BA871"/>
+          <path d="M116 118C84 106 60 118 52 142C84 148 106 138 116 118Z" fill="#9BDAB1"/>
+          <circle cx="176" cy="54" r="14" fill="#F8D2DC"/>
+          <circle cx="192" cy="64" r="12" fill="#F5BECA"/>
+          <circle cx="176" cy="74" r="12" fill="#F8D2DC"/>
+          <circle cx="164" cy="64" r="12" fill="#FCE2E8"/>
+          <circle cx="177" cy="64" r="6" fill="#F4C44E"/>
+        </svg>
+        <svg class="flora-bl" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <path d="M10 170C50 135 88 106 135 90" stroke="#3E9663" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M55 135C44 104 58 84 82 76C88 106 78 124 55 135Z" fill="#9EDBB4"/>
+          <path d="M88 114C110 126 132 122 148 104C122 92 102 96 88 114Z" fill="#6EC28D"/>
+        </svg>
+        <div class="hero-inner">
+          <span class="hero-pill">🌿 Зелёный вариант 01 · Весенний сад</span>
+          <h1>Витамины и БАДы от Алсу для детей и взрослых</h1>
+          <p>
+            Оригинальные витамины из Турции, США и Канады с описаниями и ценами. Выбирайте нужные баночки в каталоге и пишите сразу в WhatsApp по вопросам заказа и наличия.
+          </p>
+          <div class="hero-btns">
+            <a class="btn-wa" href="https://wa.me/79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B8%D1%82%D0%B0%D0%BC%D0%B8%D0%BD%D1%8B." target="_blank" rel="noopener">Написать Алсу в WhatsApp</a>
+            <a class="tel-hero" href="tel:+79375280789">📞 +7 937 528-07-89</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-cards" id="sectionCards"></div>
+    </div>
+  </section>
+
+  <main class="wrap" id="catalog">
+    <div class="cat-bar">
+      <div class="sec-tabs" id="sectionTabs"></div>
+      <div class="sub-tags" id="subTags"></div>
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="Поиск витаминов: магний, коллаген, D3, омега, детские..." />
+        <select id="sortSelect" aria-label="Сортировка">
+          <option value="popular">Сначала популярные</option>
+          <option value="price_asc">Сначала дешевле</option>
+          <option value="price_desc">Сначала дороже</option>
+          <option value="new">Сначала новинки</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sec-meta">
+      <h2 id="catalogHeading">Весь каталог</h2>
+      <span id="catalogCount">38 позиций</span>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+
+    <section class="contact-card">
+      <div>
+        <h3>По вопросам приобретения и подбора</h3>
+        <p>
+          Напишите Алсу в WhatsApp или позвоните по телефону <a class="big-tel" href="tel:+79375280789">+7 937 528-07-89</a> · Ежедневно 09:00-22:00
+        </p>
+      </div>
+      <div class="cc-btns">
+        <a class="cc-btn is-white" href="https://wa.me/79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B8%D1%82%D0%B0%D0%BC%D0%B8%D0%BD%D1%8B." target="_blank" rel="noopener">Открыть WhatsApp</a>
+        <a class="cc-btn" href="https://t.me/budem_zdorovimy" target="_blank" rel="noopener">Telegram</a>
+        <button type="button" class="cc-btn" data-copy-max>MAX</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Алсу · Витамины и БАДы · +7 937 528-07-89 · БАД не является лекарственным средством.
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="shared/store.js"></script>
+  <script src="shared/switcher.js"></script>
+  <script src="shared/botanical-engine.js"></script>
+  <script>AlsuBotanical.init({ id: "g1" });</script>
+</body>
+</html>

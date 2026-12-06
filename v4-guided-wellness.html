@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вариант 4 · Умный подбор витаминов — Каталог Алсу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-soft: #F5F8F7;
+      --ink: #162623;
+      --ink-soft: #596B67;
+      --jade: #166B5A;
+      --jade-soft: #E5F4F0;
+      --apricot: #E98B52;
+      --apricot-soft: #FFF1E8;
+      --line: #E2ECE9;
+      --font: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); }
+    img { max-width: 100%; display: block; }
+    button, input, select { font-family: inherit; }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .h-row { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; }
+    .brand-dot {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--jade), #25967E);
+      color: #fff; display: grid; place-items: center; font-size: 16px;
+    }
+    .cart-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 12px; border: 0;
+      background: var(--jade); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .cart-cnt {
+      background: var(--apricot); color: #fff; border-radius: 8px;
+      padding: 2px 7px; font-size: 12px; font-weight: 800;
+    }
+
+    /* Interactive 3-step Guided Quiz Hero (Care/of + Baymard pattern) */
+    .quiz-band {
+      background: linear-gradient(180deg, #EFF8F5 0%, #FFFFFF 100%);
+      padding: 36px 0 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    .quiz-shell {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: clamp(22px, 3.5vw, 36px);
+      box-shadow: 0 18px 42px rgba(22, 107, 90, .07);
+    }
+    .quiz-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      margin-bottom: 18px;
+    }
+    .quiz-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--apricot-soft); color: #B45B26;
+      font-size: 12px; font-weight: 800;
+    }
+    .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+    .progress-bar { width: 140px; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--jade); border-radius: 999px; transition: width .25s; }
+
+    .quiz-shell h1 {
+      margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.15; font-weight: 800;
+    }
+    .quiz-sub { margin: 0 0 22px; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    .step-box {
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 18px;
+      padding: 16px;
+    }
+    .step-num { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--jade); margin-bottom: 6px; }
+    .step-title { font-size: 15px; font-weight: 800; margin: 0 0 12px; }
+    .opt-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .opt-chip {
+      padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: all .14s;
+    }
+    .opt-chip:hover { border-color: var(--jade); }
+    .opt-chip.is-selected {
+      background: var(--jade); color: #fff; border-color: var(--jade);
+      box-shadow: 0 4px 12px rgba(22, 107, 90, .24);
+    }
+
+    .quiz-summary {
+      margin-top: 18px; padding: 14px 16px; border-radius: 16px;
+      background: var(--jade-soft);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .quiz-summary-text { font-size: 13px; font-weight: 700; color: var(--jade); }
+    .reset-link {
+      border: 0; background: #fff; color: var(--ink); padding: 7px 14px;
+      border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Color-coded category pills */
+    .cat-strip {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 24px 0 14px;
+    }
+    .color-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink);
+    }
+    .color-pill .swatch { width: 10px; height: 10px; border-radius: 50%; }
+    .color-pill.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .search-line {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px;
+    }
+    .search-line input {
+      flex: 1 1 260px; height: 42px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid var(--line); font-size: 14px; outline: none;
+    }
+    .search-line input:focus { border-color: var(--jade); }
+    .search-line select {
+      height: 42px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); font-size: 13px;
+    }
+
+    /* Cards with color top accent */
+    .grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+      padding-bottom: 56px;
+    }
+    .g-card {
+      border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+      background: #fff; display: flex; flex-direction: column;
+      transition: transform .16s, box-shadow .16s;
+    }
+    .g-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(22, 38, 35, .07); }
+    .g-top-bar { height: 5px; width: 100%; }
+    .g-media { position: relative; aspect-ratio: 4/3; background: var(--bg-soft); overflow: hidden; cursor: pointer; }
+    .g-media img { width: 100%; height: 100%; object-fit: cover; }
+    .match-badge {
+      position: absolute; top: 10px; left: 10px;
+      padding: 5px 10px; border-radius: 8px;
+      background: var(--jade); color: #fff; font-size: 11px; font-weight: 800;
+    }
+    .form-tag {
+      position: absolute; bottom: 10px; right: 10px;
+      padding: 4px 10px; border-radius: 8px;
+      background: rgba(255,255,255,.94); color: var(--ink); font-size: 11px; font-weight: 700;
+    }
+    .g-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .g-cat-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+    .g-title { font-size: 16px; font-weight: 800; margin: 0 0 6px; line-height: 1.3; cursor: pointer; }
+    .g-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 12px; flex: 1; }
+    .g-why {
+      font-size: 12px; background: var(--bg-soft); padding: 8px 10px; border-radius: 10px;
+      color: var(--jade); font-weight: 600; margin-bottom: 12px;
+    }
+    .g-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .g-price { font-size: 18px; font-weight: 800; }
+    .g-btn {
+      padding: 9px 14px; border-radius: 10px; border: 0;
+      background: var(--jade); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .g-btn:hover { background: #115547; }
+    .g-qty {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--jade-soft); color: var(--jade); border-radius: 10px; padding: 4px 8px; font-weight: 800;
+    }
+    .g-qty button { border: 0; background: var(--jade); color: #fff; width: 24px; height: 24px; border-radius: 7px; cursor: pointer; font-weight: 800; }
+
+    /* Modal */
+    .ov { position: fixed; inset: 0; z-index: 100; background: rgba(22,38,35,.45); display: none; place-items: center; padding: 16px; }
+    .ov.is-open { display: grid; }
+    .dlg { width: min(560px, 100%); max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 22px; padding: 22px; }
+    .dlg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .x { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-soft); cursor: pointer; font-size: 18px; }
+    .ch-btn {
+      display: block; width: 100%; text-align: center; padding: 12px; border-radius: 12px;
+      color: #fff; font-weight: 700; font-size: 13px; border: 0; cursor: pointer; text-decoration: none; margin-top: 8px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.is-show { opacity: 1; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 42px; text-align: center; font-size: 12px; color: var(--ink-soft); }
+
+    @media (max-width: 960px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap h-row">
+      <a href="#top" class="brand"><span class="brand-dot">✦</span> Алсу · Умный подбор</a>
+      <button type="button" class="cart-btn" id="openCart">
+        <span>Мой набор</span><span class="cart-cnt" id="cartCnt">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="quiz-band" id="top">
+    <div class="wrap">
+      <div class="quiz-shell">
+        <div class="quiz-top">
+          <span class="quiz-badge">04 · Умный подборщик для большого каталога (на вырост до 100+ БАД)</span>
+          <div class="progress-wrap">
+            <span id="progText">Выбрано 0 из 3 шагов</span>
+            <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:12%;"></div></div>
+          </div>
+        </div>
+        <h1>Подберите нужные витамины за 15 секунд</h1>
+        <p class="quiz-sub">Отметьте 1–3 параметра ниже — любой шаг можно пропустить или поменять. Каталог сразу выделит подходящие упаковки.</p>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-num">Шаг 1 · Для кого</div>
+            <div class="step-title">Кому выбираете?</div>
+            <div class="opt-list" id="stepAudience">
+              <button type="button" class="opt-chip is-selected" data-aud="all">Любой</button>
+              <button type="button" class="opt-chip" data-aud="women">Для женщины</button>
+              <button type="button" class="opt-chip" data-aud="kids">Для ребёнка</button>
+              <button type="button" class="opt-chip" data-aud="family">Для всей семьи</button>
+              <button type="button" class="opt-chip" data-aud="men">Для мужчины</button>
+            </div>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Шаг 2 · Цель</div>
+            <div class="step-title">Что сейчас важнее?</div>
+            <div class="opt-list" id="stepGoal">
+              <button type="button" class="opt-chip is-selected" data-goal="all">Все задачи</button>
+              <button type="button" class="opt-chip" data-goal="beauty">Красота и баланс</button>
+              <button type="button" class="opt-chip" data-goal="calm">Сон и спокойствие</button>
+              <button type="button" class="opt-chip" data-goal="energy">Энергия и тонус</button>
+              <button type="button" class="opt-chip" data-goal="immunity">Базовые витамины</button>
+              <button type="button" class="opt-chip" data-goal="digestion">Пищеварение</button>
+              <button type="button" class="opt-chip" data-goal="kids">Детские</button>
+            </div>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Шаг 3 · Формат</div>
+            <div class="step-title">Удобная форма приёма</div>
+            <div class="opt-list" id="stepForm">
+              <button type="button" class="opt-chip is-selected" data-form="all">Любая</button>
+              <button type="button" class="opt-chip" data-form="капсулы">Капсулы</button>
+              <button type="button" class="opt-chip" data-form="таблетки">Таблетки</button>
+              <button type="button" class="opt-chip" data-form="капли">Капли</button>
+              <button type="button" class="opt-chip" data-form="саше">Саше</button>
+              <button type="button" class="opt-chip" data-form="мармеладки">Мармеладки</button>
+              <button type="button" class="opt-chip" data-form="жидкость">Жидкость</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-summary">
+          <div class="quiz-summary-text" id="quizSummaryText">Показан весь каталог (38 позиций)</div>
+          <button type="button" class="reset-link" id="resetQuiz">Сбросить подбор</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="cat-strip" id="catStrip"></div>
+    <div class="search-line">
+      <input type="search" id="qInput" placeholder="Или введите название, бренд, вещество (магний, цинк, D3, инозитол)..." />
+      <select id="sortSel">
+        <option value="popular">Сначала популярные</option>
+        <option value="price_asc">Сначала дешевле</option>
+        <option value="price_desc">Сначала дороже</option>
+        <option value="new">Сначала новинки</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer class="wrap">
+    Алсу · Витамины и БАДы · Telegram @budem_zdorovimy · MAX и WhatsApp: +7 937 528-07-89 · БАД не является лекарством.
+  </footer>
+
+  <div class="ov" id="detailOv"><div class="dlg" id="detailDlg"></div></div>
+  <div class="ov" id="cartOv"><div class="dlg" id="cartDlg"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="shared/store.js"></script>
+  <script src="shared/switcher.js"></script>
+  <script>
+    (function () {
+      AlsuSwitcher.mount("v4");
+      var S = window.AlsuStore;
+      var esc = S.escapeHtml;
+      var catalog = S.getCatalog();
+      var products = catalog.products;
+      var info = catalog.storeInfo;
+
+      var CAT_COLORS = {
+        women: "#C96A88",
+        magnesium: "#2A8571",
+        vitamins: "#E09F3E",
+        kids: "#E77C4E",
+        omega: "#3A7CA5",
+        detox: "#6A8D56"
+      };
+
+      var state = { audience: "all", goal: "all", form: "all", category: "all", query: "", sort: "popular" };
+      var $toast = document.getElementById("toast");
+      var tt = null;
+      function toast(m) { $toast.textContent = m; $toast.classList.add("is-show"); clearTimeout(tt); tt = setTimeout(function () { $toast.classList.remove("is-show"); }, 2400); }
+
+      function renderCats() {
+        var html = '<button type="button" class="color-pill' + (state.category === "all" ? ' is-active' : '') + '" data-cat="all">Все разделы</button>';
+        info.categories.forEach(function (c) {
+          html += '<button type="button" class="color-pill' + (state.category === c.id ? ' is-active' : '') + '" data-cat="' + esc(c.id) + '">' +
+            '<span class="swatch" style="background:' + (CAT_COLORS[c.id] || "#166B5A") + ';"></span>' + esc(c.shortLabel) +
+          '</button>';
+        });
+        document.getElementById("catStrip").innerHTML = html;
+      }
+
+      function updateProgress(matchCount) {
+        var stepsDone = (state.audience !== "all" ? 1 : 0) + (state.goal !== "all" ? 1 : 0) + (state.form !== "all" ? 1 : 0);
+        document.getElementById("progText").textContent = "Выбрано " + stepsDone + " из 3 шагов";
+        document.getElementById("progFill").style.width = (stepsDone === 0 ? 12 : stepsDone * 33.3) + "%";
+        document.getElementById("quizSummaryText").textContent = stepsDone > 0
+          ? "Подобрано под ваш запрос: " + matchCount + " позиций"
+          : "Показан весь каталог (" + matchCount + " позиций)";
+      }
+
+      function renderGrid() {
+        var list = S.filterProducts(products, state);
+        var isGuided = state.audience !== "all" || state.goal !== "all" || state.form !== "all";
+        updateProgress(list.length);
+
+        if (!list.length) {
+          document.getElementById("grid").innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;border:1px dashed var(--line);border-radius:20px;">По этой комбинации фильтров товаров пока нет. Попробуйте выбрать «Любая форма» или нажмите «Сбросить подбор».</div>';
+          return;
+        }
+
+        document.getElementById("grid").innerHTML = list.map(function (p) {
+          var mainCat = p.categories[0] || "vitamins";
+          var color = CAT_COLORS[mainCat] || "#166B5A";
+          var catObj = info.categories.filter(function (c) { return c.id === mainCat; })[0];
+          var q = S.getQty(p.id);
+          var act = q > 0
+            ? '<div class="g-qty"><button type="button" data-dec="' + esc(p.id) + '">-</button><span>' + q + '</span><button type="button" data-add="' + esc(p.id) + '">+</button></div>'
+            : '<button type="button" class="g-btn" data-add="' + esc(p.id) + '">+ В набор</button>';
+
+          var whyLine = isGuided
+            ? '<div class="g-why">Подходит: ' + esc(p.form) + ' · ' + esc(p.pack) + ' · ' + esc(p.country) + '</div>'
+            : '';
+
+          return (
+            '<article class="g-card">' +
+              '<div class="g-top-bar" style="background:' + color + ';"></div>' +
+              '<div class="g-media" data-open="' + esc(p.id) + '">' +
+                '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" />' +
+                (isGuided ? '<span class="match-badge">Подходит вам</span>' : (p.badge ? '<span class="match-badge" style="background:' + color + ';">' + esc(p.badge) + '</span>' : '')) +
+                '<span class="form-tag">' + esc(p.form) + '</span>' +
+              '</div>' +
+              '<div class="g-body">' +
+                '<div class="g-cat-label" style="color:' + color + ';">' + esc(catObj ? catObj.shortLabel : p.brand) + ' · ' + esc(p.brand) + '</div>' +
+                '<h3 class="g-title" data-open="' + esc(p.id) + '">' + esc(p.title) + '</h3>' +
+                '<p class="g-desc">' + esc(p.shortDesc) + '</p>' +
+                whyLine +
+                '<div class="g-foot">' +
+                  '<div class="g-price">' + esc(p.priceLabel) + '</div>' +
+                  act +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function openDetail(id) {
+        var p = S.getProductById(id);
+        if (!p) return;
+        document.getElementById("detailDlg").innerHTML =
+          '<div class="dlg-head"><strong>' + esc(p.brand) + ' · ' + esc(p.country) + '</strong><button type="button" class="x" data-close="detailOv">×</button></div>' +
+          '<img src="' + esc(p.image) + '" style="width:100%;max-height:280px;object-fit:cover;border-radius:14px;margin-bottom:14px;" />' +
+          '<h3 style="margin:0 0 6px;font-size:22px;">' + esc(p.title) + '</h3>' +
+          '<div style="font-size:19px;font-weight:800;color:var(--jade);margin-bottom:12px;">' + esc(p.priceLabel) + ' · ' + esc(p.pack) + '</div>' +
+          '<ul style="padding-left:18px;margin:0 0 14px;font-size:13px;line-height:1.6;">' + p.composition.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
+          '<div style="font-size:13px;color:var(--ink-soft);line-height:1.6;white-space:pre-line;margin-bottom:16px;">' + esc(p.fullText) + '</div>' +
+          '<button type="button" class="ch-btn" style="background:var(--jade);" id="dAdd">Добавить в мой набор</button>';
+        document.getElementById("dAdd").onclick = function () { S.add(p.id); toast("Добавлено в набор"); };
+        document.getElementById("detailOv").classList.add("is-open");
+      }
+
+      function renderCart() {
+        var sum = S.getCartSummary();
+        var box = document.getElementById("cartDlg");
+        if (!sum.items.length) {
+          box.innerHTML = '<div class="dlg-head"><strong>Ваш набор пока пуст</strong><button type="button" class="x" data-close="cartOv">×</button></div><p style="color:var(--ink-soft);">Отметьте нужные витамины — сформируется готовый список для Telegram, MAX или WhatsApp.</p>';
+          return;
+        }
+        var txt = S.buildOrderText(sum.items);
+        box.innerHTML =
+          '<div class="dlg-head"><strong>Мой набор (' + sum.count + ')</strong><button type="button" class="x" data-close="cartOv">×</button></div>' +
+          sum.items.map(function (it) {
+            var p = it.product;
+            return '<div style="display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;">' +
+              '<img src="' + esc(p.image) + '" style="width:52px;height:52px;object-fit:cover;border-radius:10px;" />' +
+              '<div style="flex:1;"><div style="font-weight:700;font-size:13px;">' + esc(p.title) + '</div><div style="font-size:12px;color:var(--ink-soft);">' + esc(p.priceLabel) + '</div></div>' +
+              '<div class="g-qty"><button type="button" data-dec="' + esc(p.id) + '">-</button><span>' + it.qty + '</span><button type="button" data-add="' + esc(p.id) + '">+</button></div>' +
+            '</div>';
+          }).join("") +
+          '<div style="display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin:12px 0;"><span>Итого</span><span>' + esc(sum.totalFormatted) + '</span></div>' +
+          '<button type="button" class="ch-btn" style="background:#229ED9;" id="tgBtn">Скопировать набор и открыть Telegram</button>' +
+          '<button type="button" class="ch-btn" style="background:#5B46F6;" id="maxBtn">Скопировать набор для MAX (+7 937 528-07-89)</button>' +
+          '<a class="ch-btn" style="background:#166B5A;" href="' + esc(S.getWhatsAppOrderUrl(txt)) + '" target="_blank" rel="noopener">Отправить в WhatsApp</a>';
+        document.getElementById("tgBtn").onclick = function () {
+          S.copyOrPrompt(txt, {
+            title: "Скопируйте набор для Telegram",
+            hint: "Автокопирование недоступно. Скопируйте список ниже и отправьте Алсу в Telegram (@budem_zdorovimy):",
+            openUrl: S.getTelegramUrl(),
+            openLabel: "Открыть Telegram Алсу",
+            onCopied: function () { toast("Скопировано! Вставьте в Telegram Алсу"); }
+          });
+        };
+        document.getElementById("maxBtn").onclick = function () {
+          S.copyOrPrompt(txt, {
+            title: "Скопируйте набор для MAX",
+            hint: "Автокопирование недоступно. Скопируйте список ниже и отправьте в MAX (+7 937 528-07-89):",
+            onCopied: function () { toast("Набор скопирован для MAX (+7 937 528-07-89)"); }
+          });
+        };
+      }
+
+      function bindStep(containerId, attr, key) {
+        document.getElementById(containerId).addEventListener("click", function (e) {
+          var b = e.target.closest("[" + attr + "]");
+          if (!b) return;
+          state[key] = b.getAttribute(attr);
+          Array.prototype.forEach.call(document.querySelectorAll("#" + containerId + " .opt-chip"), function (el) {
+            el.classList.toggle("is-selected", el === b);
+          });
+          renderGrid();
+        });
+      }
+      bindStep("stepAudience", "data-aud", "audience");
+      bindStep("stepGoal", "data-goal", "goal");
+      bindStep("stepForm", "data-form", "form");
+
+      document.getElementById("resetQuiz").addEventListener("click", function () {
+        state = { audience: "all", goal: "all", form: "all", category: "all", query: "", sort: "popular" };
+        document.getElementById("qInput").value = "";
+        ["stepAudience", "stepGoal", "stepForm"].forEach(function (id) {
+          var chips = document.querySelectorAll("#" + id + " .opt-chip");
+          Array.prototype.forEach.call(chips, function (c, idx) { c.classList.toggle("is-selected", idx === 0); });
+        });
+        renderCats(); renderGrid();
+      });
+
+      document.getElementById("catStrip").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cat]");
+        if (!b) return;
+        state.category = b.getAttribute("data-cat");
+        renderCats(); renderGrid();
+      });
+      document.getElementById("qInput").addEventListener("input", function (e) { state.query = e.target.value; renderGrid(); });
+      document.getElementById("sortSel").addEventListener("change", function (e) { state.sort = e.target.value; renderGrid(); });
+      document.getElementById("openCart").addEventListener("click", function () { renderCart(); document.getElementById("cartOv").classList.add("is-open"); });
+
+      document.body.addEventListener("click", function (e) {
+        var a = e.target.closest("[data-add]"); if (a) { S.add(a.getAttribute("data-add")); toast("Добавлено в набор"); return; }
+        var d = e.target.closest("[data-dec]"); if (d) { S.dec(d.getAttribute("data-dec")); return; }
+        var o = e.target.closest("[data-open]"); if (o) { openDetail(o.getAttribute("data-open")); return; }
+        var c = e.target.closest("[data-close]"); if (c) { document.getElementById(c.getAttribute("data-close")).classList.remove("is-open"); return; }
+        if (e.target.classList.contains("ov")) e.target.classList.remove("is-open");
+      });
+
+      function sync() {
+        document.getElementById("cartCnt").textContent = S.getCartSummary().count;
+        renderGrid();
+        if (document.getElementById("cartOv").classList.contains("is-open")) renderCart();
+      }
+      S.subscribe(sync);
+      renderCats();
+      sync();
+    })();
+  </script>
+</body>
+</html>

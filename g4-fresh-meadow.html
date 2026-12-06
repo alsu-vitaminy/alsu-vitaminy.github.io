@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зелёный 4 · Луговая свежесть (Для телефона) — Каталог Алсу</title>
+  <link rel="stylesheet" href="shared/botanical-base.css" />
+  <style>
+    :root {
+      --bg: #F1F8F1;
+      --surface: #FFFFFF;
+      --ink: #172B1C;
+      --ink-soft: #536B58;
+      --primary: #2D8648;
+      --primary-soft: #E0F4E4;
+      --meadow: #E5B33C;
+      --line: #D3E6D6;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); padding-bottom: 84px; }
+    img { max-width: 100%; display: block; }
+    button, input, select { font-family: inherit; }
+
+    .app { max-width: 840px; margin: 0 auto; }
+
+    /* Compact Mobile-First Header */
+    .m-head {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+    }
+    .m-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .m-brand { display: flex; align-items: center; gap: 9px; }
+    .m-av {
+      width: 38px; height: 38px; border-radius: 13px;
+      background: linear-gradient(135deg, #2D8648, #5BB568);
+      color: #fff; display: grid; place-items: center; font-size: 18px;
+    }
+    .m-brand b { display: block; font-size: 15px; line-height: 1.15; }
+    .m-brand a { display: block; font-size: 12px; color: var(--primary); font-weight: 700; text-decoration: none; }
+
+    .view-sw { display: inline-flex; background: var(--bg); padding: 3px; border-radius: 10px; border: 1px solid var(--line); }
+    .view-sw button { border: 0; background: transparent; padding: 5px 9px; border-radius: 7px; font-size: 12px; font-weight: 700; color: var(--ink-soft); cursor: pointer; }
+    .view-sw button.is-active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+    .m-search { display: flex; gap: 8px; }
+    .m-search input {
+      flex: 1; height: 40px; padding: 0 13px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--bg); font-size: 14px; outline: none;
+    }
+    .m-search input:focus { background: #fff; border-color: var(--primary); }
+
+    /* Meadow greeting banner */
+    .meadow-banner {
+      margin: 12px 14px;
+      padding: 16px; border-radius: 20px;
+      background: linear-gradient(125deg, #287D42 0%, #449F5D 100%);
+      color: #fff; position: relative; overflow: hidden;
+    }
+    .meadow-svg { position: absolute; right: -8px; bottom: -10px; width: 130px; opacity: .28; pointer-events: none; }
+    .meadow-banner h1 { margin: 0 0 5px; font-size: 19px; position: relative; z-index: 2; }
+    .meadow-banner p { margin: 0 0 12px; font-size: 12.5px; opacity: .92; line-height: 1.45; position: relative; z-index: 2; max-width: 520px; }
+    .mb-links { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 2; }
+    .mb-links a {
+      padding: 8px 13px; border-radius: 10px; text-decoration: none; font-size: 12.5px; font-weight: 800;
+    }
+    .mb-wa { background: #fff; color: #1E6D37; }
+    .mb-tel { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.32); }
+
+    /* 3 Main Section Pills (Kids / Adults / Collagen) */
+    .sec-cards {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      padding: 0 14px 10px;
+    }
+    .sec-card {
+      text-align: left; padding: 12px; border-radius: 16px;
+      border: 1.5px solid var(--line); background: #fff; cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .sec-card.is-active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sec-card-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .sec-card-title { font-size: 13px; font-weight: 800; line-height: 1.2; }
+    .sec-card-badge { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .sec-card.is-active .sec-card-badge { background: rgba(255,255,255,.22); color: #fff; }
+    .sec-card-desc { font-size: 11px; color: var(--ink-soft); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .sec-card.is-active .sec-card-desc { color: rgba(255,255,255,.85); }
+
+    .rails { padding: 0 14px 10px; display: grid; gap: 8px; }
+    .sec-tabs, .sub-tags { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .sec-tabs::-webkit-scrollbar, .sub-tags::-webkit-scrollbar { display: none; }
+    .sec-tab, .sub-chip {
+      flex: 0 0 auto; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .sec-tab.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .sub-chip.is-active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    .sec-title-line { padding: 2px 14px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+    .sec-title-line h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .sec-title-line span { font-size: 12px; color: var(--ink-soft); }
+
+    /* Compact 2-column mobile grid */
+    .grid-wrap { padding: 0 14px 20px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .catalog-grid.is-list { grid-template-columns: 1fr; }
+    .p-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .catalog-grid.is-list .p-card { flex-direction: row; padding: 10px; gap: 10px; align-items: center; }
+    .p-media { position: relative; aspect-ratio: 1/1; background: #E9F3EA; overflow: hidden; cursor: pointer; }
+    .catalog-grid.is-list .p-media { width: 92px; height: 92px; flex: 0 0 92px; border-radius: 12px; }
+    .p-media img { width: 100%; height: 100%; object-fit: cover; }
+    .p-badge { position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,.94); color: var(--primary); font-size: 10px; font-weight: 800; }
+    .p-body { padding: 10px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .catalog-grid.is-list .p-body { padding: 0; }
+    .p-meta { font-size: 10.5px; color: var(--ink-soft); margin-bottom: 2px; }
+    .p-title { margin: 0 0 4px; font-size: 13.5px; font-weight: 800; line-height: 1.25; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .p-desc { margin: 0 0 8px; font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
+    .p-price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .p-price { font-size: 15.5px; font-weight: 800; }
+    .p-more-link { border: 0; background: none; color: var(--primary); font-size: 11px; font-weight: 700; cursor: pointer; padding: 0; }
+    .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-wa-sm { display: inline-flex; align-items: center; justify-content: center; height: 34px; border-radius: 9px; background: #20A055; color: #fff; text-decoration: none; font-size: 11.5px; font-weight: 800; }
+    .btn-cart-add { height: 34px; border-radius: 9px; border: 0; background: var(--primary-soft); color: var(--primary); font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .qty-pill { height: 34px; border-radius: 9px; background: var(--primary); color: #fff; display: grid; grid-template-columns: 26px 1fr 26px; align-items: center; text-align: center; font-weight: 800; font-size: 12px; }
+    .qty-pill button { border: 0; background: none; color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
+
+    /* Sticky bottom bar for smartphone thumb reach */
+    .bottom-dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line); padding: 9px 12px 12px;
+    }
+    .dock-inner { max-width: 840px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+    .dock-wa {
+      height: 48px; padding: 0 15px; border-radius: 13px; background: #20A055; color: #fff;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
+    }
+    .dock-cart {
+      height: 48px; padding: 0 16px; border-radius: 13px; border: 0;
+      background: var(--ink); color: #fff;
+      display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sec-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="m-head">
+      <div class="m-top">
+        <div class="m-brand">
+          <span class="m-av">🌿</span>
+          <div>
+            <b>Алсу · Витамины и БАДы</b>
+            <a href="tel:+79375280789">📞 +7 937 528-07-89</a>
+          </div>
+        </div>
+        <div class="view-sw">
+          <button type="button" id="viewGridBtn" class="is-active">Сетка</button>
+          <button type="button" id="viewListBtn">Список</button>
+        </div>
+      </div>
+      <div class="m-search">
+        <input type="search" id="searchInput" placeholder="Поиск: детские, магний, коллаген, омега..." />
+      </div>
+    </header>
+
+    <section class="meadow-banner">
+      <svg class="meadow-svg" viewBox="0 0 150 120" fill="none" aria-hidden="true">
+        <path d="M140 115C110 75 75 45 25 25" stroke="#fff" stroke-width="3"/>
+        <path d="M88 68C104 42 126 32 146 34C132 60 110 70 88 68Z" fill="#fff"/>
+        <circle cx="52" cy="40" r="9" fill="#FFF3B0"/>
+        <circle cx="64" cy="48" r="8" fill="#FFF3B0"/>
+      </svg>
+      <h1>Зелёный вариант 04 · Удобный для телефона</h1>
+      <p>Нажимайте на раздел ниже — смотрите описание, цены и пишите Алсу в WhatsApp прямо из карточки.</p>
+      <div class="mb-links">
+        <a class="mb-wa" href="https://wa.me/79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="mb-tel" href="tel:+79375280789">Позвонить +7 937 528-07-89</a>
+      </div>
+    </section>
+
+    <div class="sec-cards" id="sectionCards"></div>
+
+    <div class="rails">
+      <div class="sec-tabs" id="sectionTabs"></div>
+      <div class="sub-tags" id="subTags"></div>
+    </div>
+
+    <div class="sec-title-line" id="catalog">
+      <h2 id="catalogHeading">Весь каталог</h2>
+      <span id="catalogCount">38 позиций</span>
+    </div>
+
+    <main class="grid-wrap">
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </main>
+  </div>
+
+  <div class="bottom-dock">
+    <div class="dock-inner">
+      <a class="dock-wa" href="https://wa.me/79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!" target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" class="dock-cart" data-open-cart>
+        <span>Заказ (<span data-cart-count>0</span>)</span>
+        <span data-cart-sum>0 ₽</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="shared/store.js"></script>
+  <script src="shared/switcher.js"></script>
+  <script src="shared/botanical-engine.js"></script>
+  <script>AlsuBotanical.init({ id: "g4", supportsViewToggle: true });</script>
+</body>
+</html>

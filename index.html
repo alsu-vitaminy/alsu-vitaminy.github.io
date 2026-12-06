@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Варианты дизайна сайта-каталога для Алсу — Просмотр с телефона и ПК</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F8F4;
+      --surface: #FFFFFF;
+      --ink: #172B1F;
+      --muted: #53695B;
+      --line: #D7E6DC;
+      --accent: #22794B;
+      --accent-soft: #E3F4EA;
+      --font: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); }
+    button, a { font-family: inherit; }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 56px; }
+
+    .top-head {
+      background: linear-gradient(135deg, #E5F5EB 0%, #FFFFFF 65%, #F6FAF2 100%);
+      border: 1px solid var(--line); border-radius: 24px;
+      padding: clamp(18px, 3vw, 28px);
+      margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;
+    }
+    .kicker {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(23px, 3.4vw, 34px); letter-spacing: -.025em; line-height: 1.15; }
+    .lead { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; line-height: 1.55; }
+
+    /* Mode switcher: 6 Green Botanical (New!) vs 6 Classic */
+    .pack-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    }
+    .pack-tab {
+      padding: 11px 16px; border-radius: 14px; border: 1.5px solid var(--line);
+      background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .pack-tab.is-active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(34, 121, 75, .22);
+    }
+
+    /* 6 cards */
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+      margin-bottom: 24px;
+    }
+    .c-card {
+      background: var(--surface); border: 2px solid var(--line); border-radius: 20px;
+      padding: 16px; display: flex; flex-direction: column; gap: 9px;
+      transition: transform .15s, border-color .15s, box-shadow .15s;
+    }
+    .c-card.is-active { border-color: var(--accent); box-shadow: 0 12px 26px rgba(34, 121, 75, .14); }
+    .c-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .c-num { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+    .swatches { display: flex; gap: 5px; }
+    .sw { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.14); }
+    .c-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.25; }
+    .c-desc { margin: 0; font-size: 13px; line-height: 1.48; color: var(--muted); flex: 1; }
+    .c-feat { font-size: 12px; background: var(--bg); padding: 8px 10px; border-radius: 10px; color: var(--ink); }
+
+    .c-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+    .btn {
+      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--accent);
+      background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
+      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-light { background: var(--surface); color: var(--ink); border-color: var(--line); }
+    .vote-btn {
+      margin-left: auto; padding: 9px 11px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--surface); font-size: 12px; font-weight: 700; cursor: pointer; color: var(--muted);
+    }
+    .vote-btn.is-liked { background: #FFF0F3; border-color: #E79DB0; color: #B83358; }
+
+    /* Desktop interactive preview frame (hidden on very small phones so tapping "Открыть" is clean) */
+    .stage {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      overflow: hidden; box-shadow: 0 18px 44px rgba(23, 43, 31, .08);
+    }
+    .stage-bar {
+      padding: 12px 16px; background: #143121; color: #fff;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .stage-title { font-weight: 800; font-size: 14px; }
+    .stage-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .vp-group { display: inline-flex; background: rgba(255,255,255,.12); padding: 3px; border-radius: 10px; }
+    .vp-btn { border: 0; background: transparent; color: #D1FAE5; padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .vp-btn.is-on { background: #fff; color: #143121; }
+    .stage-open { padding: 7px 13px; border-radius: 9px; background: #24B462; color: #fff; text-decoration: none; font-size: 12px; font-weight: 800; }
+    .stage-canvas { background: #E4ECE6; padding: 16px; display: flex; justify-content: center; min-height: 740px; }
+    .stage-frame { width: 100%; height: 740px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgba(0,0,0,.14); transition: width .25s ease; }
+    .stage-frame.is-mobile { width: 390px; max-width: 100%; border-radius: 30px; border: 8px solid #1C2B22; }
+
+    .pick-box {
+      margin-top: 20px; padding: 18px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #143121; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.is-show { opacity: 1; }
+
+    @media (max-width: 960px) { .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .stage { display: none; }
+      .btn-preview-inline { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top-head">
+      <div>
+        <span class="kicker">🌿 Специально для Алсу · Удобно смотреть с телефона</span>
+        <h1>6 зелёных природных вариантов сайта-каталога</h1>
+        <p class="lead">
+          Во всех новых вариантах: зелёные оттенки с листочками и цветочками, 3 главных раздела (<strong>Детские витамины</strong>, <strong>Витамины для взрослых</strong>, <strong>Коллагены</strong>), все 38 реальных товаров с описаниями и ценами, кликабельный телефон <strong>+7 937 528-07-89</strong> и прямые ссылки на <strong>WhatsApp</strong> (а также Telegram и MAX).
+        </p>
+      </div>
+    </header>
+
+    <div class="pack-tabs">
+      <button type="button" class="pack-tab is-active" id="tabGreen">🌿 6 зелёных вариантов (пожелания Алсу)</button>
+      <button type="button" class="pack-tab" id="tabClassic">🎨 Предыдущие 6 вариантов (разные цвета)</button>
+    </div>
+
+    <section class="cards-grid" id="cardsGrid"></section>
+
+    <section class="stage" id="previewStage">
+      <div class="stage-bar">
+        <div class="stage-title" id="stageTitle">Предпросмотр: Зелёный 01 · Весенний сад</div>
+        <div class="stage-controls">
+          <div class="vp-group">
+            <button type="button" class="vp-btn is-on" id="vpMobile">Смартфон (390px)</button>
+            <button type="button" class="vp-btn" id="vpDesktop">Компьютер</button>
+          </div>
+          <a href="g1-spring-garden.html" target="_blank" rel="noopener" class="stage-open" id="stageFullLink">Открыть во весь экран ↗</a>
+        </div>
+      </div>
+      <div class="stage-canvas">
+        <iframe id="previewFrame" class="stage-frame is-mobile" src="g1-spring-garden.html" title="Предпросмотр варианта дизайна"></iframe>
+      </div>
+    </section>
+
+    <section class="pick-box">
+      <div>
+        <strong>Отметьте сердечками понравившиеся варианты</strong>
+        <div id="pickedText" style="font-size:13px;color:var(--muted);margin-top:4px;">Пока ничего не отмечено — выберите 1 вариант или комбинацию двух.</div>
+      </div>
+      <button type="button" class="btn" id="copyPickBtn">Скопировать выбор</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      var GREEN = [
+        {
+          id: "g1", file: "g1-spring-garden.html", num: "Зелёный 01",
+          title: "Весенний сад",
+          desc: "Светлый мятно-зелёный фон, сочные листья эвкалипта и нежные розовые цветки в шапке. Очень свежий и дружелюбный.",
+          feat: "3 крупные карточки разделов сверху + кликабельный телефон и WhatsApp в каждой карточке.",
+          colors: ["#F4FAF5", "#257A4B", "#E68A9E"]
+        },
+        {
+          id: "g2", file: "g2-sage-herbarium.html", num: "Зелёный 02",
+          title: "Шалфейный гербарий",
+          desc: "Нежная природная классика: спокойный шалфей, тёплый кремовый фон, изящные ботанические веточки и журнальный шрифт.",
+          feat: "Спокойная подача как у дорогого эко-бутика с аккуратным блоком контактов.",
+          colors: ["#F6F8F3", "#456B54", "#B88E4A"]
+        },
+        {
+          id: "g3", file: "g3-emerald-bloom.html", num: "Зелёный 03",
+          title: "Изумрудный цветущий сад",
+          desc: "Глубокая изумрудная шапка с листьями папоротника и цветами, а ниже — контрастные белые карточки на нежном мятном фоне.",
+          feat: "Отлично читается на экране смартфона даже на ярком солнце.",
+          colors: ["#154534", "#24B462", "#E6C77A"]
+        },
+        {
+          id: "g4", file: "g4-fresh-meadow.html", num: "Зелёный 04",
+          title: "Луговая свежесть (Для телефона)",
+          desc: "Спроектирован специально под смартфон: компактная 2-колоночная сетка, режим «Сетка / Список» и нижняя панель заказа под большой палец.",
+          feat: "Внизу экрана всегда под рукой кнопки «WhatsApp» и «Заказ».",
+          colors: ["#F1F8F1", "#2D8648", "#E5B33C"]
+        },
+        {
+          id: "g5", file: "g5-olive-botanica.html", num: "Зелёный 05",
+          title: "Оливковая роща",
+          desc: "Средиземноморская зелёная палитра с веточками оливы (перекликается с турецкими витаминами) и крупным кликабельным телефоном на первом экране.",
+          feat: "Отдельная карточка связи с Алсу прямо рядом с заголовком.",
+          colors: ["#F9FAF3", "#526B2E", "#D5C59A"]
+        },
+        {
+          id: "g6", file: "g6-watercolor-flora.html", num: "Зелёный 06",
+          title: "Акварельная флора со Stories",
+          desc: "Воздушный акварельный градиент зелени и цветочных лепестков + привычные кружочки-разделы сверху (Детские, Взрослым, Коллагены, Хиты).",
+          feat: "Кружочки как в статусах WhatsApp + плавающая кнопка «Написать в WhatsApp».",
+          colors: ["#F3FBF6", "#228454", "#F7D8E1"]
+        }
+      ];
+
+      var CLASSIC = [
+        { id: "v1", file: "v1-nordic-clinical.html", num: "Классика 01", title: "Скандинавская чистота", desc: "Молочный фон, тёмно-синий, акцент на составе (Ritual / Seed).", feat: "Выдвижная шторка состава и фильтры по форме выпуска.", colors: ["#FAF9F6", "#14213D", "#E5B94C"] },
+        { id: "v2", file: "v2-warm-botanical.html", num: "Классика 02", title: "Тёплая ботаника", desc: "Топлёное молоко, шалфей и терракота (Perelel / Moon Juice).", feat: "Крупные подборки по задачам и блок консультации.", colors: ["#FBF7F2", "#3D5A47", "#C16D53"] },
+        { id: "v3", file: "v3-soft-editorial.html", num: "Классика 03", title: "Женский бутик со Stories", desc: "Пудрово-розовая и сливовая палитра (Glossier / Rhode).", feat: "Кружочки-статусы сверху и избранное.", colors: ["#FFF9F7", "#441E30", "#C86780"] },
+        { id: "v4", file: "v4-guided-wellness.html", num: "Классика 04", title: "Умный 3-шаговый подбор", desc: "Интерактивный подборщик (Care/of) на вырост до 100+ товаров.", feat: "Кому → Цель → Форма выпуска.", colors: ["#FFFFFF", "#166B5A", "#E98B52"] },
+        { id: "v5", file: "v5-messenger-app.html", num: "Классика 05", title: "Мобильное мини-приложение", desc: "Светло-бирюзовый формат в стиле Telegram Mini App.", feat: "Сетка/Список и нижняя плашка заказа.", colors: ["#F3F5F7", "#0D8A76", "#E55849"] },
+        { id: "v6", file: "v6-apothecary-luxury.html", num: "Классика 06", title: "Восточный премиум", desc: "Глубокий изумруд и золото (Cymbiotika / Sakara).", feat: "Витрина стран (Турция / США / Канада) и брендов.", colors: ["#132E27", "#C69C5D", "#F8F4EC"] }
+      ];
+
+      var currentPack = "green";
+      var activeId = "g1";
+      var LIKES_KEY = "alsu_site_concepts_likes_v2";
+      var likes = [];
+      try { likes = JSON.parse(localStorage.getItem(LIKES_KEY) || "[]"); } catch (e) { likes = []; }
+      function saveLikes() { try { localStorage.setItem(LIKES_KEY, JSON.stringify(likes)); } catch (e) {} }
+
+      var $toast = document.getElementById("toast");
+      var tt = null;
+      function toast(m) { $toast.textContent = m; $toast.classList.add("is-show"); clearTimeout(tt); tt = setTimeout(function () { $toast.classList.remove("is-show"); }, 2400); }
+
+      function getList() { return currentPack === "green" ? GREEN : CLASSIC; }
+
+      function renderCards() {
+        var list = getList();
+        document.getElementById("cardsGrid").innerHTML = list.map(function (v) {
+          var isLiked = likes.indexOf(v.id) !== -1;
+          return (
+            '<article class="c-card' + (v.id === activeId ? ' is-active' : '') + '">' +
+              '<div class="c-top">' +
+                '<span class="c-num">' + v.num + '</span>' +
+                '<div class="swatches">' + v.colors.map(function (c) { return '<span class="sw" style="background:' + c + ';"></span>'; }).join("") + '</div>' +
+              '</div>' +
+              '<h2 class="c-title">' + v.title + '</h2>' +
+              '<p class="c-desc">' + v.desc + '</p>' +
+              '<div class="c-feat">' + v.feat + '</div>' +
+              '<div class="c-actions">' +
+                '<a class="btn" href="' + v.file + '">Открыть вариант →</a>' +
+                '<button type="button" class="btn btn-light btn-preview-inline" data-preview="' + v.id + '">Превью ниже</button>' +
+                '<button type="button" class="vote-btn' + (isLiked ? ' is-liked' : '') + '" data-like="' + v.id + '">' + (isLiked ? '♥ Нравится' : '♡') + '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        var all = GREEN.concat(CLASSIC);
+        var chosen = all.filter(function (v) { return likes.indexOf(v.id) !== -1; }).map(function (v) { return v.num + " (" + v.title + ")"; });
+        document.getElementById("pickedText").textContent = chosen.length
+          ? "Отмечены: " + chosen.join(", ")
+          : "Пока ничего не отмечено — выберите 1 вариант или комбинацию двух.";
+      }
+
+      function selectVariant(id, scroll) {
+        var all = GREEN.concat(CLASSIC);
+        var v = all.filter(function (x) { return x.id === id; })[0];
+        if (!v) return;
+        activeId = id;
+        document.getElementById("stageTitle").textContent = "Предпросмотр: " + v.num + " · " + v.title;
+        document.getElementById("previewFrame").src = v.file;
+        document.getElementById("stageFullLink").href = v.file;
+        renderCards();
+        if (scroll) document.getElementById("previewStage").scrollIntoView({ behavior: "smooth" });
+      }
+
+      document.getElementById("tabGreen").addEventListener("click", function () {
+        currentPack = "green";
+        this.classList.add("is-active");
+        document.getElementById("tabClassic").classList.remove("is-active");
+        selectVariant("g1", false);
+      });
+      document.getElementById("tabClassic").addEventListener("click", function () {
+        currentPack = "classic";
+        this.classList.add("is-active");
+        document.getElementById("tabGreen").classList.remove("is-active");
+        selectVariant("v1", false);
+      });
+
+      document.getElementById("cardsGrid").addEventListener("click", function (e) {
+        var lb = e.target.closest("[data-like]");
+        if (lb) {
+          var id = lb.getAttribute("data-like");
+          var idx = likes.indexOf(id);
+          if (idx === -1) likes.push(id); else likes.splice(idx, 1);
+          saveLikes(); renderCards();
+          return;
+        }
+        var pb = e.target.closest("[data-preview]");
+        if (pb) { selectVariant(pb.getAttribute("data-preview"), true); }
+      });
+
+      document.getElementById("vpDesktop").addEventListener("click", function () {
+        document.getElementById("previewFrame").classList.remove("is-mobile");
+        this.classList.add("is-on");
+        document.getElementById("vpMobile").classList.remove("is-on");
+      });
+      document.getElementById("vpMobile").addEventListener("click", function () {
+        document.getElementById("previewFrame").classList.add("is-mobile");
+        this.classList.add("is-on");
+        document.getElementById("vpDesktop").classList.remove("is-on");
+      });
+
+      document.getElementById("copyPickBtn").addEventListener("click", function () {
+        var all = GREEN.concat(CLASSIC);
+        var chosen = all.filter(function (v) { return likes.indexOf(v.id) !== -1; }).map(function (v) { return v.num + " - " + v.title; });
+        var text = chosen.length
+          ? "Понравились варианты сайта для Алсу: " + chosen.join("; ")
+          : "Понравился вариант: " + activeId;
+        function manualPrompt() {
+          window.prompt("Автокопирование недоступно. Скопируйте текст ниже вручную:", text);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            toast("Выбор скопирован в буфер обмена");
+          }).catch(manualPrompt);
+        } else {
+          manualPrompt();
+        }
+      });
+
+      renderCards();
+    })();
+  </script>
+</body>
+</html>

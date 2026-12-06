@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вариант 6 · Восточный премиум (Apothecary Luxury) — Каталог Алсу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #132E27;
+      --emerald-mid: #1C4238;
+      --gold: #C69C5D;
+      --gold-light: #E8D5B3;
+      --ivory: #F8F4EC;
+      --surface: #FFFFFF;
+      --ink: #1C2421;
+      --ink-soft: #5D6662;
+      --line: #E3DACB;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--ivory); color: var(--ink); font-family: var(--sans); }
+    img { max-width: 100%; display: block; }
+    button, input, select { font-family: inherit; }
+
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    /* Dark emerald header */
+    .lux-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--emerald);
+      border-bottom: 1px solid rgba(198, 156, 93, .32);
+      color: var(--ivory);
+    }
+    .lh-row { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .lh-brand { text-decoration: none; color: var(--ivory); display: flex; flex-direction: column; }
+    .lh-brand strong { font-family: var(--serif); font-size: 26px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-light); line-height: 1; }
+    .lh-brand span { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(248,244,236,.7); margin-top: 3px; }
+
+    .lh-cart {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 18px; border-radius: 999px;
+      border: 1px solid var(--gold); background: rgba(198,156,93,.14);
+      color: var(--gold-light); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .lh-cart:hover { background: var(--gold); color: var(--emerald); }
+    .lh-cnt {
+      min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+      background: var(--gold); color: var(--emerald); font-size: 12px; font-weight: 800;
+      display: inline-grid; place-items: center;
+    }
+
+    /* Atmospheric Luxury Hero */
+    .lux-hero {
+      background: radial-gradient(circle at 80% 20%, #1F4A3E 0%, #132E27 58%, #0E221D 100%);
+      color: var(--ivory);
+      padding: 52px 0 46px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-frame {
+      border: 1px solid rgba(198, 156, 93, .35);
+      padding: clamp(26px, 4.5vw, 52px);
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center;
+    }
+    .lux-kicker {
+      font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .lux-hero h1 {
+      font-family: var(--serif); font-size: clamp(34px, 4.8vw, 56px);
+      font-weight: 600; line-height: 1.05; margin: 0 0 18px; color: #FCF8F0;
+    }
+    .lux-hero p { margin: 0 0 26px; font-size: 15px; line-height: 1.65; color: rgba(248,244,236,.8); max-width: 540px; }
+    .lux-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .gold-btn {
+      padding: 13px 24px; border: 1px solid var(--gold); background: var(--gold); color: var(--emerald);
+      font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+    }
+    .gold-btn:hover { background: var(--gold-light); }
+    .outline-btn {
+      padding: 13px 22px; border: 1px solid rgba(232,213,179,.45); background: transparent; color: var(--gold-light);
+      font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+    }
+
+    .origin-cards { display: grid; gap: 12px; }
+    .origin-box {
+      padding: 16px 18px; border: 1px solid rgba(198, 156, 93, .3);
+      background: rgba(255,255,255,.04);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      cursor: pointer; transition: background .18s;
+    }
+    .origin-box:hover { background: rgba(198, 156, 93, .14); }
+    .origin-box strong { font-family: var(--serif); font-size: 22px; color: var(--gold-light); display: block; }
+    .origin-box span { font-size: 12px; color: rgba(248,244,236,.74); }
+    .origin-num { font-family: var(--serif); font-size: 28px; color: var(--gold); }
+
+    /* Brands showcase strip */
+    .brands-sec {
+      padding: 26px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brands-title {
+      font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+    .brands-rail { display: flex; flex-wrap: wrap; gap: 8px; }
+    .brand-chip {
+      padding: 8px 14px; border: 1px solid var(--line); background: var(--surface);
+      color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all .15s;
+    }
+    .brand-chip:hover { border-color: var(--gold); }
+    .brand-chip.is-active { background: var(--emerald); color: var(--gold-light); border-color: var(--emerald); }
+
+    /* Filters */
+    .filter-bar {
+      padding: 22px 0 18px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .c-pill {
+      padding: 8px 14px; border: 1px solid var(--line); background: transparent;
+      color: var(--ink-soft); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .c-pill.is-active { border-color: var(--emerald); background: var(--emerald); color: #fff; }
+    .f-search {
+      height: 40px; width: min(300px, 100%); padding: 0 14px;
+      border: 1px solid var(--line); background: #fff; font-size: 13px; outline: none;
+    }
+
+    /* Apothecary passport cards */
+    .grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
+      padding-bottom: 56px;
+    }
+    .a-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex; flex-direction: column;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .a-card:hover { border-color: var(--gold); box-shadow: 0 16px 34px rgba(19, 46, 39, .09); }
+    .a-media { position: relative; aspect-ratio: 4/3; background: #EFE9DD; overflow: hidden; cursor: pointer; border-bottom: 1px solid var(--line); }
+    .a-media img { width: 100%; height: 100%; object-fit: cover; }
+    .a-origin {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(19, 46, 39, .88); color: var(--gold-light);
+      padding: 4px 10px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .a-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .a-brand { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 5px; }
+    .a-title { font-family: var(--serif); font-size: 25px; font-weight: 700; line-height: 1.15; margin: 0 0 8px; cursor: pointer; }
+    .a-desc { font-size: 13px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 14px; flex: 1; }
+    .a-passport {
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 9px 0; margin-bottom: 14px;
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-soft);
+    }
+    .a-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .a-price { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--emerald); }
+    .a-btn {
+      padding: 9px 16px; border: 1px solid var(--emerald); background: var(--emerald); color: var(--gold-light);
+      font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; cursor: pointer;
+    }
+    .a-btn:hover { background: var(--emerald-mid); }
+    .a-qty {
+      display: inline-flex; align-items: center; border: 1px solid var(--emerald);
+    }
+    .a-qty button { width: 30px; height: 32px; border: 0; background: var(--emerald); color: var(--gold-light); font-weight: 700; cursor: pointer; }
+    .a-qty span { min-width: 28px; text-align: center; font-size: 13px; font-weight: 700; }
+
+    /* Footer */
+    .lux-foot {
+      background: var(--emerald); color: var(--ivory); padding: 40px 0;
+      border-top: 2px solid var(--gold);
+    }
+    .lf-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    .lf-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Modal */
+    .ov { position: fixed; inset: 0; z-index: 100; background: rgba(14, 34, 29, .62); display: none; place-items: center; padding: 16px; }
+    .ov.is-open { display: grid; }
+    .modal {
+      width: min(600px, 100%); max-height: 88vh; overflow-y: auto;
+      background: var(--ivory); border: 1px solid var(--gold); padding: 26px;
+    }
+    .m-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 16px; }
+    .mx { width: 34px; height: 34px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 18px; }
+    .ch-row { display: grid; gap: 8px; margin-top: 14px; }
+    .ch-a {
+      display: block; text-align: center; padding: 13px; text-decoration: none; border: 0; cursor: pointer;
+      color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--emerald); border: 1px solid var(--gold); color: var(--gold-light);
+      padding: 10px 18px; font-size: 13px; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.is-show { opacity: 1; }
+
+    @media (max-width: 960px) {
+      .hero-frame { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="lux-header">
+    <div class="wrap lh-row">
+      <a href="#top" class="lh-brand">
+        <strong>Alsu Apothecary</strong>
+        <span>Original Vitamins · Turkey · USA · Canada</span>
+      </a>
+      <button type="button" class="lh-cart" id="cartBtn">
+        <span>Мой заказ</span><span class="lh-cnt" id="cartCnt">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="lux-hero" id="top">
+    <div class="wrap">
+      <div class="hero-frame">
+        <div>
+          <div class="lux-kicker">06 · Восточно-аптекарский бутик · Коллекция оригиналов</div>
+          <h1>Оригинальные витамины и нутрицевтики из Турции, США и Канады</h1>
+          <p>
+            Отобранные бренды с прозрачным составом: Universe Vitamins, Ocean Orzax, Debavit, NOW Foods, Natural Factors и NaturesPlus. Оформляйте заказ напрямую у Алсу через Telegram, MAX или WhatsApp.
+          </p>
+          <div class="lux-actions">
+            <a href="#catalog" class="gold-btn">Открыть коллекцию</a>
+            <a href="#contacts" class="outline-btn">Связаться с Алсу</a>
+          </div>
+        </div>
+        <div class="origin-cards" id="originCards"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brands-sec">
+    <div class="wrap">
+      <div class="brands-title">Фильтр по оригинальным брендам</div>
+      <div class="brands-rail" id="brandsRail"></div>
+    </div>
+  </section>
+
+  <main class="wrap" id="catalog">
+    <div class="filter-bar">
+      <div class="cat-pills" id="catPills"></div>
+      <input type="search" id="searchInput" class="f-search" placeholder="Поиск по коллекции..." />
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer class="lux-foot" id="contacts">
+    <div class="wrap lf-grid">
+      <div>
+        <div style="font-family:var(--serif);font-size:28px;color:var(--gold-light);">Алсу · Витамины и БАДы</div>
+        <div style="font-size:13px;color:rgba(248,244,236,.75);margin-top:4px;">Ежедневно 09:00-22:00 · +7 937 528-07-89 · В наличии и под заказ</div>
+      </div>
+      <div class="lf-btns">
+        <a class="gold-btn" href="https://t.me/budem_zdorovimy" target="_blank" rel="noopener">Telegram</a>
+        <button type="button" class="outline-btn" id="copyMax">MAX: +7 937 528-07-89</button>
+        <a class="outline-btn" href="https://wa.me/79375280789" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="ov" id="detailOv"><div class="modal" id="detailBox"></div></div>
+  <div class="ov" id="cartOv"><div class="modal" id="cartBox"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="shared/store.js"></script>
+  <script src="shared/switcher.js"></script>
+  <script>
+    (function () {
+      AlsuSwitcher.mount("v6");
+      var S = window.AlsuStore;
+      var esc = S.escapeHtml;
+      var catalog = S.getCatalog();
+      var products = catalog.products;
+      var info = catalog.storeInfo;
+
+      var state = { country: "all", brand: "all", category: "all", query: "" };
+      var $toast = document.getElementById("toast");
+      var tt = null;
+      function toast(m) { $toast.textContent = m; $toast.classList.add("is-show"); clearTimeout(tt); tt = setTimeout(function () { $toast.classList.remove("is-show"); }, 2400); }
+
+      // Origin summary cards
+      var origins = [
+        { name: "Турция", sub: "Universe Vitamins, Ocean Orzax, Debavit, Shiffa Home" },
+        { name: "США", sub: "NOW Foods, Nutricost, 21st Century, NaturesPlus" },
+        { name: "Канада", sub: "Natural Factors · Big Friends" }
+      ];
+      document.getElementById("originCards").innerHTML = origins.map(function (o) {
+        var cnt = products.filter(function (p) { return p.country === o.name; }).length;
+        return '<div class="origin-box" data-origin="' + esc(o.name) + '">' +
+          '<div><strong>' + esc(o.name) + '</strong><span>' + esc(o.sub) + '</span></div>' +
+          '<div class="origin-num">' + cnt + '</div>' +
+        '</div>';
+      }).join("");
+
+      function renderBrands() {
+        var brands = S.getUniqueValues("brand");
+        var html = '<button type="button" class="brand-chip' + (state.brand === "all" && state.country === "all" ? ' is-active' : '') + '" data-brand="all">Все бренды</button>';
+        brands.forEach(function (b) {
+          html += '<button type="button" class="brand-chip' + (state.brand === b ? ' is-active' : '') + '" data-brand="' + esc(b) + '">' + esc(b) + '</button>';
+        });
+        document.getElementById("brandsRail").innerHTML = html;
+      }
+
+      function renderCats() {
+        var html = '<button type="button" class="c-pill' + (state.category === "all" ? ' is-active' : '') + '" data-cat="all">Все разделы</button>';
+        info.categories.forEach(function (c) {
+          html += '<button type="button" class="c-pill' + (state.category === c.id ? ' is-active' : '') + '" data-cat="' + esc(c.id) + '">' + esc(c.shortLabel) + '</button>';
+        });
+        document.getElementById("catPills").innerHTML = html;
+      }
+
+      function renderGrid() {
+        var list = S.filterProducts(products, state);
+        if (!list.length) {
+          document.getElementById("grid").innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:42px;border:1px solid var(--line);background:#fff;">По выбранным фильтрам ничего не найдено. Нажмите «Все бренды».</div>';
+          return;
+        }
+        document.getElementById("grid").innerHTML = list.map(function (p) {
+          var q = S.getQty(p.id);
+          var act = q > 0
+            ? '<div class="a-qty"><button type="button" data-dec="' + esc(p.id) + '">-</button><span>' + q + '</span><button type="button" data-add="' + esc(p.id) + '">+</button></div>'
+            : '<button type="button" class="a-btn" data-add="' + esc(p.id) + '">В заказ</button>';
+          return (
+            '<article class="a-card">' +
+              '<div class="a-media" data-open="' + esc(p.id) + '">' +
+                '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" />' +
+                '<span class="a-origin">' + esc(p.country) + '</span>' +
+              '</div>' +
+              '<div class="a-body">' +
+                '<div class="a-brand">' + esc(p.brand) + '</div>' +
+                '<h3 class="a-title" data-open="' + esc(p.id) + '">' + esc(p.title) + '</h3>' +
+                '<p class="a-desc">' + esc(p.shortDesc) + '</p>' +
+                '<div class="a-passport"><span>' + esc(p.pack) + '</span><span>' + esc(p.form) + '</span></div>' +
+                '<div class="a-foot">' +
+                  '<div class="a-price">' + esc(p.priceLabel) + '</div>' +
+                  act +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function openDetail(id) {
+        var p = S.getProductById(id);
+        if (!p) return;
+        document.getElementById("detailBox").innerHTML =
+          '<div class="m-head"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;">' + esc(p.brand) + ' · ' + esc(p.country) + '</span><button type="button" class="mx" data-close="detailOv">×</button></div>' +
+          '<img src="' + esc(p.image) + '" style="width:100%;max-height:300px;object-fit:cover;margin-bottom:16px;border:1px solid var(--line);" />' +
+          '<h3 style="font-family:var(--serif);font-size:32px;margin:0 0 6px;">' + esc(p.title) + '</h3>' +
+          '<div style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--emerald);margin-bottom:14px;">' + esc(p.priceLabel) + ' · ' + esc(p.pack) + '</div>' +
+          '<ul style="padding-left:18px;margin:0 0 14px;font-size:13px;line-height:1.65;">' + p.composition.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
+          '<div style="font-size:13px;line-height:1.65;color:var(--ink-soft);white-space:pre-line;margin-bottom:16px;">' + esc(p.fullText) + '</div>' +
+          '<button type="button" class="gold-btn" style="width:100%;" id="dAdd">Добавить в заказ</button>';
+        document.getElementById("dAdd").onclick = function () { S.add(p.id); toast("Добавлено в заказ"); };
+        document.getElementById("detailOv").classList.add("is-open");
+      }
+
+      function renderCart() {
+        var sum = S.getCartSummary();
+        var box = document.getElementById("cartBox");
+        if (!sum.items.length) {
+          box.innerHTML = '<div class="m-head"><strong style="font-family:var(--serif);font-size:26px;">Заказ пуст</strong><button type="button" class="mx" data-close="cartOv">×</button></div><p style="color:var(--ink-soft);">Добавьте позиции из коллекции, чтобы сформировать заказ для Алсу.</p>';
+          return;
+        }
+        var txt = S.buildOrderText(sum.items);
+        box.innerHTML =
+          '<div class="m-head"><strong style="font-family:var(--serif);font-size:28px;">Ваш заказ (' + sum.count + ')</strong><button type="button" class="mx" data-close="cartOv">×</button></div>' +
+          sum.items.map(function (it) {
+            var p = it.product;
+            return '<div style="display:flex;gap:12px;align-items:center;padding:10px;background:#fff;border:1px solid var(--line);margin-bottom:8px;">' +
+              '<img src="' + esc(p.image) + '" style="width:54px;height:54px;object-fit:cover;" />' +
+              '<div style="flex:1;"><div style="font-weight:700;font-size:13px;">' + esc(p.title) + '</div><div style="font-size:12px;color:var(--ink-soft);">' + esc(p.priceLabel) + '</div></div>' +
+              '<div class="a-qty"><button type="button" data-dec="' + esc(p.id) + '">-</button><span>' + it.qty + '</span><button type="button" data-add="' + esc(p.id) + '">+</button></div>' +
+            '</div>';
+          }).join("") +
+          '<div style="display:flex;justify-content:space-between;font-family:var(--serif);font-size:24px;font-weight:700;margin:14px 0;"><span>Итого</span><span>' + esc(sum.totalFormatted) + '</span></div>' +
+          '<div class="ch-row">' +
+            '<button type="button" class="ch-a" style="background:#229ED9;" id="tgBtn">Скопировать заказ и открыть Telegram</button>' +
+            '<button type="button" class="ch-a" style="background:#5B46F6;" id="maxBtn">Скопировать заказ для MAX (+7 937 528-07-89)</button>' +
+            '<a class="ch-a" style="background:var(--emerald);" href="' + esc(S.getWhatsAppOrderUrl(txt)) + '" target="_blank" rel="noopener">Отправить в WhatsApp</a>' +
+          '</div>';
+        document.getElementById("tgBtn").onclick = function () {
+          S.copyOrPrompt(txt, {
+            title: "Скопируйте заказ для Telegram",
+            hint: "Автокопирование недоступно. Скопируйте текст ниже и вставьте в чат Telegram Алсу (@budem_zdorovimy):",
+            openUrl: S.getTelegramUrl(),
+            openLabel: "Открыть Telegram Алсу",
+            onCopied: function () { toast("Заказ скопирован! Вставьте в Telegram Алсу"); }
+          });
+        };
+        document.getElementById("maxBtn").onclick = function () {
+          S.copyOrPrompt(txt, {
+            title: "Скопируйте заказ для MAX",
+            hint: "Автокопирование недоступно. Скопируйте текст ниже и отправьте Алсу в MAX (+7 937 528-07-89):",
+            onCopied: function () { toast("Заказ скопирован для MAX (+7 937 528-07-89)"); }
+          });
+        };
+      }
+
+      document.getElementById("originCards").addEventListener("click", function (e) {
+        var o = e.target.closest("[data-origin]"); if (!o) return;
+        var val = o.getAttribute("data-origin");
+        state.country = (state.country === val) ? "all" : val;
+        state.brand = "all";
+        renderBrands(); renderGrid();
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("brandsRail").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-brand]"); if (!b) return;
+        state.brand = b.getAttribute("data-brand");
+        if (state.brand === "all") state.country = "all";
+        renderBrands(); renderGrid();
+      });
+      document.getElementById("catPills").addEventListener("click", function (e) {
+        var c = e.target.closest("[data-cat]"); if (!c) return;
+        state.category = c.getAttribute("data-cat");
+        renderCats(); renderGrid();
+      });
+      document.getElementById("searchInput").addEventListener("input", function (e) { state.query = e.target.value; renderGrid(); });
+      document.getElementById("cartBtn").addEventListener("click", function () { renderCart(); document.getElementById("cartOv").classList.add("is-open"); });
+      document.getElementById("copyMax").addEventListener("click", function () {
+        S.copyOrPrompt("+7 937 528-07-89", {
+          title: "Номер Алсу для MAX",
+          hint: "Скопируйте номер телефона для сообщения в MAX:",
+          onCopied: function () { toast("Номер скопирован для MAX"); }
+        });
+      });
+
+      document.body.addEventListener("click", function (e) {
+        var a = e.target.closest("[data-add]"); if (a) { S.add(a.getAttribute("data-add")); toast("Добавлено в заказ"); return; }
+        var d = e.target.closest("[data-dec]"); if (d) { S.dec(d.getAttribute("data-dec")); return; }
+        var o = e.target.closest("[data-open]"); if (o) { openDetail(o.getAttribute("data-open")); return; }
+        var c = e.target.closest("[data-close]"); if (c) { document.getElementById(c.getAttribute("data-close")).classList.remove("is-open"); return; }
+        if (e.target.classList.contains("ov")) e.target.classList.remove("is-open");
+      });
+
+      function sync() {
+        document.getElementById("cartCnt").textContent = S.getCartSummary().count;
+        renderGrid();
+        if (document.getElementById("cartOv").classList.contains("is-open")) renderCart();
+      }
+      S.subscribe(sync);
+      renderBrands(); renderCats(); sync();
+    })();
+  </script>
+</body>
+</html>
