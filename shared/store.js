@@ -324,7 +324,38 @@
 
   function getTelegramUrl() {
     var info = getStoreInfo();
-    return info.telegramUrl || "https://t.me/budem_zdorovimy";
+    return info.telegramUrl || "https://t.me/+79375280789";
+  }
+
+  function telegramLink(text) {
+    return getTelegramUrl() + "?text=" + encodeURIComponent(text);
+  }
+
+  function getTelegramOrderUrl(text) {
+    return telegramLink(text || buildOrderText());
+  }
+
+  function getProductTelegramUrl(product) {
+    var p = product || {};
+    return telegramLink(
+      "Здравствуйте, Алсу! Подскажите наличие и как заказать: " +
+      (p.title || "") + " (" + (p.brand || "") + ", " + (p.pack || "") + ") - " +
+      (p.priceLabel || formatPrice(p.price)) + "."
+    );
+  }
+
+  function getGeneralTelegramUrl(text) {
+    return telegramLink(text || "Здравствуйте, Алсу! Хочу задать вопрос по витаминам из каталога.");
+  }
+
+  function getMaxUrl() {
+    var info = getStoreInfo();
+    return String(info.maxUrl || "").trim() || "https://max.ru/";
+  }
+
+  function hasPersonalMaxUrl() {
+    var info = getStoreInfo();
+    return Boolean(String(info.maxUrl || "").trim());
   }
 
   function copyText(text) {
@@ -479,6 +510,11 @@
     getProductWhatsAppUrl: getProductWhatsAppUrl,
     getGeneralWhatsAppUrl: getGeneralWhatsAppUrl,
     getTelegramUrl: getTelegramUrl,
+    getTelegramOrderUrl: getTelegramOrderUrl,
+    getProductTelegramUrl: getProductTelegramUrl,
+    getGeneralTelegramUrl: getGeneralTelegramUrl,
+    getMaxUrl: getMaxUrl,
+    hasPersonalMaxUrl: hasPersonalMaxUrl,
     copyText: copyText,
     copyOrPrompt: copyOrPrompt,
     showManualCopyDialog: showManualCopyDialog,
