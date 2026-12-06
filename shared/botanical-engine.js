@@ -198,7 +198,7 @@
         var waUrl = S.getProductWhatsAppUrl(p);
         var cartCtrl = qty > 0
           ? '<div class="qty-pill"><button type="button" data-dec="' + esc(p.id) + '" aria-label="Уменьшить">-</button><span>' + qty + '</span><button type="button" data-add="' + esc(p.id) + '" aria-label="Добавить">+</button></div>'
-          : '<button type="button" class="btn-cart-add" data-add="' + esc(p.id) + '">+ В заказ</button>';
+          : '<button type="button" class="btn-cart-add" data-add="' + esc(p.id) + '">Купить</button>';
 
         return (
           '<article class="p-card">' +
@@ -273,7 +273,7 @@
       var box = document.getElementById("greenCartBox");
       if (!sum.items.length) {
         box.innerHTML =
-          '<div class="gm-head"><h3 class="gm-title" style="margin:0;">Ваш заказ</h3><button type="button" class="gm-close" data-close="greenCartOverlay">×</button></div>' +
+          '<div class="gm-head"><h3 class="gm-title" style="margin:0;">Корзина</h3><button type="button" class="gm-close" data-close="greenCartOverlay">×</button></div>' +
           '<p style="color:var(--ink-soft);line-height:1.55;">Добавьте нужные витамины из каталога, или сразу напишите Алсу — помогу с выбором и подскажу наличие.</p>' +
           '<div class="gm-actions">' +
             '<a class="btn-wa" href="' + esc(S.getGeneralWhatsAppUrl()) + '" target="_blank" rel="noopener">Написать в WhatsApp</a>' +
@@ -300,7 +300,7 @@
       var txt = S.buildOrderText(sum.items);
 
       box.innerHTML =
-        '<div class="gm-head"><h3 class="gm-title" style="margin:0;">Ваш заказ (' + sum.count + ')</h3><button type="button" class="gm-close" data-close="greenCartOverlay">×</button></div>' +
+        '<div class="gm-head"><h3 class="gm-title" style="margin:0;">Корзина (' + sum.count + ')</h3><button type="button" class="gm-close" data-close="greenCartOverlay">×</button></div>' +
         '<div class="gm-cart-list">' + rows + '</div>' +
         '<div class="gm-total"><span>Итого:</span><strong>' + esc(totalText) + '</strong></div>' +
         '<div class="gm-actions">' +
@@ -416,7 +416,7 @@
       var addEl = e.target.closest("[data-add]");
       if (addEl) {
         S.add(addEl.getAttribute("data-add"));
-        toast("Добавлено в заказ");
+        toast("Добавлено в корзину");
         return;
       }
       var decEl = e.target.closest("[data-dec]");

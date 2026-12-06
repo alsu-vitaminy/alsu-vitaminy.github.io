@@ -294,7 +294,7 @@
         '<div class="wow-dock-info">' +
           '<span class="wow-dock-badge" id="wowDockCount">0</span>' +
           '<div class="wow-dock-meta">' +
-            '<small>Ваш заказ</small>' +
+            '<small>Корзина</small>' +
             '<strong id="wowDockTotal">0 ₽</strong>' +
           '</div>' +
         '</div>' +
@@ -512,7 +512,7 @@
             '<div class="wm-prod-price">' + esc(p.priceLabel) + '</div>' +
           '</div>' +
           '<div class="wm-prod-btns">' +
-            '<button type="button" class="wm-mini-add" data-wm-add="' + esc(p.id) + '">' + (qty > 0 ? "В заказе: " + qty : "+ В заказ") + '</button>' +
+            '<button type="button" class="wm-mini-add" data-wm-add="' + esc(p.id) + '">' + (qty > 0 ? "В корзине: " + qty : "Купить") + '</button>' +
             '<button type="button" class="wm-mini-open" data-wm-open="' + esc(p.id) + '">Подробнее</button>' +
           '</div>' +
         '</div>'
@@ -549,7 +549,7 @@
         '<div class="wm-res-actions">' +
           '<a class="btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">Уточнить подборку в WhatsApp</a>' +
           '<a class="btn-tg" href="' + esc(tgUrl) + '" target="_blank" rel="noopener">Уточнить подборку в Telegram</a>' +
-          '<button type="button" class="btn-outline" id="wmAddAllBtn">Добавить всю подборку в заказ</button>' +
+          '<button type="button" class="btn-outline" id="wmAddAllBtn">Добавить всю подборку в корзину</button>' +
           '<button type="button" class="btn-outline" id="wmCloseBottomBtn">Закрыть подбор</button>' +
           '<button type="button" class="wm-link-btn" id="wmRestartBtn" style="text-align:center;">Пройти подбор заново</button>' +
         '</div>' +
