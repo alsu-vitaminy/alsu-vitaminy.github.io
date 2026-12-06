@@ -1,6 +1,6 @@
 {
   "version": "2026-12-06",
-  "totalCount": 29,
+  "totalCount": 35,
   "storeInfo": {
     "name": "Алсу · Витамины и БАДы",
     "brandShort": "Alsu Wellness",
@@ -900,6 +900,191 @@
       "isHit": false,
       "isNew": false,
       "badge": ""
+    },
+    {
+      "id": "enzymedica-digest-basic",
+      "title": "Пищеварительные ферменты Digest Basic",
+      "brand": "Enzymedica",
+      "country": "США",
+      "pack": "90 капсул",
+      "form": "капсулы",
+      "price": 2600,
+      "priceLabel": "2 600 ₽",
+      "categories": [
+        "detox"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [],
+      "shortDesc": "Пищеварительные ферменты . Самые популярные ферменты на сайте iherb. Много положительных отзывов на этот препарат. Не вызывают привыкания.\n\n🌿 30 капсул - 1300 ₽\n🌿 90 капсул - 2600 ₽\n🌿 180 капсул - 3900 ₽",
+      "fullText": "Пищеварительные ферменты . Самые популярные ферменты на сайте iherb. Много положительных отзывов на этот препарат. Не вызывают привыкания.\n\n🌿 30 капсул - 1300 ₽\n🌿 90 капсул - 2600 ₽\n🌿 180 капсул - 3900 ₽",
+      "composition": [],
+      "image": "assets/products/enzymedica-digest-basic.jpg",
+      "isHit": false,
+      "isNew": false,
+      "badge": "",
+      "num": 30
+    },
+    {
+      "id": "debavit-curcumin-bioperine-90",
+      "title": "Куркумин с биоперином Debavit",
+      "brand": "Debavit",
+      "country": "Турция",
+      "pack": "90 капсул",
+      "form": "капсулы",
+      "price": 2000,
+      "priceLabel": "2 000 ₽",
+      "categories": [
+        "detox",
+        "vitamins"
+      ],
+      "audience": "family",
+      "mainSection": "adults",
+      "goals": [
+        "digestion",
+        "immunity"
+      ],
+      "shortDesc": "Куркумин с биоперином от Debavit 💐\nВ составе куркумин 100 мг и биоперин 5 мг.\nВ баночке 90 капсул. Производство - Турция.\nЦена 2 000 ₽.",
+      "composition": [
+        "Куркумин - 100 мг",
+        "Биоперин - 5 мг",
+        "90 капсул в баночке",
+        "Производство - Турция"
+      ],
+      "fullText": "Куркумин с биоперином от Debavit 💐\nВ составе куркумин 100 мг и биоперин 5 мг.\nВ баночке 90 капсул. Производство - Турция.\nЦена 2 000 ₽.",
+      "image": "assets/products/debavit-curcumin-bioperine-90.jpg",
+      "isHit": false,
+      "isNew": false,
+      "badge": "",
+      "num": 31
+    },
+    {
+      "id": "debavit-lecithin-silymarin-120",
+      "title": "Лецитин с силимарином Debavit",
+      "brand": "Debavit",
+      "country": "Турция",
+      "pack": "120 капсул",
+      "form": "капсулы",
+      "price": 2200,
+      "priceLabel": "2 200 ₽",
+      "categories": [
+        "detox"
+      ],
+      "audience": "family",
+      "mainSection": "adults",
+      "goals": [
+        "digestion"
+      ],
+      "shortDesc": "Лецитин с силимарином от Debavit 💐\nКомплекс лецитина (1100 мг) и силимарина (экстракта расторопши) в мягких капсулах.\nВ баночке 120 капсул. Производство - Турция.\nЦена 2 200 ₽.",
+      "composition": [
+        "Лецитин - 1100 мг",
+        "Силимарин (экстракт расторопши)",
+        "120 мягких капсул",
+        "Производство - Турция"
+      ],
+      "fullText": "Лецитин с силимарином от Debavit 💐\nКомплекс лецитина (1100 мг) и силимарина (экстракта расторопши) в мягких капсулах.\nВ баночке 120 капсул. Производство - Турция.\nЦена 2 200 ₽.",
+      "image": "assets/products/debavit-lecithin-silymarin-120.jpg",
+      "isHit": false,
+      "isNew": false,
+      "badge": "",
+      "num": 32
+    },
+    {
+      "id": "now-sunflower-lecithin-powder",
+      "title": "Подсолнечниковый лецитин NOW",
+      "brand": "NOW Foods",
+      "country": "США",
+      "pack": "Порошок · 454 г",
+      "form": "порошок",
+      "price": 3200,
+      "priceLabel": "3 200 ₽",
+      "categories": [
+        "detox",
+        "omega"
+      ],
+      "audience": "family",
+      "mainSection": "adults",
+      "goals": [
+        "digestion",
+        "energy"
+      ],
+      "shortDesc": "Подсолнечниковый лецитин NOW 🌿\nЧистый порошок без сои, содержит фосфатидилхолин и другие фосфолипиды.\nВес упаковки - 454 г. Производство - США.\nЦена 3 200 ₽.",
+      "composition": [
+        "Подсолнечниковый лецитин (без сои)",
+        "Фосфатидилхолин и фосфолипиды",
+        "Форма - порошок, вес 454 г",
+        "Производство - США"
+      ],
+      "fullText": "Подсолнечниковый лецитин NOW 🌿\nЧистый порошок без сои, содержит фосфатидилхолин и другие фосфолипиды.\nВес упаковки - 454 г. Производство - США.\nЦена 3 200 ₽.",
+      "image": "assets/products/now-sunflower-lecithin-powder.jpg",
+      "isHit": false,
+      "isNew": false,
+      "badge": "",
+      "num": 33
+    },
+    {
+      "id": "naturesplus-hema-plex-30",
+      "title": "Железо Hema-Plex NaturesPlus",
+      "brand": "NaturesPlus",
+      "country": "США",
+      "pack": "30 таблеток",
+      "form": "таблетки",
+      "price": 1700,
+      "priceLabel": "1 700 ₽",
+      "categories": [
+        "women",
+        "magnesium"
+      ],
+      "audience": "women",
+      "mainSection": "adults",
+      "goals": [
+        "energy",
+        "beauty"
+      ],
+      "shortDesc": "Железо Hema-Plex от NaturesPlus 🍀\nКомплекс с железом и дополнительными питательными веществами в таблетках с постепенным высвобождением.\nВ упаковке 30 таблеток. Производство - США.\nЦена 1 700 ₽.",
+      "composition": [
+        "Комплекс железа с питательными кофакторами",
+        "Таблетки с постепенным высвобождением",
+        "30 таблеток в упаковке",
+        "Производство - США"
+      ],
+      "fullText": "Железо Hema-Plex от NaturesPlus 🍀\nКомплекс с железом и дополнительными питательными веществами в таблетках с постепенным высвобождением.\nВ упаковке 30 таблеток. Производство - США.\nЦена 1 700 ₽.",
+      "image": "assets/products/naturesplus-hema-plex-30.jpg",
+      "isHit": false,
+      "isNew": false,
+      "badge": "Для женщин",
+      "num": 34
+    },
+    {
+      "id": "orzax-d3-5000-360",
+      "title": "Витамин D3 Orzax 5000 МЕ",
+      "brand": "Ocean Orzax",
+      "country": "Турция",
+      "pack": "360 капсул",
+      "form": "капсулы",
+      "price": null,
+      "priceLabel": "По запросу",
+      "categories": [
+        "vitamins"
+      ],
+      "audience": "family",
+      "mainSection": "adults",
+      "goals": [
+        "immunity"
+      ],
+      "shortDesc": "Витамин D3 от Orzax ☀️\nДозировка - 5000 МЕ (125 мкг) в одной капсуле. Мягкие капсулы.\nВ баночке 360 капсул. Производство - Турция.\nАктуальную цену уточню в сообщении.",
+      "composition": [
+        "Витамин D3 - 5000 МЕ (125 мкг) в 1 капсуле",
+        "Мягкие капсулы",
+        "Большая банка - 360 капсул",
+        "Производство - Турция"
+      ],
+      "fullText": "Витамин D3 от Orzax ☀️\nДозировка - 5000 МЕ (125 мкг) в одной капсуле. Мягкие капсулы.\nВ баночке 360 капсул. Производство - Турция.\nАктуальную цену уточню в сообщении.",
+      "image": "assets/products/orzax-d3-5000-360.jpg",
+      "isHit": false,
+      "isNew": false,
+      "badge": "",
+      "num": 35
     }
   ]
 }
