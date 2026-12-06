@@ -280,7 +280,7 @@
       } else {
         hasOnRequest = true;
       }
-      lines.push((i + 1) + ". " + p.title + " (" + p.brand + ", " + p.pack + ") - " + q + " шт. - " + pricePart);
+      lines.push((i + 1) + ". " + p.title + " - " + q + " шт. - " + pricePart);
     }
     if (list.length > 0) {
       if (total > 0 && hasOnRequest) {
@@ -313,7 +313,7 @@
     var p = product || {};
     return whatsappLink(
       "Здравствуйте, Алсу! Подскажите наличие и как заказать: " +
-      (p.title || "") + " (" + (p.brand || "") + ", " + (p.pack || "") + ") - " +
+      (p.title || "") + " - " +
       (p.priceLabel || formatPrice(p.price)) + "."
     );
   }
@@ -339,7 +339,7 @@
     var p = product || {};
     return telegramLink(
       "Здравствуйте, Алсу! Подскажите наличие и как заказать: " +
-      (p.title || "") + " (" + (p.brand || "") + ", " + (p.pack || "") + ") - " +
+      (p.title || "") + " - " +
       (p.priceLabel || formatPrice(p.price)) + "."
     );
   }

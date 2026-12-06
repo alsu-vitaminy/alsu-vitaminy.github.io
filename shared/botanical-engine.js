@@ -20,14 +20,14 @@
       id: "adults",
       label: "Витамины для взрослых",
       short: "Для взрослых",
-      desc: "Магний, витамин D3 и C, омега-3, женские комплексы, железо и детокс",
+      desc: "Магний, витамин D3 и C, омега-3, женские комплексы и расторопша",
       img: "assets/products/universe-magnesium-5in1.jpg"
     },
     collagen: {
       id: "collagen",
       label: "Коллагены",
       short: "Коллагены",
-      desc: "Порционный коллаген в саше в наличии и другие варианты под заказ",
+      desc: "Коллаген в индивидуальных саше",
       img: "assets/products/universe-collagen-30-sachets.jpg"
     }
   };
@@ -38,7 +38,7 @@
     { id: "magnesium", label: "Магний и минералы" },
     { id: "vitamins", label: "D3, C и базовые" },
     { id: "omega", label: "Омега-3 и Q10" },
-    { id: "detox", label: "ЖКТ и хлорофилл" }
+    { id: "detox", label: "ЖКТ и детокс" }
   ];
 
   function initGreenCatalog(config) {
@@ -196,10 +196,6 @@
       var cardsHtml = list.map(function (p) {
         var qty = S.getQty(p.id);
         var waUrl = S.getProductWhatsAppUrl(p);
-        var secBadge = p.mainSection === "kids"
-          ? "Детские"
-          : (p.mainSection === "collagen" ? "Коллаген" : (p.badge || p.country));
-
         var cartCtrl = qty > 0
           ? '<div class="qty-pill"><button type="button" data-dec="' + esc(p.id) + '" aria-label="Уменьшить">-</button><span>' + qty + '</span><button type="button" data-add="' + esc(p.id) + '" aria-label="Добавить">+</button></div>'
           : '<button type="button" class="btn-cart-add" data-add="' + esc(p.id) + '">+ В заказ</button>';
@@ -208,10 +204,8 @@
           '<article class="p-card">' +
             '<div class="p-media" data-open="' + esc(p.id) + '">' +
               '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" />' +
-              '<span class="p-badge">' + esc(secBadge) + '</span>' +
             '</div>' +
             '<div class="p-body">' +
-              '<div class="p-meta">' + esc(p.brand) + ' · ' + esc(p.pack) + '</div>' +
               '<h3 class="p-title" data-open="' + esc(p.id) + '">' + esc(p.title) + '</h3>' +
               '<p class="p-desc">' + esc(p.shortDesc) + '</p>' +
               '<div class="p-price-row">' +
@@ -226,19 +220,6 @@
           '</article>'
         );
       }).join("");
-
-      // Extra helpful card inside Collagen section so customers can request other collagens too
-      if (state.mainSection === "collagen" && !state.query) {
-        cardsHtml +=
-          '<article class="p-card p-card-order">' +
-            '<div class="p-body" style="justify-content:center;text-align:center;padding:28px 20px;">' +
-              '<div class="p-meta" style="margin-bottom:8px;">Под заказ у Алсу</div>' +
-              '<h3 class="p-title" style="cursor:default;margin-bottom:10px;">Другие виды коллагена</h3>' +
-              '<p class="p-desc" style="flex:0;">Морской, говяжий, в порошке, капсулах или жидкий коллаген — напишите Алсу в WhatsApp, подскажу варианты и актуальные цены.</p>' +
-              '<a class="btn-wa" style="margin-top:10px;" href="' + esc(S.getGeneralWhatsAppUrl("Здравствуйте, Алсу! Подскажите, какие ещё виды коллагена есть в наличии или под заказ?")) + '" target="_blank" rel="noopener">Спросить в WhatsApp</a>' +
-            '</div>' +
-          '</article>';
-      }
 
       $grid.innerHTML = cardsHtml;
     }
@@ -265,14 +246,11 @@
       var box = document.getElementById("greenDetailBox");
       box.innerHTML =
         '<div class="gm-head">' +
-          '<span class="gm-kicker">' + esc(p.brand) + ' · ' + esc(p.country) + '</span>' +
           '<button type="button" class="gm-close" data-close="greenDetailOverlay" aria-label="Закрыть">×</button>' +
         '</div>' +
         '<img class="gm-img" src="' + esc(p.image) + '" alt="' + esc(p.title) + '" />' +
         '<h3 class="gm-title">' + esc(p.title) + '</h3>' +
-        '<div class="gm-price-line"><strong>' + esc(p.priceLabel) + '</strong><span>' + esc(p.pack) + ' · ' + esc(p.form) + '</span></div>' +
-        '<div class="gm-sec-label">Состав и особенности с этикетки</div>' +
-        '<ul class="gm-list">' + p.composition.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
+        '<div class="gm-price-line"><strong>' + esc(p.priceLabel) + '</strong></div>' +
         '<div class="gm-text">' + esc(p.fullText) + '</div>' +
         '<div class="gm-actions">' +
           '<a class="btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">Заказать в WhatsApp</a>' +
@@ -284,7 +262,7 @@
 
       var prodText =
         "Здравствуйте, Алсу! Подскажите наличие и как заказать: " +
-        p.title + " (" + p.brand + ", " + p.pack + ") - " + p.priceLabel + ".";
+        p.title + " - " + p.priceLabel + ".";
 
       document.getElementById("gmMaxProdBtn").onclick = function () {
         S.copyOrPrompt(prodText, {
@@ -325,7 +303,7 @@
         var p = it.product;
         return '<div class="gm-cart-row">' +
           '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" />' +
-          '<div class="gm-cart-info"><b>' + esc(p.title) + '</b><span>' + esc(p.pack) + ' · ' + esc(p.priceLabel) + '</span></div>' +
+          '<div class="gm-cart-info"><b>' + esc(p.title) + '</b><span>' + esc(p.priceLabel) + '</span></div>' +
           '<div class="qty-pill"><button type="button" data-dec="' + esc(p.id) + '">-</button><span>' + it.qty + '</span><button type="button" data-add="' + esc(p.id) + '">+</button></div>' +
         '</div>';
       }).join("");
