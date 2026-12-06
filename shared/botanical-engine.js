@@ -64,6 +64,7 @@
 
     var $secTabs = document.getElementById("sectionTabs");
     var $secCards = document.getElementById("sectionCards");
+    var $secSelect = document.getElementById("sectionSelect");
     var $subTags = document.getElementById("subTags");
     var $stories = document.getElementById("storiesRail");
     var $search = document.getElementById("searchInput");
@@ -93,6 +94,14 @@
 
     function renderSectionControls() {
       var order = ["all", "kids", "adults", "collagen"];
+
+      if ($secSelect) {
+        $secSelect.innerHTML = order.map(function (id) {
+          var m = SECTION_META[id];
+          return '<option value="' + id + '">' + esc(m.label) + ' (' + countSection(id) + ')</option>';
+        }).join("");
+        $secSelect.value = state.mainSection;
+      }
 
       if ($secTabs) {
         $secTabs.innerHTML = order.map(function (id) {
@@ -352,6 +361,7 @@
       state.sort = "popular";
       if ($search) $search.value = "";
       if ($sort) $sort.value = "popular";
+      if ($secSelect) $secSelect.value = "all";
       renderSectionControls();
       renderGrid();
     }
@@ -374,6 +384,15 @@
     if ($sort) {
       $sort.addEventListener("change", function () {
         state.sort = $sort.value;
+        renderGrid();
+      });
+    }
+    if ($secSelect) {
+      $secSelect.addEventListener("change", function () {
+        state.mainSection = $secSelect.value;
+        state.onlyHits = false;
+        state.category = "all";
+        renderSectionControls();
         renderGrid();
       });
     }

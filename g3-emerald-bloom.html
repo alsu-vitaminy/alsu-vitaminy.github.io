@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Зелёный 3 · Изумрудный цветущий сад — Каталог витаминов Алсу</title>
+  <title>Витамины для здоровья — Каталог витаминов и БАД</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -72,39 +72,27 @@
     .hb-wa { background: #24B462; color: #fff; }
     .hb-tel { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.35); }
 
-    /* Overlapping 3 section cards */
-    .sec-cards {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
-      margin: -22px 0 22px; position: relative; z-index: 5;
-    }
-    .sec-card {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 18px;
-      text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
-      box-shadow: 0 10px 26px rgba(18, 59, 44, .1); transition: all .16s;
-    }
-    .sec-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .sec-card.is-active { background: var(--forest); color: #fff; border-color: var(--bloom); }
-    .sec-card-top { display: flex; justify-content: space-between; align-items: center; }
-    .sec-card-title { font-size: 16px; font-weight: 800; }
-    .sec-card-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
-    .sec-card.is-active .sec-card-badge { background: var(--bloom); color: var(--forest); }
-    .sec-card-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; }
-    .sec-card.is-active .sec-card-desc { color: rgba(255,255,255,.84); }
-
-    .controls { display: grid; gap: 10px; margin-bottom: 18px; }
-    .sec-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-    .sec-tabs::-webkit-scrollbar { display: none; }
-    .sec-tab { flex: 0 0 auto; padding: 9px 15px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink); }
-    .sec-tab.is-active { background: var(--forest); color: #fff; border-color: var(--forest); }
-    .sub-tags { display: flex; gap: 7px; flex-wrap: wrap; }
-    .sub-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-soft); font-size: 12px; font-weight: 600; cursor: pointer; }
-    .sub-chip.is-active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 700; }
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .search-row input { flex: 1 1 240px; height: 44px; padding: 0 15px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 14px; outline: none; }
-    .search-row select { height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 13px; }
-    .sec-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    /* Catalog: heading + compact filter card */
+    #catalog { padding-top: 22px; }
+    .sec-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; }
     .sec-meta h2 { margin: 0; font-family: var(--serif); font-size: 30px; }
     .sec-meta span { font-size: 12px; color: var(--ink-soft); }
+
+    .controls {
+      display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.35fr) minmax(0, .95fr);
+      gap: 10px; align-items: end; margin-bottom: 18px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px;
+    }
+    .ctrl { display: grid; gap: 5px; min-width: 0; }
+    .ctrl-label { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+    .ctrl select, .ctrl input {
+      width: 100%; min-width: 0; height: 46px; padding: 0 12px; border-radius: 12px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 14px; outline: none;
+    }
+    .ctrl select { padding-right: 30px; cursor: pointer; }
+    .ctrl input { font-weight: 600; }
+    .ctrl input::placeholder { color: #8AA396; font-weight: 500; }
+    .ctrl select:focus, .ctrl input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(27, 107, 75, .14); }
 
     .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-bottom: 44px; }
     .p-card {
@@ -132,14 +120,38 @@
     .f-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
     .f-row a { color: var(--bloom); font-weight: 800; }
 
-    @media (max-width: 860px) { .sec-cards, .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .sec-cards, .catalog-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) {
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .controls { grid-template-columns: 1fr 1fr; }
+      .ctrl-filter { grid-column: 1 / -1; }
+    }
+    @media (max-width: 600px) {
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      #catalog { padding-top: 16px; }
+      .hero { padding: 24px 0 28px; }
+      .sec-meta h2 { font-size: 24px; }
+      .controls { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
+      .ctrl-filter { grid-column: 1 / -1; }
+      .ctrl select, .ctrl input { height: 42px; font-size: 13.5px; }
+      .p-card { border-radius: 16px; }
+      .p-media { aspect-ratio: 1 / 1; }
+      .p-badge { top: 6px; left: 6px; padding: 3px 7px; font-size: 10px; }
+      .p-body { padding: 10px; }
+      .p-meta { font-size: 10.5px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .p-title { font-size: 13.5px; line-height: 1.25; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .p-desc { font-size: 11.5px; line-height: 1.35; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .p-price-row { margin-bottom: 8px; gap: 4px; }
+      .p-price { font-size: 15px; }
+      .p-more-link { font-size: 11px; }
+      .p-actions { grid-template-columns: 1fr; gap: 6px; }
+      .btn-wa-sm, .btn-cart-add, .qty-pill { height: 34px; font-size: 12px; border-radius: 9px; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap h-row">
-      <a href="#top" class="brand">🌿 Алсу · Витамины</a>
+      <a href="#top" class="brand">🌿 Витамины для здоровья</a>
       <div class="h-right">
         <a class="tel-dark" href="tel:+79375280789">📞 +7 937 528-07-89</a>
         <a class="wa-gold" href="https://wa.me/79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!" target="_blank" rel="noopener">WhatsApp</a>
@@ -159,7 +171,7 @@
       <circle cx="88" cy="78" r="10" fill="#F9E8B2"/>
     </svg>
     <div class="wrap hero-content">
-      <span class="hero-eyebrow">Зелёный вариант 03 · Изумрудный цветущий сад</span>
+      <span class="hero-eyebrow">🌿 В наличии и под заказ · Турция, США, Канада</span>
       <h1>Оригинальные витамины, БАДы и коллагены от Алсу</h1>
       <p>Удобный каталог для телефона: детские витамины, комплексы для взрослых и коллагены с фото, описаниями и ценами. Быстрый переход в WhatsApp в один клик.</p>
       <div class="hero-btns">
@@ -170,33 +182,38 @@
   </section>
 
   <main class="wrap" id="catalog">
-    <div class="sec-cards" id="sectionCards"></div>
-
-    <div class="controls">
-      <div class="sec-tabs" id="sectionTabs"></div>
-      <div class="sub-tags" id="subTags"></div>
-      <div class="search-row">
-        <input type="search" id="searchInput" placeholder="Поиск по каталогу..." />
-        <select id="sortSelect">
-          <option value="popular">Популярные</option>
-          <option value="price_asc">Дешевле</option>
-          <option value="price_desc">Дороже</option>
-          <option value="new">Новинки</option>
-        </select>
-      </div>
-    </div>
-
     <div class="sec-meta">
       <h2 id="catalogHeading">Весь каталог</h2>
       <span id="catalogCount">38 позиций</span>
     </div>
+
+    <div class="controls">
+      <label class="ctrl ctrl-filter">
+        <span class="ctrl-label">Фильтр по разделу</span>
+        <select id="sectionSelect" aria-label="Фильтр по разделам"></select>
+      </label>
+      <label class="ctrl">
+        <span class="ctrl-label">Поиск</span>
+        <input type="search" id="searchInput" placeholder="Магний, коллаген..." />
+      </label>
+      <label class="ctrl">
+        <span class="ctrl-label">Сортировка</span>
+        <select id="sortSelect" aria-label="Сортировка">
+          <option value="popular">Популярные</option>
+          <option value="price_asc">Сначала дешевле</option>
+          <option value="price_desc">Сначала дороже</option>
+          <option value="new">Сначала новинки</option>
+        </select>
+      </label>
+    </div>
+
     <div class="catalog-grid" id="catalogGrid"></div>
   </main>
 
   <footer>
     <div class="wrap f-row">
       <div>
-        <strong>Алсу · Витамины и БАДы</strong><br />
+        <strong>Витамины для здоровья</strong><br />
         <small>Телефон: <a href="tel:+79375280789">+7 937 528-07-89</a> · Ежедневно 09:00-22:00 · БАД не является лекарством.</small>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -211,8 +228,7 @@
 
   <script src="data/catalog.js"></script>
   <script src="shared/store.js"></script>
-  <script src="shared/switcher.js"></script>
   <script src="shared/botanical-engine.js"></script>
-  <script>AlsuBotanical.init({ id: "g3" });</script>
+  <script>AlsuBotanical.init({});</script>
 </body>
 </html>
