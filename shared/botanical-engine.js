@@ -255,24 +255,10 @@
         '<div class="gm-actions">' +
           '<a class="btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">Заказать в WhatsApp</a>' +
           '<a class="btn-tg" href="' + esc(S.getProductTelegramUrl(p)) + '" target="_blank" rel="noopener">Заказать в Telegram</a>' +
-          '<button type="button" class="btn-max" id="gmMaxProdBtn">Заказать в MAX</button>' +
           '<button type="button" class="btn-cart-add" id="gmAddBtn">' + (qty ? 'В корзине: ' + qty + ' шт. (+ ещё 1)' : '+ Добавить в корзину') + '</button>' +
           '<a class="btn-outline" href="' + esc(info.phoneHref || "tel:+79375280789") + '">Позвонить ' + esc(info.phoneDisplay || "+7 937 528-07-89") + '</a>' +
         '</div>';
 
-      var prodText =
-        "Здравствуйте, Алсу! Подскажите наличие и как заказать: " +
-        p.title + " - " + p.priceLabel + ".";
-
-      document.getElementById("gmMaxProdBtn").onclick = function () {
-        S.copyOrPrompt(prodText, {
-          title: "Заказ для MAX",
-          hint: "Текст заказа скопируйте вручную и отправьте Алсу в MAX (+7 937 528-07-89):",
-          openUrl: S.getMaxUrl(),
-          openLabel: "Открыть MAX",
-          onCopied: function () { toast("Текст по товару скопирован! Откройте MAX и отправьте на +7 937 528-07-89"); }
-        });
-      };
       document.getElementById("gmAddBtn").onclick = function () {
         S.add(p.id);
         toast("Добавлено в корзину: " + p.title);
@@ -292,7 +278,6 @@
           '<div class="gm-actions">' +
             '<a class="btn-wa" href="' + esc(S.getGeneralWhatsAppUrl()) + '" target="_blank" rel="noopener">Написать в WhatsApp</a>' +
             '<a class="btn-tg" href="' + esc(S.getGeneralTelegramUrl()) + '" target="_blank" rel="noopener">Написать в Telegram</a>' +
-            '<button type="button" class="btn-max" data-open-max>Написать в MAX</button>' +
             '<a class="btn-outline" href="' + esc(info.phoneHref || "tel:+79375280789") + '">Позвонить ' + esc(info.phoneDisplay || "+7 937 528-07-89") + '</a>' +
           '</div>';
         document.getElementById("greenCartOverlay").classList.add("is-open");
@@ -321,19 +306,9 @@
         '<div class="gm-actions">' +
           '<a class="btn-wa" href="' + esc(S.getWhatsAppOrderUrl(txt)) + '" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>' +
           '<a class="btn-tg" href="' + esc(S.getTelegramOrderUrl(txt)) + '" target="_blank" rel="noopener">Отправить заказ в Telegram</a>' +
-          '<button type="button" class="btn-max" id="gmMaxBtn">Отправить заказ в MAX</button>' +
           '<button type="button" class="btn-outline" id="gmClearBtn">Очистить корзину</button>' +
         '</div>';
 
-      document.getElementById("gmMaxBtn").onclick = function () {
-        S.copyOrPrompt(txt, {
-          title: "Заказ для MAX",
-          hint: "Автокопирование недоступно. Скопируйте список ниже и отправьте Алсу в MAX (+7 937 528-07-89):",
-          openUrl: S.getMaxUrl(),
-          openLabel: "Открыть MAX",
-          onCopied: function () { toast("Заказ скопирован! Вставьте его в чат Алсу в MAX (+7 937 528-07-89)"); }
-        });
-      };
       document.getElementById("gmClearBtn").onclick = function () {
         S.clear();
         openCart();

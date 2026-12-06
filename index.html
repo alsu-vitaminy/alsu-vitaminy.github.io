@@ -4,76 +4,206 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Витамины для здоровья — Каталог витаминов и БАД</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='32%25' cy='28%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23257857'/%3E%3Cstop offset='100%25' stop-color='%230E3325'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)' stroke='%23E6C77A' stroke-width='2.6'/%3E%3Cpath d='M32 48V24' stroke='%23F3DC9B' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M32 36C21 36 16 28 17 20C25 20 31 26 32 36Z' fill='%23E6C77A' stroke='%23FFF0BC' stroke-width='1.2'/%3E%3Cpath d='M32 31C42 30 48 23 47 15C39 15 33 21 32 31Z' fill='%23F3DC9B' stroke='%23FFF0BC' stroke-width='1.1'/%3E%3Ccircle cx='32' cy='18' r='2.8' fill='%23FFF2C6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="shared/botanical-base.css" />
+  <link rel="stylesheet" href="shared/wow-2026.css" />
   <style>
     :root {
       --bg: #EFF7F2;
       --surface: #FFFFFF;
-      --forest: #154534;
-      --forest-mid: #1F5F48;
+      --forest: #123D2D;
+      --forest-mid: #1E5D46;
       --ink: #132B21;
       --ink-soft: #4F685C;
       --primary: #1B6B4B;
       --primary-soft: #E1F3EA;
       --bloom: #E6C77A;
+      --bloom-bright: #F7E4A6;
       --line: #CEE2D6;
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "Manrope", system-ui, -apple-system, sans-serif;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: clip; }
     img { max-width: 100%; display: block; }
     button, input, select { font-family: inherit; }
 
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 
-    /* Deep forest header */
+    /* Deep Forest Liquid-Glass Header */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: var(--forest); color: #F2FBF5;
-      border-bottom: 1px solid rgba(230,199,122,.28);
+      background: rgba(15, 50, 37, 0.86);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      color: #F2FBF5;
+      border-bottom: 1px solid rgba(230, 199, 122, 0.34);
+      box-shadow: 0 8px 28px rgba(8, 30, 21, 0.16);
     }
-    .h-row { min-height: 66px; padding: 8px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand { text-decoration: none; color: #fff; font-family: var(--serif); font-size: 27px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .h-row { min-height: 68px; padding: 8px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand {
+      text-decoration: none; color: #fff; font-family: var(--serif); font-size: 26px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 10px; letter-spacing: 0.01em;
+    }
+    .brand-logo {
+      width: 40px; height: 40px; flex: 0 0 40px;
+      border-radius: 50%;
+      filter: drop-shadow(0 4px 12px rgba(230, 199, 122, 0.28));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .brand:hover .brand-logo {
+      transform: scale(1.06) rotate(-3deg);
+      filter: drop-shadow(0 6px 16px rgba(247, 228, 166, 0.48));
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.02; }
+    .brand-sub {
+      font-family: var(--sans); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(247, 228, 166, 0.82); margin-top: 2px;
+    }
     .h-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .tel-dark {
-      padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32);
+      padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.06);
       color: #F4FBF6; text-decoration: none; font-size: 13px; font-weight: 700;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
     }
+    .tel-dark:hover { background: rgba(255,255,255,.14); border-color: rgba(230,199,122,.55); }
     .wa-gold {
       padding: 8px 14px; border-radius: 999px; background: #24B462; color: #fff;
       text-decoration: none; font-size: 13px; font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 4px 14px rgba(36,180,98,.28);
+      transition: transform 0.15s, background 0.2s;
     }
+    .wa-gold:hover { background: #1FA056; transform: translateY(-1px); }
     .cart-gold {
-      padding: 8px 13px; border-radius: 999px; border: 0;
-      background: var(--bloom); color: var(--forest); font-size: 13px; font-weight: 800; cursor: pointer;
+      padding: 8px 14px; border-radius: 999px; border: 0;
+      background: linear-gradient(135deg, #F3DC9B 0%, #DFB962 100%);
+      color: #103326; font-size: 13px; font-weight: 800; cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 4px 14px rgba(230,199,122,.28);
+      transition: transform 0.15s, filter 0.2s;
     }
+    .cart-gold:hover { filter: brightness(1.05); transform: translateY(-1px); }
 
-    /* Emerald Botanical Banner */
+    /* Living Emerald-Gold Botanical Banner (2026) */
     .hero {
-      background: linear-gradient(135deg, #123B2C 0%, #1C5A43 60%, #246F52 100%);
-      color: #F3FBF6; padding: 36px 0 42px; position: relative; overflow: hidden;
+      --mx: 72%;
+      --my: 28%;
+      background: linear-gradient(135deg, #0B2A1F 0%, #144A36 48%, #1E6A4E 100%);
+      color: #F4FCF7; padding: 42px 0 48px; position: relative; overflow: hidden;
+      border-bottom: 1px solid rgba(230, 199, 122, 0.28);
     }
-    .fern-svg { position: absolute; right: -20px; bottom: -25px; width: 290px; opacity: .28; pointer-events: none; }
-    .hero-content { position: relative; z-index: 2; max-width: 680px; }
+    .hero-aurora {
+      position: absolute; inset: -35%; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(247, 224, 152, 0.26) 0%, rgba(230, 199, 122, 0.08) 26%, transparent 56%),
+        radial-gradient(ellipse 52% 44% at 18% 82%, rgba(74, 207, 138, 0.22) 0%, transparent 62%),
+        radial-gradient(ellipse 46% 38% at 84% 24%, rgba(230, 199, 122, 0.24) 0%, transparent 60%);
+      animation: emeraldAurora 16s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .hero-sheen {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background: linear-gradient(115deg, transparent 22%, rgba(247, 228, 166, 0.09) 46%, rgba(255, 255, 255, 0.05) 50%, transparent 72%);
+      background-size: 240% 100%;
+      animation: goldSilkSheen 11s ease-in-out infinite;
+    }
+    .hero-motes {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+    }
+    .hero-motes i {
+      position: absolute; bottom: -16px; border-radius: 50%;
+      background: radial-gradient(circle, #FFF5CC 0%, #E6C77A 55%, rgba(230, 199, 122, 0) 100%);
+      opacity: 0; will-change: transform, opacity;
+      animation: goldenMoteRise var(--d, 10s) linear var(--delay, 0s) infinite;
+    }
+    .hero-motes i:nth-child(1) { left: 8%;  width: 5px; height: 5px; --d: 11s; --delay: -2s; --dx: 18px; }
+    .hero-motes i:nth-child(2) { left: 19%; width: 4px; height: 4px; --d: 9.5s; --delay: -5s; --dx: -14px; }
+    .hero-motes i:nth-child(3) { left: 31%; width: 6px; height: 6px; --d: 13s; --delay: -1s; --dx: 22px; }
+    .hero-motes i:nth-child(4) { left: 46%; width: 3.5px; height: 3.5px; --d: 8.8s; --delay: -6.5s; --dx: -12px; }
+    .hero-motes i:nth-child(5) { left: 58%; width: 5.5px; height: 5.5px; --d: 12s; --delay: -3.2s; --dx: 16px; }
+    .hero-motes i:nth-child(6) { left: 69%; width: 4.5px; height: 4.5px; --d: 10.4s; --delay: -7.8s; --dx: -18px; }
+    .hero-motes i:nth-child(7) { left: 79%; width: 7px; height: 7px; --d: 14s; --delay: -4s; --dx: 14px; }
+    .hero-motes i:nth-child(8) { left: 88%; width: 4px; height: 4px; --d: 9.2s; --delay: -2.4s; --dx: -10px; }
+    .hero-motes i:nth-child(9) { left: 94%; width: 5px; height: 5px; --d: 11.5s; --delay: -8.5s; --dx: -16px; }
+    .hero-motes i:nth-child(10){ left: 38%; width: 4.5px; height: 4.5px; --d: 12.6s; --delay: -9.1s; --dx: 12px; }
+
+    .fern-svg {
+      position: absolute; right: -18px; bottom: -22px; width: 330px; opacity: .42;
+      pointer-events: none; z-index: 1;
+      transform-origin: 85% 92%;
+      animation: botanicalSway 8.5s ease-in-out infinite alternate;
+      filter: drop-shadow(0 8px 24px rgba(230, 199, 122, 0.22));
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 720px; }
     .hero-eyebrow {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
-      background: rgba(255,255,255,.14); color: var(--bloom); font-size: 12px; font-weight: 700; margin-bottom: 12px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(230, 199, 122, 0.36);
+      color: var(--bloom-bright); font-size: 12px; font-weight: 700; margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
     }
-    .hero h1 { font-family: var(--serif); font-size: clamp(32px, 5vw, 52px); line-height: 1.06; margin: 0 0 12px; }
-    .hero p { margin: 0 0 22px; font-size: 15px; color: rgba(243,251,246,.86); line-height: 1.6; }
+    .eyebrow-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #F6DF93;
+      box-shadow: 0 0 0 0 rgba(246, 223, 147, 0.65);
+      animation: goldPulse 2.6s ease-out infinite;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-size: clamp(32px, 5vw, 52px); line-height: 1.06; margin: 0 0 14px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF6 64%, #F2DC9D 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 12px 32px rgba(7, 29, 20, 0.18);
+    }
+    .hero p { margin: 0 0 24px; font-size: 15px; color: rgba(243, 251, 246, 0.88); line-height: 1.6; max-width: 600px; }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
     .hero-btns a, .hero-btns button {
       padding: 12px 18px; border-radius: 14px; text-decoration: none; font-size: 14px; font-weight: 800;
-      border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, filter 0.2s;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 8px 20px rgba(7, 29, 20, 0.22);
     }
-    .hb-wa { background: #24B462; color: #fff; }
-    .hb-tg { background: #229ED9; color: #fff; }
-    .hb-max { background: #5B46F6; color: #fff; }
-    .hb-tel { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.35) !important; }
+    .hero-btns a:hover, .hero-btns button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .hero-btns a:active, .hero-btns button:active { transform: scale(0.97); }
+    .hb-wa { background: linear-gradient(135deg, #27BD68 0%, #1D9A52 100%); color: #fff; }
+    .hb-tg { background: linear-gradient(135deg, #29A9E4 0%, #1C88BC 100%); color: #fff; }
+    .hb-tel {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      color: #fff; border: 1px solid rgba(230, 199, 122, 0.42) !important;
+    }
+
+    @keyframes emeraldAurora {
+      0%   { transform: translate3d(-2%, -1%, 0) scale(1); }
+      50%  { transform: translate3d(2.5%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
+    }
+    @keyframes goldSilkSheen {
+      0%   { background-position: 140% 0; }
+      50%  { background-position: -40% 0; }
+      100% { background-position: 140% 0; }
+    }
+    @keyframes goldenMoteRise {
+      0%   { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+      16%  { opacity: 0.72; }
+      75%  { opacity: 0.45; }
+      100% { transform: translate3d(var(--dx, 14px), -290px, 0) scale(1.15); opacity: 0; }
+    }
+    @keyframes botanicalSway {
+      0%   { transform: rotate(-1.6deg) translate3d(0, 0, 0); }
+      100% { transform: rotate(2.1deg) translate3d(-4px, -3px, 0); }
+    }
+    @keyframes goldPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(246, 223, 147, 0.65); }
+      70%  { box-shadow: 0 0 0 8px rgba(246, 223, 147, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(246, 223, 147, 0); }
+    }
 
     /* Catalog: heading + compact filter card */
     #catalog { padding-top: 22px; }
@@ -84,7 +214,9 @@
     .controls {
       display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.35fr) minmax(0, .95fr);
       gap: 10px; align-items: end; margin-bottom: 18px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line); border-radius: 16px; padding: 12px;
+      box-shadow: 0 8px 24px rgba(18, 61, 45, 0.05);
     }
     .ctrl { display: grid; gap: 5px; min-width: 0; }
     .ctrl-label { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
@@ -101,9 +233,17 @@
     .p-card {
       background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
       display: flex; flex-direction: column;
+      box-shadow: 0 6px 20px rgba(18, 61, 45, 0.045);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+    }
+    .p-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(230, 199, 122, 0.72);
+      box-shadow: 0 16px 34px rgba(18, 61, 45, 0.11);
     }
     .p-media { position: relative; aspect-ratio: 4/3; background: #E4F0E8; overflow: hidden; cursor: pointer; }
-    .p-media img { width: 100%; height: 100%; object-fit: contain; }
+    .p-media img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .p-card:hover .p-media img { transform: scale(1.035); }
     .p-badge { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 8px; background: var(--forest); color: var(--bloom); font-size: 11px; font-weight: 700; }
     .p-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
     .p-meta { font-size: 11.5px; color: var(--ink-soft); font-weight: 600; margin-bottom: 4px; }
@@ -114,12 +254,12 @@
     .p-more-link { border: 0; background: none; color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; }
     .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-wa-sm { display: inline-flex; align-items: center; justify-content: center; height: 38px; border-radius: 10px; background: #20A055; color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 800; }
-    .btn-cart-add { height: 38px; border-radius: 10px; border: 1px solid var(--forest); background: #fff; color: var(--forest); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-cart-add { height: 38px; border-radius: 10px; border: 1px solid var(--forest); background: #fff; color: var(--forest); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background 0.18s, color 0.18s; }
     .btn-cart-add:hover { background: var(--forest); color: #fff; }
     .qty-pill { height: 38px; border-radius: 10px; background: var(--forest); color: #fff; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; text-align: center; font-weight: 800; }
     .qty-pill button { border: 0; background: none; color: var(--bloom); font-size: 17px; font-weight: 800; cursor: pointer; }
 
-    footer { background: var(--forest); color: #E8F5EC; padding: 30px 0 36px; margin-top: 10px; }
+    footer { background: var(--forest); color: #E8F5EC; padding: 30px 0 36px; margin-top: 10px; border-top: 1px solid rgba(230, 199, 122, 0.25); }
     .f-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
     .f-row a { color: var(--bloom); font-weight: 800; }
 
@@ -129,14 +269,19 @@
       .ctrl-filter { grid-column: 1 / -1; }
     }
     @media (max-width: 600px) {
+      .brand { font-size: 22px; gap: 8px; }
+      .brand-logo { width: 34px; height: 34px; flex-basis: 34px; }
+      .brand-sub { font-size: 9px; }
       .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       #catalog { padding-top: 16px; }
-      .hero { padding: 24px 0 28px; }
+      .hero { padding: 26px 0 32px; }
+      .fern-svg { width: 220px; right: -24px; bottom: -20px; opacity: .34; }
       .sec-meta h2 { font-size: 24px; }
       .controls { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
       .ctrl-filter { grid-column: 1 / -1; }
       .ctrl select, .ctrl input { height: 42px; font-size: 13.5px; }
       .p-card { border-radius: 16px; }
+      .p-card:hover { transform: none; }
       .p-media { aspect-ratio: 1 / 1; }
       .p-badge { top: 6px; left: 6px; padding: 3px 7px; font-size: 10px; }
       .p-body { padding: 10px; }
@@ -149,12 +294,51 @@
       .p-actions { grid-template-columns: 1fr; gap: 6px; }
       .btn-wa-sm, .btn-cart-add, .qty-pill { height: 34px; font-size: 12px; border-radius: 9px; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-aurora, .hero-sheen, .hero-motes i, .fern-svg, .eyebrow-dot { animation: none !important; }
+      .p-card, .p-media img, .brand-logo, .hero-btns a, .hero-btns button { transition: none !important; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap h-row">
-      <a href="#top" class="brand">🌿 Витамины для здоровья</a>
+      <a href="#top" class="brand" aria-label="Витамины для здоровья — наверх">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="logoMedallion" cx="32%" cy="26%" r="74%">
+              <stop offset="0%" stop-color="#28805D" />
+              <stop offset="68%" stop-color="#134331" />
+              <stop offset="100%" stop-color="#0B281D" />
+            </radialGradient>
+            <linearGradient id="logoGoldRing" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF0BC" />
+              <stop offset="50%" stop-color="#E6C77A" />
+              <stop offset="100%" stop-color="#BA9343" />
+            </linearGradient>
+            <linearGradient id="logoLeafGoldLeft" x1="16" y1="20" x2="33" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF0BC" />
+              <stop offset="100%" stop-color="#CFA54B" />
+            </linearGradient>
+            <linearGradient id="logoLeafGoldRight" x1="32" y1="32" x2="48" y2="15" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D7B15A" />
+              <stop offset="100%" stop-color="#FFF3C8" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#logoMedallion)" stroke="url(#logoGoldRing)" stroke-width="2.2" />
+          <circle cx="32" cy="32" r="25.5" stroke="#E6C77A" stroke-opacity="0.34" stroke-width="0.9" />
+          <path d="M32 48.5V23.5" stroke="url(#logoGoldRing)" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M32 37.5C21.5 37.2 15.8 29.8 16.8 20.6C25.2 20.4 31.2 26.8 32 37.5Z" fill="url(#logoLeafGoldLeft)" stroke="#FFF2C6" stroke-width="1" stroke-linejoin="round" />
+          <path d="M21.5 25.2C25 27.6 28.4 31.2 31.2 35.8" stroke="#164A37" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round" />
+          <path d="M32 32.5C42.2 31.8 48 24.4 47 15.6C38.8 15.6 32.8 21.8 32 32.5Z" fill="url(#logoLeafGoldRight)" stroke="#FFF2C6" stroke-width="0.9" stroke-linejoin="round" />
+          <path d="M42.6 20.2C39.2 22.8 35.8 26.2 32.8 30.8" stroke="#164A37" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round" />
+          <circle cx="32" cy="17.6" r="2.8" fill="#FFF4CC" />
+          <circle cx="32" cy="17.6" r="5" fill="#FFF4CC" fill-opacity="0.2" />
+        </svg>
+        <span class="brand-text">
+          <span>Витамины для здоровья</span>
+        </span>
+      </a>
       <div class="h-right">
         <a class="tel-dark" href="tel:+79375280789">📞 +7 937 528-07-89</a>
         <a class="wa-gold" href="https://wa.me/79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!" target="_blank" rel="noopener">WhatsApp</a>
@@ -164,24 +348,45 @@
   </header>
 
   <section class="hero" id="top">
-    <svg class="fern-svg" viewBox="0 0 280 240" fill="none" aria-hidden="true">
-      <path d="M260 230C200 165 145 110 45 55" stroke="#E6C77A" stroke-width="3"/>
-      <path d="M180 155C205 118 232 104 264 102C242 138 214 154 180 155Z" fill="#70C795"/>
-      <path d="M135 120C100 124 72 142 54 170C96 168 124 152 135 120Z" fill="#4BA876"/>
-      <path d="M112 96C136 62 162 46 196 42C176 76 146 92 112 96Z" fill="#8CD8AC"/>
-      <circle cx="96" cy="64" r="11" fill="#F9E8B2"/>
-      <circle cx="112" cy="72" r="10" fill="#F6DC93"/>
-      <circle cx="88" cy="78" r="10" fill="#F9E8B2"/>
+    <div class="hero-aurora" aria-hidden="true"></div>
+    <div class="hero-sheen" aria-hidden="true"></div>
+    <div class="hero-motes" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <svg class="fern-svg" viewBox="0 0 320 260" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="fernGold" x1="40" y1="40" x2="290" y2="250" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFF0BC" />
+          <stop offset="100%" stop-color="#CFA44B" />
+        </linearGradient>
+        <linearGradient id="fernLeaf1" x1="170" y1="160" x2="295" y2="105" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#4AB87E" />
+          <stop offset="100%" stop-color="#B9F0CE" />
+        </linearGradient>
+        <linearGradient id="fernLeaf2" x1="60" y1="185" x2="155" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2D8A5B" />
+          <stop offset="100%" stop-color="#87DFAD" />
+        </linearGradient>
+      </defs>
+      <path d="M292 252C224 176 164 114 54 54" stroke="url(#fernGold)" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M202 170C230 130 262 114 298 110C274 150 242 168 202 170Z" fill="url(#fernLeaf1)" stroke="#F6E2A6" stroke-opacity="0.45" stroke-width="1" />
+      <path d="M150 130C112 134 80 156 60 186C106 184 138 166 150 130Z" fill="url(#fernLeaf2)" stroke="#F6E2A6" stroke-opacity="0.38" stroke-width="1" />
+      <path d="M126 102C152 64 182 46 220 40C198 78 166 96 126 102Z" fill="url(#fernLeaf1)" opacity="0.92" />
+      <path d="M96 80C66 86 42 104 28 128C64 124 88 108 96 80Z" fill="url(#fernLeaf2)" opacity="0.86" />
+      <circle cx="106" cy="64" r="11" fill="#FCEBB8" fill-opacity="0.92" />
+      <circle cx="122" cy="72" r="9.5" fill="#E6C77A" fill-opacity="0.9" />
+      <circle cx="96" cy="78" r="9" fill="#FFF3CC" fill-opacity="0.85" />
+      <circle cx="108" cy="68" r="24" fill="#F9E8B2" fill-opacity="0.16" />
     </svg>
     <div class="wrap hero-content">
-      <span class="hero-eyebrow">🌿 В наличии и под заказ · Турция, США, Канада</span>
-      <h1>Оригинальные витамины, БАДы и коллагены от Алсу</h1>
-      <p>Детские витамины, комплексы для взрослых и коллагены с фото, описаниями и ценами.</p>
+      <span class="hero-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> В наличии и под заказ · Турция, США, Канада</span>
+      <h1>Оригинальные витамины, БАДы и коллагены из Турции и США</h1>
+      <p>Детские и взрослые комплексы, минералы и коллаген — с реальными фото упаковок, описаниями и ценами.</p>
       <div class="hero-btns">
         <a class="hb-wa" href="https://wa.me/79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B8%D1%82%D0%B0%D0%BC%D0%B8%D0%BD%D1%8B." target="_blank" rel="noopener">WhatsApp</a>
         <a class="hb-tg" href="https://t.me/+79375280789?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%90%D0%BB%D1%81%D1%83!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B8%D1%82%D0%B0%D0%BC%D0%B8%D0%BD%D1%8B." target="_blank" rel="noopener">Telegram</a>
-        <button type="button" class="hb-max" data-open-max>MAX</button>
         <a class="hb-tel" href="tel:+79375280789">📞 +7 937 528-07-89</a>
+        <button type="button" class="hb-wow" data-open-matcher>✨ Подбор за 15 сек</button>
       </div>
     </div>
   </section>
@@ -224,7 +429,6 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="wa-gold" href="https://wa.me/79375280789" target="_blank" rel="noopener">WhatsApp</a>
         <a class="tel-dark" href="https://t.me/+79375280789" target="_blank" rel="noopener">Telegram</a>
-        <button type="button" class="tel-dark" style="background:none;cursor:pointer;" data-open-max>MAX</button>
       </div>
     </div>
   </footer>
@@ -235,5 +439,6 @@
   <script src="shared/store.js"></script>
   <script src="shared/botanical-engine.js"></script>
   <script>AlsuBotanical.init({});</script>
+  <script src="shared/wow-2026.js"></script>
 </body>
 </html>

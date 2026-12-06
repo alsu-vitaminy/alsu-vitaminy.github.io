@@ -1,0 +1,477 @@
+/* 2026 Living Botanical & Liquid-Glass Enhancement Layer */
+
+/* 1. Top golden-emerald scroll progress hairline */
+.wow-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 260;
+  pointer-events: none;
+  background: transparent;
+}
+.wow-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #35B874 0%, #E6C77A 55%, #FFF2C2 100%);
+  box-shadow: 0 0 12px rgba(230, 199, 122, 0.7);
+  will-change: transform;
+}
+
+/* 2. Liquid-glass matcher trigger button in hero */
+.hb-wow {
+  background: linear-gradient(135deg, rgba(246, 224, 152, 0.24) 0%, rgba(230, 199, 122, 0.14) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #FFF7D8 !important;
+  border: 1px solid rgba(246, 224, 152, 0.62) !important;
+  position: relative;
+  overflow: hidden;
+}
+.hb-wow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 250, 225, 0.34) 50%, transparent 75%);
+  transform: translateX(-130%);
+  animation: wowBtnSheen 5.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes wowBtnSheen {
+  0%, 58% { transform: translateX(-130%); }
+  88%, 100% { transform: translateX(130%); }
+}
+
+/* 3. Card reveal + 3D liquid-glass specular sheen */
+.p-card {
+  position: relative;
+}
+.p-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(125deg, transparent 30%, rgba(246, 228, 166, 0.18) 50%, transparent 70%);
+  opacity: 0;
+  transform: translateX(-85%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+@media (hover: hover) {
+  .p-card:hover::after {
+    opacity: 1;
+    transform: translateX(85%);
+  }
+}
+.p-card:active {
+  transform: scale(0.985);
+}
+.p-card.wow-reveal {
+  opacity: 0;
+  transform: translateY(16px) scale(0.985);
+}
+.p-card.wow-reveal.wow-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--wow-delay, 0ms),
+              transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--wow-delay, 0ms),
+              box-shadow 0.26s ease,
+              border-color 0.26s ease;
+}
+
+/* 4. Cart counter spring pop + fly-to-cart spark */
+.wow-pop {
+  animation: wowCartPop 0.38s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+@keyframes wowCartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+.wow-spark {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 400;
+  background: radial-gradient(circle, #FFF7D6 0%, #E6C77A 58%, #28B468 100%);
+  box-shadow: 0 0 16px rgba(246, 224, 152, 0.92), 0 0 28px rgba(40, 180, 104, 0.55);
+  transition: transform 0.56s cubic-bezier(0.22, 0.95, 0.3, 1), opacity 0.56s ease;
+  will-change: transform, opacity;
+}
+
+/* 5. Floating Liquid-Glass Cart Dock */
+.wow-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 210;
+  width: min(520px, calc(100vw - 24px));
+  transform: translate(-50%, 145%);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 999px;
+  background: rgba(13, 47, 35, 0.88);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(230, 199, 122, 0.48);
+  box-shadow: 0 18px 44px rgba(7, 29, 20, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #F4FCF7;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+.wow-dock.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+body.wow-modal-open .wow-dock,
+body.wow-modal-open .wow-dock.is-visible {
+  transform: translate(-50%, 145%);
+  opacity: 0;
+  pointer-events: none;
+}
+.wow-dock-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.wow-dock-badge {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F6E2A2 0%, #DBB459 100%);
+  color: #103326;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wow-dock-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.wow-dock-meta small {
+  font-size: 11px;
+  color: rgba(244, 252, 247, 0.72);
+  font-weight: 600;
+}
+.wow-dock-meta strong {
+  font-size: 15px;
+  color: #FFF7DC;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wow-dock-btn {
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #27BD68 0%, #1D9A52 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 16px rgba(32, 160, 85, 0.32);
+  transition: transform 0.15s, filter 0.2s;
+}
+.wow-dock-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.wow-dock-btn:active { transform: scale(0.97); }
+
+body.has-wow-dock footer {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+body.has-wow-dock .toast {
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 6. Liquid-Glass Interactive Matcher Modal (#wowMatcherOverlay) */
+.wow-matcher-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  background: rgba(8, 28, 19, 0.62);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  display: none;
+  place-items: center;
+  padding: 14px;
+}
+.wow-matcher-overlay.is-open {
+  display: grid;
+  animation: wowFadeIn 0.22s ease-out both;
+}
+.wow-matcher-card {
+  width: min(580px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 26px;
+  padding: 22px;
+  color: #132B21;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 248, 242, 0.96) 100%);
+  border: 1px solid rgba(230, 199, 122, 0.52);
+  box-shadow: 0 30px 80px rgba(6, 26, 18, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.wow-matcher-overlay.is-open .wow-matcher-card {
+  animation: wowSheetIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.wm-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.wm-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1B6B4B;
+  margin-bottom: 4px;
+}
+.wm-title {
+  margin: 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 28px;
+  line-height: 1.1;
+  color: #123D2D;
+}
+.wm-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #CEE2D6;
+  background: #fff;
+  color: #123D2D;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.wm-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.wm-steps span {
+  height: 4px;
+  border-radius: 999px;
+  background: #D6E7DD;
+  transition: background 0.25s ease;
+}
+.wm-steps span.is-done {
+  background: linear-gradient(90deg, #1B6B4B 0%, #D9B35C 100%);
+}
+.wm-question {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #132B21;
+}
+.wm-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.wm-opt {
+  text-align: left;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid #CEE2D6;
+  background: #fff;
+  color: #132B21;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.16s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.wm-opt:hover {
+  border-color: #1B6B4B;
+  background: #F4FBF6;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(18, 61, 45, 0.08);
+}
+.wm-opt.is-picked {
+  border-color: #1B6B4B;
+  background: #E4F5EC;
+  box-shadow: 0 0 0 2px rgba(27, 107, 75, 0.16);
+}
+.wm-opt strong {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.wm-opt small {
+  font-size: 12px;
+  color: #4F685C;
+  line-height: 1.35;
+}
+.wm-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.wm-link-btn {
+  border: 0;
+  background: none;
+  color: #1B6B4B;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 6px 2px;
+}
+.wm-note {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #E5F4EC;
+  border: 1px solid #C6E2D3;
+  color: #154534;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.wm-results {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.wm-prod {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #D1E4D8;
+}
+.wm-prod img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  background: #E7F2EB;
+  border-radius: 12px;
+  flex: 0 0 60px;
+}
+.wm-prod-body {
+  flex: 1;
+  min-width: 0;
+}
+.wm-prod-title {
+  margin: 0 0 3px;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #132B21;
+}
+.wm-prod-price {
+  font-size: 14px;
+  font-weight: 800;
+  color: #123D2D;
+}
+.wm-prod-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.wm-mini-add, .wm-mini-open {
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.wm-mini-add {
+  border: 0;
+  background: #123D2D;
+  color: #F6E2A2;
+}
+.wm-mini-open {
+  border: 1px solid #CEE2D6;
+  background: #F6FBF8;
+  color: #1B6B4B;
+}
+.wm-res-actions {
+  display: grid;
+  gap: 8px;
+}
+.wm-disclaimer {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  color: #5C7468;
+  text-align: center;
+  line-height: 1.4;
+}
+
+@keyframes wowFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wowSheetIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+  .wow-matcher-overlay {
+    align-items: end;
+    padding: 0;
+  }
+  .wow-matcher-card {
+    width: 100%;
+    max-height: 88vh;
+    border-radius: 24px 24px 0 0;
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  .wm-title { font-size: 24px; }
+  .wm-options { grid-template-columns: 1fr; gap: 8px; }
+  .wm-opt { padding: 12px 14px; }
+  .wm-prod { gap: 10px; padding: 9px; }
+  .wm-prod img { width: 52px; height: 52px; flex-basis: 52px; }
+  .wow-dock {
+    padding: 8px 10px 8px 12px;
+  }
+  .wow-dock-btn {
+    padding: 9px 14px;
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-wow::after, .wow-pop { animation: none !important; }
+  .p-card.wow-reveal, .p-card.wow-reveal.wow-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .p-card::after, .wow-spark { display: none !important; }
+  .wow-dock, .wow-matcher-overlay.is-open, .wow-matcher-overlay.is-open .wow-matcher-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
