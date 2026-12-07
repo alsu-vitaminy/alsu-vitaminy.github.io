@@ -1,6 +1,16 @@
 (function (global) {
   "use strict";
 
+  function trackGoal(goalName, params) {
+    try {
+      if (typeof global.ym === "function") {
+        global.ym(114921646, "reachGoal", goalName, params || {});
+      }
+    } catch (error) {
+      // Analytics must not interrupt catalog actions.
+    }
+  }
+
   var SECTION_META = {
     all: {
       id: "all",
@@ -256,7 +266,7 @@
           "<strong>Данные на сайте:</strong> сайт работает как витрина каталога - здесь нет регистрации, личного кабинета и форм отправки личных данных на сервер.",
           "<strong>Корзина:</strong> выбранные позиции сохраняются только на вашем устройстве в памяти браузера, чтобы не пропадали при обновлении страницы, и никуда автоматически не передаются. Корзину можно очистить в любой момент.",
           "<strong>Мессенджеры и звонки:</strong> нажимая кнопки WhatsApp, Telegram или «Позвонить», вы сами переходите в выбранное приложение и сами решаете, какие данные сообщить для оформления заказа.",
-          "<strong>Аналитика:</strong> на текущий момент сайт не собирает персональные данные и не использует рекламные трекеры."
+          "<strong>Аналитика и файлы cookie:</strong> на сайте работает счётчик Яндекс.Метрика для обезличенной статистики посещений и нажатий на кнопки, чтобы делать каталог удобнее. Для этого используются файлы cookie; их можно отключить в настройках браузера."
         ]
       }
     };
@@ -286,15 +296,19 @@
       overlay.classList.remove("is-open");
       overlay.setAttribute("aria-hidden", "true");
       if (overlay.id === "greenLegalOverlay" && legalTrigger) {
-        legalTrigger.focus({ preventScroll: true });
+        var trigger = legalTrigger;
         legalTrigger = null;
+        global.requestAnimationFrame(function () {
+          trigger.focus({ preventScroll: true });
+        });
       }
     }
 
-    function openDetail(id) {
+    function openDetail(id, refreshing) {
       ensureModals();
       var p = S.getProductById(id);
       if (!p) return;
+      if (!refreshing) trackGoal("open_product", { id: p.id, title: p.title });
       var qty = S.getQty(p.id);
       var waUrl = S.getProductWhatsAppUrl(p);
       var box = document.getElementById("greenDetailBox");
@@ -315,14 +329,18 @@
 
       document.getElementById("gmAddBtn").onclick = function () {
         S.add(p.id);
+        trackGoal("add_to_cart", { id: p.id });
         toast("Добавлено в корзину: " + p.title);
-        openDetail(p.id);
+        openDetail(p.id, true);
       };
       document.getElementById("greenDetailOverlay").classList.add("is-open");
     }
 
     function openCart() {
       ensureModals();
+      if (!document.getElementById("greenCartOverlay").classList.contains("is-open")) {
+        trackGoal("open_cart");
+      }
       var sum = S.getCartSummary();
       var box = document.getElementById("greenCartBox");
       if (!sum.items.length) {
@@ -431,7 +449,37 @@
       });
     }
 
+    var cookieAccepted = false;
+    try {
+      cookieAccepted = global.localStorage.getItem("alsu_cookie_ok_v1") !== null;
+    } catch (error) {
+      // The notice remains usable when browser storage is unavailable.
+    }
+    if (!cookieAccepted) {
+      document.body.insertAdjacentHTML("beforeend",
+        '<div class="cookie-bar" id="cookieNotice" role="region" aria-label="Уведомление о файлах cookie">' +
+          '<span>Сайт использует файлы cookie и Яндекс.Метрику, чтобы понимать, какие разделы и товары интересны покупателям.</span>' +
+          '<div class="cookie-bar-actions">' +
+            '<button type="button" class="cookie-bar-details" data-open-legal="privacy">Подробнее</button>' +
+            '<button type="button" class="cookie-bar-accept">Понятно</button>' +
+          '</div>' +
+        '</div>');
+      var cookieNotice = document.getElementById("cookieNotice");
+      cookieNotice.querySelector(".cookie-bar-accept").addEventListener("click", function () {
+        cookieNotice.remove();
+        try {
+          global.localStorage.setItem("alsu_cookie_ok_v1", "1");
+        } catch (error) {
+          // Dismissal still works for the current page.
+        }
+      });
+    }
+
     document.body.addEventListener("click", function (e) {
+      if (e.target.closest('a[href^="https://wa.me/"]')) trackGoal("click_whatsapp");
+      if (e.target.closest('a[href^="https://t.me/"]')) trackGoal("click_telegram");
+      if (e.target.closest('a[href^="tel:"]')) trackGoal("click_phone");
+      if (e.target.closest("[data-open-matcher]")) trackGoal("open_matcher");
       var secBtn = e.target.closest("[data-sec]");
       if (secBtn) {
         state.mainSection = secBtn.getAttribute("data-sec");
@@ -469,7 +517,9 @@
       }
       var addEl = e.target.closest("[data-add]");
       if (addEl) {
-        S.add(addEl.getAttribute("data-add"));
+        var id = addEl.getAttribute("data-add");
+        S.add(id);
+        trackGoal("add_to_cart", { id: id });
         toast("Добавлено в корзину");
         return;
       }

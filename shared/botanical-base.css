@@ -255,3 +255,58 @@
 .toast.is-show { opacity: 1; }
 
 .p-card .p-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.cookie-bar {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 205;
+  box-sizing: border-box;
+  max-width: 760px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 8px 12px;
+  border: 1px solid #e6c77a;
+  border-radius: 14px;
+  background: rgba(16, 51, 38, 0.96);
+  color: #f4fcf7;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.cookie-bar > span {
+  flex: 1 1 290px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cookie-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-inline-start: auto;
+}
+.cookie-bar button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.cookie-bar-details {
+  color: #f4dc9e;
+  background: transparent;
+  text-decoration: underline;
+}
+.cookie-bar-accept {
+  color: #103326;
+  background: #e6c77a;
+}
+body.has-wow-dock .cookie-bar {
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+body.wow-modal-open .cookie-bar {
+  display: none;
+}
