@@ -55,6 +55,23 @@
   padding: 16px 0 12px;
   margin-bottom: 8px;
 }
+#greenLegalTitle {
+  margin: 0;
+  font-size: clamp(17px, 5vw, 23px);
+  overflow-wrap: anywhere;
+}
+.gm-legal-list {
+  margin: 0 0 20px;
+  padding-inline-start: 1.25em;
+  line-height: 1.55;
+}
+.gm-legal-list li + li {
+  margin-top: 10px;
+}
+.gm-legal-list a {
+  color: var(--primary, #1B6B4B);
+  font-weight: 700;
+}
 .gm-kicker {
   font-size: 12px;
   font-weight: 700;

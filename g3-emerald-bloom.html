@@ -261,6 +261,30 @@
     footer { background: var(--forest); color: #E8F5EC; padding: 30px 0 36px; margin-top: 10px; border-top: 1px solid rgba(230, 199, 122, 0.25); }
     .f-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
     .f-row a { color: var(--bloom); font-weight: 800; }
+    .f-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-top: 16px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255,255,255,.2);
+    }
+    .f-legal-link {
+      min-height: 44px;
+      max-width: 100%;
+      padding: 6px 0;
+      border: 0;
+      background: transparent;
+      color: #E5F4EB;
+      font: inherit;
+      font-size: .875rem;
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+      cursor: pointer;
+    }
+    .f-legal-link:hover, .f-legal-link:focus-visible { color: #F3D28A; }
+    .f-legal-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
     @media (max-width: 860px) {
       .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -428,6 +452,10 @@
         <a class="wa-gold" href="https://wa.me/79375280789" target="_blank" rel="noopener">WhatsApp</a>
         <a class="tel-dark" href="https://t.me/+79375280789" target="_blank" rel="noopener">Telegram</a>
       </div>
+    </div>
+    <div class="wrap f-legal">
+      <button type="button" class="f-legal-link" data-open-legal="terms">Условия заказа</button>
+      <button type="button" class="f-legal-link" data-open-legal="privacy">Политика конфиденциальности</button>
     </div>
   </footer>
 

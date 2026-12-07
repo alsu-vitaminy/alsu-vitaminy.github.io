@@ -233,8 +233,62 @@
         '</div>' +
         '<div class="g-overlay" id="greenCartOverlay" aria-hidden="true">' +
           '<div class="g-modal" role="dialog" aria-modal="true" id="greenCartBox"></div>' +
+        '</div>' +
+        '<div class="g-overlay" id="greenLegalOverlay" aria-hidden="true">' +
+          '<div class="g-modal" id="greenLegalBox" role="dialog" aria-modal="true" aria-labelledby="greenLegalTitle"></div>' +
         '</div>';
       document.body.appendChild(wrap);
+    }
+
+    var legalContent = {
+      terms: {
+        title: "Условия заказа",
+        items: [
+          '<strong>Как оформить заказ:</strong> выберите нужные позиции в каталоге, добавьте их в корзину или напишите сразу в WhatsApp / Telegram либо позвоните по телефону <a href="tel:+79375280789">+7 937 528-07-89</a>.',
+          "<strong>Наличие и цена:</strong> актуальное наличие, сроки (в наличии или под заказ) и итоговая стоимость подтверждаются при переписке или по телефону.",
+          "<strong>Оплата и доставка:</strong> способ оплаты, доставка и получение согласуются лично. Онлайн-оплата на сайте не проводится.",
+          "<strong>Справочный характер:</strong> материалы и цены в каталоге носят справочный характер и не являются публичной офертой (ст. 437 Гражданского кодекса РФ)."
+        ]
+      },
+      privacy: {
+        title: "Политика конфиденциальности",
+        items: [
+          "<strong>Данные на сайте:</strong> сайт работает как витрина каталога - здесь нет регистрации, личного кабинета и форм отправки личных данных на сервер.",
+          "<strong>Корзина:</strong> выбранные позиции сохраняются только на вашем устройстве в памяти браузера, чтобы не пропадали при обновлении страницы, и никуда автоматически не передаются. Корзину можно очистить в любой момент.",
+          "<strong>Мессенджеры и звонки:</strong> нажимая кнопки WhatsApp, Telegram или «Позвонить», вы сами переходите в выбранное приложение и сами решаете, какие данные сообщить для оформления заказа.",
+          "<strong>Аналитика:</strong> на текущий момент сайт не собирает персональные данные и не использует рекламные трекеры."
+        ]
+      }
+    };
+    var legalTrigger;
+
+    function openLegal(kind) {
+      if (kind !== "terms" && kind !== "privacy") return;
+      ensureModals();
+      legalTrigger = document.activeElement;
+      var content = legalContent[kind];
+      var box = document.getElementById("greenLegalBox");
+      box.innerHTML =
+        '<div class="gm-head">' +
+          '<h3 class="gm-title" id="greenLegalTitle">' + content.title + '</h3>' +
+          '<button type="button" class="gm-close" data-close="greenLegalOverlay" aria-label="Закрыть">×</button>' +
+        '</div>' +
+        '<ul class="gm-legal-list"><li>' + content.items.join("</li><li>") + '</li></ul>' +
+        '<button type="button" class="btn-outline" data-close="greenLegalOverlay">Понятно</button>';
+      var overlay = document.getElementById("greenLegalOverlay");
+      overlay.classList.add("is-open");
+      overlay.setAttribute("aria-hidden", "false");
+      box.scrollTop = 0;
+      box.querySelector(".gm-close").focus({ preventScroll: true });
+    }
+
+    function closeOverlay(overlay) {
+      overlay.classList.remove("is-open");
+      overlay.setAttribute("aria-hidden", "true");
+      if (overlay.id === "greenLegalOverlay" && legalTrigger) {
+        legalTrigger.focus({ preventScroll: true });
+        legalTrigger = null;
+      }
     }
 
     function openDetail(id) {
@@ -434,14 +488,25 @@
         openCart();
         return;
       }
+      var legalBtn = e.target.closest("[data-open-legal]");
+      if (legalBtn) {
+        openLegal(legalBtn.getAttribute("data-open-legal"));
+        return;
+      }
       var cl = e.target.closest("[data-close]");
       if (cl) {
         var target = document.getElementById(cl.getAttribute("data-close"));
-        if (target) target.classList.remove("is-open");
+        if (target) closeOverlay(target);
         return;
       }
       if (e.target.classList.contains("g-overlay")) {
-        e.target.classList.remove("is-open");
+        closeOverlay(e.target);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".g-overlay.is-open").forEach(closeOverlay);
       }
     });
 
