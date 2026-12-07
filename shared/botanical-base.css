@@ -362,13 +362,13 @@ body.wow-modal-open .cookie-bar {
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
-  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
 }
 .back-to-top.is-visible {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
+  transition: opacity 180ms ease, transform 180ms ease;
 }
 body.has-wow-dock .back-to-top {
   bottom: calc(88px + env(safe-area-inset-bottom, 0px));
