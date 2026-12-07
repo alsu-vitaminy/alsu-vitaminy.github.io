@@ -384,6 +384,7 @@ body.wow-modal-open .back-to-top {
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
+  transition: none;
 }
 .f-legal-link.f-top-link {
   margin-inline-start: auto;
