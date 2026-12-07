@@ -1,6 +1,6 @@
 {
   "version": "2026-12-06",
-  "totalCount": 61,
+  "totalCount": 65,
   "storeInfo": {
     "name": "Алсу · Витамины и БАДы",
     "brandShort": "Alsu Wellness",
@@ -13,7 +13,7 @@
     "telegramHandle": "+7 937 528-07-89",
     "whatsappUrl": "https://wa.me/79375280789",
     "hours": "Ежедневно 09:00-22:00",
-    "deliveryNote": "В наличии в Казани и под заказ с доставкой",
+    "deliveryNote": "В наличии и под заказ с доставкой",
     "categories": [
       {
         "id": "women",
@@ -1809,6 +1809,120 @@
       "isNew": true,
       "badge": "",
       "num": 61
+    },
+    {
+      "id": "rcfarma-newday-magnesium-60",
+      "title": "Магний Newday RCFarma · 60 капсул",
+      "brand": "RCFarma Newday",
+      "country": "Турция",
+      "pack": "60 капсул",
+      "form": "капсулы",
+      "price": 1600,
+      "priceLabel": "1 600 ₽",
+      "categories": [
+        "magnesium",
+        "women"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "calm",
+        "energy"
+      ],
+      "composition": [],
+      "image": "assets/products/rcfarma-newday-magnesium-60.jpg",
+      "isHit": true,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Магний Newday Magnesium Complex от RCFarma - наш бестселлер 🌿\nВ составе 4 формы магния и активный витамин B6 (P-5-P):\n• Магний бисглицинат\n• Магний малат\n• Магний таурат\n• Магний цитрат\n• Витамин B6 (P-5-P)\n\nВ упаковке 60 капсул, стандарт GMP. Производство - Турция.\nЦена 1 600 ₽.",
+      "fullText": "Магний Newday Magnesium Complex от RCFarma - наш бестселлер 🌿\nВ составе 4 формы магния и активный витамин B6 (P-5-P):\n• Магний бисглицинат\n• Магний малат\n• Магний таурат\n• Магний цитрат\n• Витамин B6 (P-5-P)\n\nВ упаковке 60 капсул, стандарт GMP. Производство - Турция.\nЦена 1 600 ₽.",
+      "num": 62
+    },
+    {
+      "id": "universe-multibiotic-forte-30",
+      "title": "Мультибиотик Форте Universe Vitamins · 30 капсул",
+      "brand": "Universe Vitamins",
+      "country": "Турция",
+      "pack": "30 капсул",
+      "form": "капсулы",
+      "price": 1700,
+      "priceLabel": "1 700 ₽",
+      "categories": [
+        "detox",
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "digestion",
+        "immunity"
+      ],
+      "composition": [],
+      "image": "assets/products/universe-multibiotic-forte-30.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Multibiotic Forte от Universe Vitamins - комплекс живых бактерий, пищеварительных ферментов и пребиотика 🌿\n\nСостав в 1 растительной капсуле DRcaps®:\n• 18 пробиотических штаммов ATABIO® - 50 млрд КОЕ (бифидо- и лактобактерии)\n• Мультиферментный комплекс DigeZyme® - 50 мг (амилаза, протеаза, липаза, целлюлаза, лактаза)\n• Пребиотик инулин из корня цикория - 150 мг\n• Пиколинат цинка (хелатная форма) - 5 мг\n\nКапсулы DRcaps® защищают бактерии от желудочной кислоты. Чистый состав без искусственных красителей, диоксида титана и консервантов. Сертификат Халяль.\nВ упаковке 30 капсул (рекомендуемая порция - 1 капсула в день). Производство - Турция.\nЦена 1 700 ₽.",
+      "fullText": "Multibiotic Forte от Universe Vitamins - комплекс живых бактерий, пищеварительных ферментов и пребиотика 🌿\n\nСостав в 1 растительной капсуле DRcaps®:\n• 18 пробиотических штаммов ATABIO® - 50 млрд КОЕ (бифидо- и лактобактерии)\n• Мультиферментный комплекс DigeZyme® - 50 мг (амилаза, протеаза, липаза, целлюлаза, лактаза)\n• Пребиотик инулин из корня цикория - 150 мг\n• Пиколинат цинка (хелатная форма) - 5 мг\n\nКапсулы DRcaps® защищают бактерии от желудочной кислоты. Чистый состав без искусственных красителей, диоксида титана и консервантов. Сертификат Халяль.\nВ упаковке 30 капсул (рекомендуемая порция - 1 капсула в день). Производство - Турция.\nЦена 1 700 ₽.",
+      "num": 63
+    },
+    {
+      "id": "universe-multibiotic-30",
+      "title": "Мультибиотик Universe Vitamins · 30 капсул",
+      "brand": "Universe Vitamins",
+      "country": "Турция",
+      "pack": "30 капсул",
+      "form": "капсулы",
+      "price": 1500,
+      "priceLabel": "1 500 ₽",
+      "categories": [
+        "detox",
+        "vitamins",
+        "kids"
+      ],
+      "mainSection": "adults",
+      "audience": "family",
+      "goals": [
+        "digestion",
+        "immunity",
+        "kids"
+      ],
+      "composition": [],
+      "image": "assets/products/universe-multibiotic-30.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Multibiotic от Universe Vitamins - пробиотический комплекс BIOPROX® с пребиотиком для взрослых и детей от 3 лет 🌿\n\nСостав в 1 растительной капсуле DRcaps®:\n• 18 пробиотических штаммов BIOPROX® (Франция) - 50 млрд КОЕ (включая Lactobacillus, Bifidobacterium, Streptococcus thermophilus и Saccharomyces boulardii)\n• Пребиотик инулин из корня цикория - 50 мг\n• Пиколинат цинка (хелатная форма) - 5 мг\n\nРастительные капсулы DRcaps® (Швейцария) защищают пробиотики от желудочной кислоты. Чистый состав без искусственных красителей, диоксида титана и консервантов. Сертификат Халяль.\nВ упаковке 30 капсул (рекомендуемая порция - 1-2 капсулы). Производство - Турция.\nЦена 1 500 ₽.",
+      "fullText": "Multibiotic от Universe Vitamins - пробиотический комплекс BIOPROX® с пребиотиком для взрослых и детей от 3 лет 🌿\n\nСостав в 1 растительной капсуле DRcaps®:\n• 18 пробиотических штаммов BIOPROX® (Франция) - 50 млрд КОЕ (включая Lactobacillus, Bifidobacterium, Streptococcus thermophilus и Saccharomyces boulardii)\n• Пребиотик инулин из корня цикория - 50 мг\n• Пиколинат цинка (хелатная форма) - 5 мг\n\nРастительные капсулы DRcaps® (Швейцария) защищают пробиотики от желудочной кислоты. Чистый состав без искусственных красителей, диоксида титана и консервантов. Сертификат Халяль.\nВ упаковке 30 капсул (рекомендуемая порция - 1-2 капсулы). Производство - Турция.\nЦена 1 500 ₽.",
+      "num": 64
+    },
+    {
+      "id": "universe-pharma-omega3-60",
+      "title": "Омега-3 Universe Pharma · 60 капсул",
+      "brand": "Universe Pharma",
+      "country": "Турция",
+      "pack": "60 капсул",
+      "form": "капсулы",
+      "price": 2100,
+      "priceLabel": "2 100 ₽",
+      "categories": [
+        "omega",
+        "women"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "energy",
+        "beauty"
+      ],
+      "composition": [],
+      "image": "assets/products/universe-pharma-omega3-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Омега-3 от Universe Pharma - рыбий жир из глубоководных морских рыб в триглицеридной форме 🌿\n\nОсобенности и состав:\n• EPA & DHA - 1200 мг (по маркировке на упаковке; концентрация ПНЖК - 1280 мг на 2 капсулы)\n• Триглицеридная форма\n• Очищенное европейское сырьё без тяжёлых металлов\n• 60 капсул в стеклянной баночке\n\nПроизводство - Турция.\nЦена 2 100 ₽.",
+      "fullText": "Омега-3 от Universe Pharma - рыбий жир из глубоководных морских рыб в триглицеридной форме 🌿\n\nОсобенности и состав:\n• EPA & DHA - 1200 мг (по маркировке на упаковке; концентрация ПНЖК - 1280 мг на 2 капсулы)\n• Триглицеридная форма\n• Очищенное европейское сырьё без тяжёлых металлов\n• 60 капсул в стеклянной баночке\n\nПроизводство - Турция.\nЦена 2 100 ₽.",
+      "num": 65
     }
   ]
 }

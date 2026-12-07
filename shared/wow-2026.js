@@ -104,7 +104,7 @@
       return hasItem(p.goals, "energy") || hasItem(p.categories, "omega") || txt.indexOf("омег") !== -1 || txt.indexOf("q10") !== -1 || txt.indexOf("крил") !== -1;
     }
     if (goal === "digestion") {
-      return hasItem(p.goals, "digestion") || hasItem(p.categories, "detox") || txt.indexOf("фермент") !== -1 || txt.indexOf("лецитин") !== -1 || txt.indexOf("хлорофилл") !== -1 || txt.indexOf("расторопш") !== -1;
+      return hasItem(p.goals, "digestion") || hasItem(p.categories, "detox") || txt.indexOf("фермент") !== -1 || txt.indexOf("лецитин") !== -1 || txt.indexOf("хлорофилл") !== -1 || txt.indexOf("расторопш") !== -1 || txt.indexOf("пробиотик") !== -1 || txt.indexOf("мультибиотик") !== -1;
     }
     return true;
   }
@@ -166,11 +166,14 @@
       var pa = typeof a.price === "number" ? 1 : 0;
       var pb = typeof b.price === "number" ? 1 : 0;
       if (pb !== pa) return pb - pa;
+      var na = a.isNew ? 1 : 0;
+      var nb = b.isNew ? 1 : 0;
+      if (nb !== na) return nb - na;
       return (a.num || 0) - (b.num || 0);
     });
 
     return {
-      items: picked.slice(0, 6),
+      items: picked,
       note: note
     };
   }
