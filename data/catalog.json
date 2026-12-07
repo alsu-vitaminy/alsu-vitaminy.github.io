@@ -1,6 +1,6 @@
 {
   "version": "2026-12-06",
-  "totalCount": 74,
+  "totalCount": 85,
   "storeInfo": {
     "name": "Алсу · Витамины и БАДы",
     "brandShort": "Alsu Wellness",
@@ -2177,6 +2177,299 @@
       "shortDesc": "Буферизованный витамин C в форме аскорбата натрия от NutriBiotic (Immunity Sodium Ascorbate) 🌿\n\n• Кристаллический порошок, без глютена\n• На упаковке указано: Buffered Vitamin C, Antioxidant & Collagen Support\n\nВес банки: 227 г (на фото две банки, цена за одну). Производство - США.\nЦена 1 900 ₽.",
       "fullText": "Буферизованный витамин C в форме аскорбата натрия от NutriBiotic (Immunity Sodium Ascorbate) 🌿\n\n• Кристаллический порошок, без глютена\n• На упаковке указано: Buffered Vitamin C, Antioxidant & Collagen Support\n\nВес банки: 227 г (на фото две банки, цена за одну). Производство - США.\nЦена 1 900 ₽.",
       "num": 74
+    },
+    {
+      "id": "carlson-magnesium-glycinate-200-90",
+      "title": "Магний глицинат Carlson 200 мг · 90 таблеток",
+      "brand": "Carlson",
+      "country": "США",
+      "pack": "90 таблеток",
+      "form": "таблетки",
+      "price": 2500,
+      "priceLabel": "2 500 ₽",
+      "categories": [
+        "magnesium"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "calm",
+        "energy"
+      ],
+      "composition": [],
+      "image": "assets/products/carlson-magnesium-glycinate-200-90.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Магний глицинат Carlson.\n\n• Магний 200 мг, формула буферизована оксидом магния.\n• 90 таблеток - 90 порций.\n• На этикетке указана поддержка здоровья сердечно-сосудистой системы, работы мышц и костей.\n\nУпаковка - 90 таблеток. Производство - США.\nЦена 2 500 ₽.",
+      "fullText": "Магний глицинат Carlson.\n\n• Магний 200 мг, формула буферизована оксидом магния.\n• 90 таблеток - 90 порций.\n• На этикетке указана поддержка здоровья сердечно-сосудистой системы, работы мышц и костей.\n\nУпаковка - 90 таблеток. Производство - США.\nЦена 2 500 ₽.",
+      "num": 75
+    },
+    {
+      "id": "balen-multi-c-propolis-30-sachets",
+      "title": "Витамин C 1000 мг с прополисом Balen Multi C · 30 саше",
+      "brand": "Balen",
+      "country": "Турция",
+      "pack": "30 саше",
+      "form": "порошок в саше",
+      "price": 1190,
+      "priceLabel": "1 190 ₽",
+      "categories": [
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "family",
+      "goals": [
+        "immunity"
+      ],
+      "composition": [],
+      "image": "assets/products/balen-multi-c-propolis-30-sachets.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Balen Multi C - порошок с витамином C и прополисом.\n\n• В одном саше 1 000 мг витамина C.\n• В составе также цинк, инулин, витамины D3 и B2.\n• По описанию Алсу, у порошка приятный вкус.\n\nУпаковка - 30 саше. Производство - Турция.\nЦена 1 190 ₽.",
+      "fullText": "Balen Multi C - порошок с витамином C и прополисом.\n\n• В одном саше 1 000 мг витамина C.\n• В составе также цинк, инулин, витамины D3 и B2.\n• По описанию Алсу, у порошка приятный вкус.\n\nУпаковка - 30 саше. Производство - Турция.\nЦена 1 190 ₽.",
+      "num": 76
+    },
+    {
+      "id": "swiss-bork-cranberry-d-mannose-probiotics-30",
+      "title": "Клюква, D-манноза и пробиотики Swiss Bork · 30 капсул",
+      "brand": "Swiss Bork",
+      "country": "Турция",
+      "pack": "30 вегетарианских капсул",
+      "form": "капсулы",
+      "price": 1200,
+      "priceLabel": "1 200 ₽",
+      "categories": [
+        "women"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "digestion"
+      ],
+      "composition": [],
+      "image": "assets/products/swiss-bork-cranberry-d-mannose-probiotics-30.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Комплекс Swiss Bork для женщин.\n\n• Клюква 650 мг, стандартизирована до 36 мг проантоцианидинов (PAC).\n• Витамин C 120 мг, лактобактерии и D-манноза.\n• На коробке указаны Women's Health и GMP.\n\nУпаковка - 30 вегетарианских капсул. Производство - Турция.\nЦена 1 200 ₽.",
+      "fullText": "Комплекс Swiss Bork для женщин.\n\n• Клюква 650 мг, стандартизирована до 36 мг проантоцианидинов (PAC).\n• Витамин C 120 мг, лактобактерии и D-манноза.\n• На коробке указаны Women's Health и GMP.\n\nУпаковка - 30 вегетарианских капсул. Производство - Турция.\nЦена 1 200 ₽.",
+      "num": 77
+    },
+    {
+      "id": "debavit-multivitamin-women-90",
+      "title": "Мультивитамины для женщин Debavit · 90 каплет",
+      "brand": "Debavit",
+      "country": "Турция",
+      "pack": "90 каплет",
+      "form": "таблетки",
+      "price": 2100,
+      "priceLabel": "2 100 ₽",
+      "categories": [
+        "women",
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "beauty",
+        "energy",
+        "immunity"
+      ],
+      "composition": [],
+      "image": "assets/products/debavit-multivitamin-women-90.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "Для женщин",
+      "shortDesc": "Комплекс витаминов и минералов Debavit для женщин.\n\n• На этикетке указана поддержка энергии, иммунитета и работы мышц.\n\nУпаковка - 90 каплет. Производство - Турция.\nЦена 2 100 ₽.",
+      "fullText": "Комплекс витаминов и минералов Debavit для женщин.\n\n• На этикетке указана поддержка энергии, иммунитета и работы мышц.\n\nУпаковка - 90 каплет. Производство - Турция.\nЦена 2 100 ₽.",
+      "num": 78
+    },
+    {
+      "id": "debavit-hair-nail-skin-90",
+      "title": "Комплекс для волос, кожи и ногтей Debavit HNS · 90 таблеток",
+      "brand": "Debavit",
+      "country": "Турция",
+      "pack": "90 таблеток",
+      "form": "таблетки",
+      "price": 2000,
+      "priceLabel": "2 000 ₽",
+      "categories": [
+        "women"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "beauty"
+      ],
+      "composition": [],
+      "image": "assets/products/debavit-hair-nail-skin-90.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Комплекс Debavit HNS для волос, кожи и ногтей из 25 компонентов.\n\n• МСМ 250 мг, гиалуроновая кислота 150 мг и L-цистеин 200 мг.\n• Бета-каротин, биотин, фолиевая кислота, витамины C, E, D3 и группы B.\n• Цинк, железо, медь, йод, селен, марганец и хром.\n• Экстракты хвоща, виноградной косточки и сосновой коры.\n\nУпаковка - 90 таблеток. Производство - Турция.\nЦена 2 000 ₽.",
+      "fullText": "Комплекс Debavit HNS для волос, кожи и ногтей из 25 компонентов.\n\n• МСМ 250 мг, гиалуроновая кислота 150 мг и L-цистеин 200 мг.\n• Бета-каротин, биотин, фолиевая кислота, витамины C, E, D3 и группы B.\n• Цинк, железо, медь, йод, селен, марганец и хром.\n• Экстракты хвоща, виноградной косточки и сосновой коры.\n\nУпаковка - 90 таблеток. Производство - Турция.\nЦена 2 000 ₽.",
+      "num": 79
+    },
+    {
+      "id": "rcfarma-ligone-selenium-200mcg-60",
+      "title": "Селен Ligone L-селенометионин 200 мкг · 60 капсул",
+      "brand": "RCFarma",
+      "country": "Турция",
+      "pack": "60 растительных капсул",
+      "form": "капсулы",
+      "price": 1200,
+      "priceLabel": "1 200 ₽",
+      "categories": [
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "immunity"
+      ],
+      "composition": [],
+      "image": "assets/products/rcfarma-ligone-selenium-200mcg-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Селен Ligone в форме L-селенометионина.\n\n• L-селенометионин 200 мкг и экстракт чёрного перца (P. nigrum) 5 мг.\n• На упаковке указано GMP.\n\nУпаковка - 60 растительных капсул. Производство - Турция.\nАкция - 1 200 ₽ вместо 1 600 ₽.\nЦена 1 200 ₽.",
+      "fullText": "Селен Ligone в форме L-селенометионина.\n\n• L-селенометионин 200 мкг и экстракт чёрного перца (P. nigrum) 5 мг.\n• На упаковке указано GMP.\n\nУпаковка - 60 растительных капсул. Производство - Турция.\nАкция - 1 200 ₽ вместо 1 600 ₽.\nЦена 1 200 ₽.",
+      "num": 80
+    },
+    {
+      "id": "rcfarma-provess-betaine-complex-60",
+      "title": "Бетаин комплекс Provess (бетаин HCl + пепсин) · 60 капсул",
+      "brand": "RCFarma",
+      "country": "Турция",
+      "pack": "60 растительных капсул",
+      "form": "капсулы",
+      "price": 1200,
+      "priceLabel": "1 200 ₽",
+      "categories": [
+        "detox"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "digestion"
+      ],
+      "composition": [],
+      "image": "assets/products/rcfarma-provess-betaine-complex-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Комплекс Provess с бетаином гидрохлоридом и пепсином для поддержки пищеварения.\n\n• Пепсин участвует в расщеплении белков.\n• На упаковке указано GMP.\n\nУпаковка - 60 растительных капсул. Производство - Турция.\nАкция - 1 200 ₽ вместо 1 700 ₽.\nЦена 1 200 ₽.",
+      "fullText": "Комплекс Provess с бетаином гидрохлоридом и пепсином для поддержки пищеварения.\n\n• Пепсин участвует в расщеплении белков.\n• На упаковке указано GMP.\n\nУпаковка - 60 растительных капсул. Производство - Турция.\nАкция - 1 200 ₽ вместо 1 700 ₽.\nЦена 1 200 ₽.",
+      "num": 81
+    },
+    {
+      "id": "orzax-ocean-iodine-drops-30ml",
+      "title": "Йод в каплях Ocean Iodine Orzax 150 мкг · 30 мл",
+      "brand": "Orzax",
+      "country": "Турция",
+      "pack": "30 мл (600 капель)",
+      "form": "капли",
+      "price": 1350,
+      "priceLabel": "1 350 ₽",
+      "categories": [
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "family",
+      "goals": [
+        "energy",
+        "immunity"
+      ],
+      "composition": [],
+      "image": "assets/products/orzax-ocean-iodine-drops-30ml.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Ocean Iodine Orzax - капли для приёма внутрь.\n\n• На упаковке указана дозировка йода 150 мкг.\n\nУпаковка - 30 мл (600 капель). Производство - Турция.\nЦена 1 350 ₽.",
+      "fullText": "Ocean Iodine Orzax - капли для приёма внутрь.\n\n• На упаковке указана дозировка йода 150 мкг.\n\nУпаковка - 30 мл (600 капель). Производство - Турция.\nЦена 1 350 ₽.",
+      "num": 82
+    },
+    {
+      "id": "life-flo-liquid-iodine-plus-59ml",
+      "title": "Жидкий йод Life-flo Liquid Iodine Plus · 59 мл",
+      "brand": "Life-flo",
+      "country": "США",
+      "pack": "59 мл",
+      "form": "капли",
+      "price": 1350,
+      "priceLabel": "1 350 ₽",
+      "categories": [
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "energy",
+        "immunity"
+      ],
+      "composition": [],
+      "image": "assets/products/life-flo-liquid-iodine-plus-59ml.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Жидкий йод Life-flo с натуральным апельсиновым вкусом.\n\n• В составе йод и йодид калия.\n• Одна капля содержит 50 мкг йода. Для дозирования есть пипетка.\n\nУпаковка - 59 мл. Производство - США.\nЦена 1 350 ₽.",
+      "fullText": "Жидкий йод Life-flo с натуральным апельсиновым вкусом.\n\n• В составе йод и йодид калия.\n• Одна капля содержит 50 мкг йода. Для дозирования есть пипетка.\n\nУпаковка - 59 мл. Производство - США.\nЦена 1 350 ₽.",
+      "num": 83
+    },
+    {
+      "id": "rcfarma-ligone-magnesium-citrate-b6-60",
+      "title": "Магний цитрат с B6 (P-5-P) Ligone · 60 таблеток",
+      "brand": "RCFarma",
+      "country": "Турция",
+      "pack": "60 таблеток",
+      "form": "таблетки",
+      "price": 1600,
+      "priceLabel": "1 600 ₽",
+      "categories": [
+        "magnesium"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "calm",
+        "energy"
+      ],
+      "composition": [],
+      "image": "assets/products/rcfarma-ligone-magnesium-citrate-b6-60.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Магний цитрат Ligone Magnezyum Sitrat Complex.\n\n• В составе витамин B6 в активной форме P-5-P.\n• Без глютена. На упаковке указано GMP.\n\nУпаковка - 60 таблеток. Производство - Турция.\nЦена 1 600 ₽.",
+      "fullText": "Магний цитрат Ligone Magnezyum Sitrat Complex.\n\n• В составе витамин B6 в активной форме P-5-P.\n• Без глютена. На упаковке указано GMP.\n\nУпаковка - 60 таблеток. Производство - Турция.\nЦена 1 600 ₽.",
+      "num": 84
+    },
+    {
+      "id": "debavit-vitamin-c-cofactors-500-90",
+      "title": "Витамин C 500 мг с кофакторами Debavit · 90 таблеток",
+      "brand": "Debavit",
+      "country": "Турция",
+      "pack": "90 таблеток",
+      "form": "таблетки",
+      "price": 1900,
+      "priceLabel": "1 900 ₽",
+      "categories": [
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "family",
+      "goals": [
+        "immunity"
+      ],
+      "composition": [],
+      "image": "assets/products/debavit-vitamin-c-cofactors-500-90.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Витамин C Debavit с кофакторами.\n\n• В одной таблетке 500 мг витамина C в форме аскорбата.\n• В составе также рутин, цитрусовые биофлавоноиды и экстракт шиповника.\n• На этикетке указана поддержка иммунной системы.\n\nУпаковка - 90 таблеток. Производство - Турция.\nЦена 1 900 ₽.",
+      "fullText": "Витамин C Debavit с кофакторами.\n\n• В одной таблетке 500 мг витамина C в форме аскорбата.\n• В составе также рутин, цитрусовые биофлавоноиды и экстракт шиповника.\n• На этикетке указана поддержка иммунной системы.\n\nУпаковка - 90 таблеток. Производство - Турция.\nЦена 1 900 ₽.",
+      "num": 85
     }
   ]
 }
