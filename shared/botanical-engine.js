@@ -51,6 +51,37 @@
     { id: "detox", label: "ЖКТ и детокс" }
   ];
 
+  function mountBackToTop() {
+    if (document.getElementById("backToTopBtn")) return;
+
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "back-to-top";
+    button.id = "backToTopBtn";
+    button.setAttribute("aria-label", "Наверх");
+    button.textContent = "↑ Наверх";
+    document.body.appendChild(button);
+
+    var framePending = false;
+    function updateVisibility() {
+      framePending = false;
+      button.classList.toggle("is-visible", window.scrollY > 420);
+    }
+
+    window.addEventListener("scroll", function () {
+      if (framePending) return;
+      framePending = true;
+      window.requestAnimationFrame(updateVisibility);
+    }, { passive: true });
+
+    button.addEventListener("click", function () {
+      var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      trackGoal("back_to_top");
+    });
+    updateVisibility();
+  }
+
   function initGreenCatalog(config) {
     var cfg = config || {};
     if (global.AlsuSwitcher && cfg.id) {
@@ -254,20 +285,14 @@
       terms: {
         title: "Условия заказа",
         items: [
-          '<strong>Как оформить заказ:</strong> выберите нужные позиции в каталоге, добавьте их в корзину или напишите сразу в WhatsApp / Telegram либо позвоните по телефону <a href="tel:+79375280789">+7 937 528-07-89</a>.',
-          "<strong>Наличие и цена:</strong> актуальное наличие, сроки (в наличии или под заказ) и итоговая стоимость подтверждаются при переписке или по телефону.",
-          "<strong>Оплата и доставка:</strong> способ оплаты, доставка и получение согласуются лично. Онлайн-оплата на сайте не проводится.",
-          "<strong>Справочный характер:</strong> материалы и цены в каталоге носят справочный характер и не являются публичной офертой (ст. 437 Гражданского кодекса РФ)."
+          '<strong>Как заказать:</strong> выберите товары в каталоге, добавьте в корзину или напишите сразу в WhatsApp / Telegram либо позвоните <a href="tel:+79375280789">+7 937 528-07-89</a>.',
+          "<strong>Наличие, оплата и доставка:</strong> всё согласуем лично в переписке или по телефону.",
+          "<strong>Важно:</strong> цены и описания носят справочный характер и не являются публичной офертой."
         ]
       },
       privacy: {
         title: "Политика конфиденциальности",
-        items: [
-          "<strong>Данные на сайте:</strong> сайт работает как витрина каталога - здесь нет регистрации, личного кабинета и форм отправки личных данных на сервер.",
-          "<strong>Корзина:</strong> выбранные позиции сохраняются только на вашем устройстве в памяти браузера, чтобы не пропадали при обновлении страницы, и никуда автоматически не передаются. Корзину можно очистить в любой момент.",
-          "<strong>Мессенджеры и звонки:</strong> нажимая кнопки WhatsApp, Telegram или «Позвонить», вы сами переходите в выбранное приложение и сами решаете, какие данные сообщить для оформления заказа.",
-          "<strong>Аналитика и файлы cookie:</strong> на сайте работает счётчик Яндекс.Метрика для обезличенной статистики посещений и нажатий на кнопки, чтобы делать каталог удобнее. Для этого используются файлы cookie; их можно отключить в настройках браузера."
-        ]
+        text: "Сайт работает как витрина каталога и не запрашивает ваши личные данные. Для улучшения каталога используется обезличенная статистика посещений (файлы cookie) - при желании их можно отключить в настройках браузера."
       }
     };
     var legalTrigger;
@@ -283,7 +308,9 @@
           '<h3 class="gm-title" id="greenLegalTitle">' + content.title + '</h3>' +
           '<button type="button" class="gm-close" data-close="greenLegalOverlay" aria-label="Закрыть">×</button>' +
         '</div>' +
-        '<ul class="gm-legal-list"><li>' + content.items.join("</li><li>") + '</li></ul>' +
+        (content.items
+          ? '<ul class="gm-legal-list"><li>' + content.items.join("</li><li>") + '</li></ul>'
+          : '<p class="gm-legal-text">' + content.text + '</p>') +
         '<button type="button" class="btn-outline" data-close="greenLegalOverlay">Понятно</button>';
       var overlay = document.getElementById("greenLegalOverlay");
       overlay.classList.add("is-open");
@@ -604,6 +631,7 @@
     renderSectionControls();
     renderGrid();
     updateCartBadges();
+    mountBackToTop();
   }
 
   global.AlsuBotanical = {

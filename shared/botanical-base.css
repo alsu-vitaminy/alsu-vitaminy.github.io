@@ -60,10 +60,13 @@
   font-size: clamp(17px, 5vw, 23px);
   overflow-wrap: anywhere;
 }
-.gm-legal-list {
+.gm-legal-list,
+.gm-legal-text {
   margin: 0 0 20px;
-  padding-inline-start: 1.25em;
   line-height: 1.55;
+}
+.gm-legal-list {
+  padding-inline-start: 1.25em;
 }
 .gm-legal-list li + li {
   margin-top: 10px;
@@ -307,20 +310,83 @@
 body.has-wow-dock .cookie-bar {
   bottom: calc(88px + env(safe-area-inset-bottom, 0px));
 }
-body.has-cookie-bar footer {
-  padding-bottom: calc(var(--cookie-bar-h, 140px) + 36px + env(safe-area-inset-bottom, 0px));
+html body footer {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
 }
-body.has-cookie-bar footer a,
-body.has-cookie-bar footer button {
-  scroll-margin-bottom: calc(var(--cookie-bar-h, 140px) + 36px);
+html body footer a,
+html body footer button {
+  scroll-margin-bottom: 76px;
 }
-body.has-cookie-bar.has-wow-dock footer {
-  padding-bottom: calc(var(--cookie-bar-h, 140px) + 112px + env(safe-area-inset-bottom, 0px));
+html body.has-wow-dock footer {
+  padding-bottom: calc(144px + env(safe-area-inset-bottom, 0px));
 }
-body.has-cookie-bar.has-wow-dock footer a,
-body.has-cookie-bar.has-wow-dock footer button {
-  scroll-margin-bottom: calc(var(--cookie-bar-h, 140px) + 112px);
+html body.has-wow-dock footer a,
+html body.has-wow-dock footer button {
+  scroll-margin-bottom: 144px;
+}
+html body.has-cookie-bar footer {
+  padding-bottom: calc(var(--cookie-bar-h, 140px) + 80px + env(safe-area-inset-bottom, 0px));
+}
+html body.has-cookie-bar footer a,
+html body.has-cookie-bar footer button {
+  scroll-margin-bottom: calc(var(--cookie-bar-h, 140px) + 80px);
+}
+html body.has-cookie-bar.has-wow-dock footer {
+  padding-bottom: calc(var(--cookie-bar-h, 140px) + 156px + env(safe-area-inset-bottom, 0px));
+}
+html body.has-cookie-bar.has-wow-dock footer a,
+html body.has-cookie-bar.has-wow-dock footer button {
+  scroll-margin-bottom: calc(var(--cookie-bar-h, 140px) + 156px);
 }
 body.wow-modal-open .cookie-bar {
   display: none;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 14px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 204;
+  box-sizing: border-box;
+  max-width: calc(100vw - 28px);
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid #E6C77A;
+  border-radius: 999px;
+  background: rgba(16, 51, 38, 0.94);
+  color: #F4FCF7;
+  box-shadow: 0 6px 20px rgba(7, 29, 20, 0.24);
+  font: inherit;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+}
+.back-to-top.is-visible {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+body.has-wow-dock .back-to-top {
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+body.has-cookie-bar .back-to-top {
+  bottom: calc(var(--cookie-bar-h, 140px) + 24px + env(safe-area-inset-bottom, 0px));
+}
+body.has-cookie-bar.has-wow-dock .back-to-top {
+  bottom: calc(var(--cookie-bar-h, 140px) + 100px + env(safe-area-inset-bottom, 0px));
+}
+body.wow-modal-open .back-to-top {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
 }
