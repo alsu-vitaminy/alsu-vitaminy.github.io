@@ -1,6 +1,6 @@
 window.ALSU_CATALOG = {
   "version": "2026-12-06",
-  "totalCount": 68,
+  "totalCount": 74,
   "storeInfo": {
     "name": "Алсу · Витамины и БАДы",
     "brandShort": "Alsu Wellness",
@@ -1931,8 +1931,8 @@ window.ALSU_CATALOG = {
       "country": "США",
       "pack": "473 мл",
       "form": "жидкость",
-      "price": null,
-      "priceLabel": "По запросу",
+      "price": 3300,
+      "priceLabel": "3 300 ₽",
       "categories": [
         "detox",
         "omega",
@@ -1950,8 +1950,8 @@ window.ALSU_CATALOG = {
       "isHit": false,
       "isNew": true,
       "badge": "",
-      "shortDesc": "Жидкий подсолнечниковый лецитин NOW (Sunflower Liquid Lecithin) 🌻\nПриродный источник фосфолипидов и фосфатидилхолина. Без сои (Soy Free), Non-GMO Project Verified, подходит для вегетарианцев и веганов.\n\nУдобный жидкий формат для взрослых и школьников — для ежедневной поддержки нервной системы, работы мозга, печени и пищеварения.\n\nОбъём флакона - 473 мл (16 fl. oz.). Производство - США.\nАктуальную цену уточню в сообщении.",
-      "fullText": "Жидкий подсолнечниковый лецитин NOW (Sunflower Liquid Lecithin) 🌻\nПриродный источник фосфолипидов и фосфатидилхолина. Без сои (Soy Free), Non-GMO Project Verified, подходит для вегетарианцев и веганов.\n\nУдобный жидкий формат для взрослых и школьников — для ежедневной поддержки нервной системы, работы мозга, печени и пищеварения.\n\nОбъём флакона - 473 мл (16 fl. oz.). Производство - США.\nАктуальную цену уточню в сообщении.",
+      "shortDesc": "Жидкий подсолнечниковый лецитин NOW (Sunflower Liquid Lecithin) 🌻\nПриродный источник фосфолипидов и фосфатидилхолина. Без сои (Soy Free), Non-GMO Project Verified, подходит для вегетарианцев и веганов.\n\nУдобный жидкий формат для взрослых и школьников — для ежедневной поддержки нервной системы, работы мозга, печени и пищеварения.\n\nОбъём флакона - 473 мл (16 fl. oz.). Производство - США.\nЦена 3 300 ₽.",
+      "fullText": "Жидкий подсолнечниковый лецитин NOW (Sunflower Liquid Lecithin) 🌻\nПриродный источник фосфолипидов и фосфатидилхолина. Без сои (Soy Free), Non-GMO Project Verified, подходит для вегетарианцев и веганов.\n\nУдобный жидкий формат для взрослых и школьников — для ежедневной поддержки нервной системы, работы мозга, печени и пищеварения.\n\nОбъём флакона - 473 мл (16 fl. oz.). Производство - США.\nЦена 3 300 ₽.",
       "num": 66
     },
     {
@@ -2010,6 +2010,173 @@ window.ALSU_CATALOG = {
       "shortDesc": "Витамин D3 + K2 (2 in 1 support) от Debavit 🌿\nВысокая дозировка витамина D3 в сочетании с витамином K2 в формате Li-Bork-Caps.\n\nСостав по этикетке:\n• Витамин D3 - 4500 МЕ (IU)\n• Витамин K2 - 120 мкг (mcg)\n\nВ баночке 90 капсул. Производство - Турция.\nЦена 2 000 ₽.",
       "fullText": "Витамин D3 + K2 (2 in 1 support) от Debavit 🌿\nВысокая дозировка витамина D3 в сочетании с витамином K2 в формате Li-Bork-Caps.\n\nСостав по этикетке:\n• Витамин D3 - 4500 МЕ (IU)\n• Витамин K2 - 120 мкг (mcg)\n\nВ баночке 90 капсул. Производство - Турция.\nЦена 2 000 ₽.",
       "num": 68
+    },
+    {
+      "id": "swiss-bork-b12-spray-20ml",
+      "title": "Витамин B12 спрей Swiss Bork Multi Cobalamin · 20 мл",
+      "brand": "Swiss Bork",
+      "country": "Турция",
+      "pack": "20 мл (133 пшика)",
+      "form": "жидкость",
+      "price": 1090,
+      "priceLabel": "1 090 ₽",
+      "categories": [
+        "vitamins",
+        "kids"
+      ],
+      "mainSection": "adults",
+      "audience": "family",
+      "goals": [
+        "energy",
+        "immunity",
+        "kids"
+      ],
+      "composition": [],
+      "image": "assets/products/swiss-bork-b12-spray-20ml.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Витамин B12 в форме подъязычного спрея от Swiss Bork (Multi Cobalamin Spray, Effect 3) 🌿\n\nВ составе 3 активные формы витамина B12:\n• Метилкобаламин\n• Аденозилкобаламин\n• Гидроксикобаламин\n\nПодходит взрослым и детям с 4 лет (Kids & Adult). Стандарт GMP.\nФлакон 20 мл (133 распыления). Производство - Турция.\nЦена 1 090 ₽.",
+      "fullText": "Витамин B12 в форме подъязычного спрея от Swiss Bork (Multi Cobalamin Spray, Effect 3) 🌿\n\nВ составе 3 активные формы витамина B12:\n• Метилкобаламин\n• Аденозилкобаламин\n• Гидроксикобаламин\n\nПодходит взрослым и детям с 4 лет (Kids & Adult). Стандарт GMP.\nФлакон 20 мл (133 распыления). Производство - Турция.\nЦена 1 090 ₽.",
+      "num": 69
+    },
+    {
+      "id": "orzax-day2day-collagen-all-body-300g",
+      "title": "Коллаген Day2Day All Body 1/2/3 типа Orzax · 300 г",
+      "brand": "Orzax Day2Day",
+      "country": "Турция",
+      "pack": "300 г (30 порций)",
+      "form": "порошок",
+      "price": 2900,
+      "priceLabel": "2 900 ₽",
+      "categories": [
+        "women"
+      ],
+      "mainSection": "collagen",
+      "audience": "adults",
+      "goals": [
+        "beauty",
+        "energy"
+      ],
+      "composition": [],
+      "image": "assets/products/orzax-day2day-collagen-all-body-300g.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Пептиды коллагена 1, 2 и 3 типа Day2Day The Collagen All Body от фирмы Orzax 🌿\n\nСостав комплекса:\n• Пептиды коллагена 1, 2 и 3 типа (9 336 мг)\n• Витамин C, D3 и K2\n• Гиалуроновая кислота и глутатион\n• L-аргинин, таурин и цинк\n\nФорма: порошок в банке 300 г (30 порций по 10 г). Производство - Турция.\nЦена 2 900 ₽.",
+      "fullText": "Пептиды коллагена 1, 2 и 3 типа Day2Day The Collagen All Body от фирмы Orzax 🌿\n\nСостав комплекса:\n• Пептиды коллагена 1, 2 и 3 типа (9 336 мг)\n• Витамин C, D3 и K2\n• Гиалуроновая кислота и глутатион\n• L-аргинин, таурин и цинк\n\nФорма: порошок в банке 300 г (30 порций по 10 г). Производство - Турция.\nЦена 2 900 ₽.",
+      "num": 70
+    },
+    {
+      "id": "nutralux-collagen-mango-30-sachets",
+      "title": "Коллаген Nutralux манго · 30 саше",
+      "brand": "Nutralux",
+      "country": "Турция",
+      "pack": "30 саше",
+      "form": "саше",
+      "price": 2800,
+      "priceLabel": "2 800 ₽",
+      "categories": [
+        "women"
+      ],
+      "mainSection": "collagen",
+      "audience": "adults",
+      "goals": [
+        "beauty",
+        "energy"
+      ],
+      "composition": [],
+      "image": "assets/products/nutralux-collagen-mango-30-sachets.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Коллаген в порошке в стиках (саше) Nutralux со вкусом манго — формула с 11 активными компонентами для кожи, волос, ногтей, суставов и связок 🌿\n\nСостав на 1 саше:\n• Коллаген типа I и III - 9 950 мг\n• Коллаген типа II - 50 мг\n• Витамин C - 300 мг\n• Гиалуроновая кислота, коэнзим Q10, витамин E и цинк\n• Витамины группы B: B5, биотин (B7), B6, B12\n\nСертификаты Halal и GMP. В упаковке 30 саше, вкус манго. Производство - Турция.\nЦена 2 800 ₽.",
+      "fullText": "Коллаген в порошке в стиках (саше) Nutralux со вкусом манго — формула с 11 активными компонентами для кожи, волос, ногтей, суставов и связок 🌿\n\nСостав на 1 саше:\n• Коллаген типа I и III - 9 950 мг\n• Коллаген типа II - 50 мг\n• Витамин C - 300 мг\n• Гиалуроновая кислота, коэнзим Q10, витамин E и цинк\n• Витамины группы B: B5, биотин (B7), B6, B12\n\nСертификаты Halal и GMP. В упаковке 30 саше, вкус манго. Производство - Турция.\nЦена 2 800 ₽.",
+      "num": 71
+    },
+    {
+      "id": "debavit-glucosamine-chondroitin-msm-90",
+      "title": "Глюкозамин, Хондроитин и МСМ Debavit · 90 таблеток",
+      "brand": "Debavit",
+      "country": "Турция",
+      "pack": "90 таблеток",
+      "form": "таблетки",
+      "price": 2000,
+      "priceLabel": "2 000 ₽",
+      "categories": [
+        "vitamins"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "energy",
+        "beauty"
+      ],
+      "composition": [],
+      "image": "assets/products/debavit-glucosamine-chondroitin-msm-90.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Глюкозамин, хондроитин и МСМ от Debavit 🌿\n\nТри компонента в сбалансированном составе:\n• Глюкозамин - 500 мг\n• Хондроитин сульфат - 400 мг\n• МСМ (метилсульфонилметан) - 400 мг\n\nДобавка для поддержки хрящей, связок, костей, суставов и ногтей.\nВ упаковке 90 таблеток. Производство - Турция.\nЦена 2 000 ₽.",
+      "fullText": "Глюкозамин, хондроитин и МСМ от Debavit 🌿\n\nТри компонента в сбалансированном составе:\n• Глюкозамин - 500 мг\n• Хондроитин сульфат - 400 мг\n• МСМ (метилсульфонилметан) - 400 мг\n\nДобавка для поддержки хрящей, связок, костей, суставов и ногтей.\nВ упаковке 90 таблеток. Производство - Турция.\nЦена 2 000 ₽.",
+      "num": 72
+    },
+    {
+      "id": "natures-way-chlorofresh-mint-480ml",
+      "title": "Жидкий хлорофилл Nature's Way Chlorofresh мята · 480 мл",
+      "brand": "Nature's Way",
+      "country": "США",
+      "pack": "480 мл",
+      "form": "жидкость",
+      "price": 2499,
+      "priceLabel": "2 499 ₽",
+      "categories": [
+        "detox",
+        "women"
+      ],
+      "mainSection": "adults",
+      "audience": "adults",
+      "goals": [
+        "digestion",
+        "energy",
+        "immunity"
+      ],
+      "composition": [],
+      "image": "assets/products/natures-way-chlorofresh-mint-480ml.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Жидкий хлорофилл Nature's Way Chlorofresh со вкусом мяты 🌿\n\n• 132 мг хлорофиллина на порцию (1 oz), растительное происхождение (Plant Powered)\n• Природный антиоксидант для энергии, бодрости и поддержки иммунитета\n• Поддерживает работу ЖКТ, естественное очищение организма и мягкий внутренний дезодорирующий эффект\n\nОбъём флакона: 480 мл. Производство - США.\nЦена 2 499 ₽.",
+      "fullText": "Жидкий хлорофилл Nature's Way Chlorofresh со вкусом мяты 🌿\n\n• 132 мг хлорофиллина на порцию (1 oz), растительное происхождение (Plant Powered)\n• Природный антиоксидант для энергии, бодрости и поддержки иммунитета\n• Поддерживает работу ЖКТ, естественное очищение организма и мягкий внутренний дезодорирующий эффект\n\nОбъём флакона: 480 мл. Производство - США.\nЦена 2 499 ₽.",
+      "num": 73
+    },
+    {
+      "id": "nutribiotic-sodium-ascorbate-227g",
+      "title": "Витамин C NutriBiotic аскорбат натрия · 227 г",
+      "brand": "NutriBiotic",
+      "country": "США",
+      "pack": "227 г",
+      "form": "порошок",
+      "price": 1900,
+      "priceLabel": "1 900 ₽",
+      "categories": [
+        "vitamins",
+        "women"
+      ],
+      "mainSection": "adults",
+      "audience": "family",
+      "goals": [
+        "immunity",
+        "beauty"
+      ],
+      "composition": [],
+      "image": "assets/products/nutribiotic-sodium-ascorbate-227g.jpg",
+      "isHit": false,
+      "isNew": true,
+      "badge": "",
+      "shortDesc": "Буферизованный витамин C в форме аскорбата натрия от NutriBiotic (Immunity Sodium Ascorbate) 🌿\n\n• Кристаллический порошок, без глютена\n• На упаковке указано: Buffered Vitamin C, Antioxidant & Collagen Support\n\nВес банки: 227 г (на фото две банки, цена за одну). Производство - США.\nЦена 1 900 ₽.",
+      "fullText": "Буферизованный витамин C в форме аскорбата натрия от NutriBiotic (Immunity Sodium Ascorbate) 🌿\n\n• Кристаллический порошок, без глютена\n• На упаковке указано: Buffered Vitamin C, Antioxidant & Collagen Support\n\nВес банки: 227 г (на фото две банки, цена за одну). Производство - США.\nЦена 1 900 ₽.",
+      "num": 74
     }
   ]
 };
