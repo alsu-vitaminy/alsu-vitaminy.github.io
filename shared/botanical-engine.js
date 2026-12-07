@@ -507,6 +507,27 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         document.querySelectorAll(".g-overlay.is-open").forEach(closeOverlay);
+        return;
+      }
+      if (e.key === "Tab") {
+        var openOverlays = document.querySelectorAll(".g-overlay.is-open");
+        if (!openOverlays.length) return;
+        var activeOverlay = openOverlays[openOverlays.length - 1];
+        var focusables = Array.prototype.slice.call(
+          activeOverlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        );
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !activeOverlay.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !activeOverlay.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
 
