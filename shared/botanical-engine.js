@@ -465,8 +465,21 @@
           '</div>' +
         '</div>');
       var cookieNotice = document.getElementById("cookieNotice");
+      function syncCookieOffset() {
+        if (!cookieNotice || !cookieNotice.isConnected) return;
+        var h = Math.ceil(cookieNotice.getBoundingClientRect().height);
+        if (h > 0) {
+          document.documentElement.style.setProperty("--cookie-bar-h", h + "px");
+        }
+      }
+      document.body.classList.add("has-cookie-bar");
+      syncCookieOffset();
+      global.addEventListener("resize", syncCookieOffset, { passive: true });
       cookieNotice.querySelector(".cookie-bar-accept").addEventListener("click", function () {
         cookieNotice.remove();
+        document.body.classList.remove("has-cookie-bar");
+        document.documentElement.style.removeProperty("--cookie-bar-h");
+        global.removeEventListener("resize", syncCookieOffset);
         try {
           global.localStorage.setItem("alsu_cookie_ok_v1", "1");
         } catch (error) {

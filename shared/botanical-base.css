@@ -307,6 +307,20 @@
 body.has-wow-dock .cookie-bar {
   bottom: calc(88px + env(safe-area-inset-bottom, 0px));
 }
+body.has-cookie-bar footer {
+  padding-bottom: calc(var(--cookie-bar-h, 140px) + 36px + env(safe-area-inset-bottom, 0px));
+}
+body.has-cookie-bar footer a,
+body.has-cookie-bar footer button {
+  scroll-margin-bottom: calc(var(--cookie-bar-h, 140px) + 36px);
+}
+body.has-cookie-bar.has-wow-dock footer {
+  padding-bottom: calc(var(--cookie-bar-h, 140px) + 112px + env(safe-area-inset-bottom, 0px));
+}
+body.has-cookie-bar.has-wow-dock footer a,
+body.has-cookie-bar.has-wow-dock footer button {
+  scroll-margin-bottom: calc(var(--cookie-bar-h, 140px) + 112px);
+}
 body.wow-modal-open .cookie-bar {
   display: none;
 }
