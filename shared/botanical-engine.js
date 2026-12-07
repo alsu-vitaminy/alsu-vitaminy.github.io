@@ -54,6 +54,14 @@
   function mountBackToTop() {
     if (document.getElementById("backToTopBtn")) return;
 
+    function scrollToTop() {
+      var prefersReducedMotion = Boolean(
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      );
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      trackGoal("back_to_top");
+    }
+
     var button = document.createElement("button");
     button.type = "button";
     button.className = "back-to-top";
@@ -62,23 +70,27 @@
     button.textContent = "↑ Наверх";
     document.body.appendChild(button);
 
-    var framePending = false;
-    function updateVisibility() {
-      framePending = false;
-      button.classList.toggle("is-visible", window.scrollY > 420);
+    var footerLegal = document.querySelector("footer .f-legal");
+    if (footerLegal && !document.getElementById("footerBackToTopBtn")) {
+      var footerBtn = document.createElement("button");
+      footerBtn.type = "button";
+      footerBtn.className = "f-legal-link f-top-link";
+      footerBtn.id = "footerBackToTopBtn";
+      footerBtn.setAttribute("aria-label", "Наверх");
+      footerBtn.textContent = "↑ Наверх";
+      footerBtn.addEventListener("click", scrollToTop);
+      footerLegal.appendChild(footerBtn);
     }
 
-    window.addEventListener("scroll", function () {
-      if (framePending) return;
-      framePending = true;
-      window.requestAnimationFrame(updateVisibility);
-    }, { passive: true });
+    var footerEl = document.querySelector("footer");
+    function updateVisibility() {
+      var footerInView = footerEl ? footerEl.getBoundingClientRect().top < window.innerHeight : false;
+      button.classList.toggle("is-visible", window.scrollY > 420 && !footerInView);
+    }
 
-    button.addEventListener("click", function () {
-      var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
-      trackGoal("back_to_top");
-    });
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility, { passive: true });
+    button.addEventListener("click", scrollToTop);
     updateVisibility();
   }
 

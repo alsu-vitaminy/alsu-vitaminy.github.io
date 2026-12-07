@@ -385,6 +385,21 @@ body.wow-modal-open .back-to-top {
   pointer-events: none;
   transform: translateY(12px);
 }
+.f-legal-link.f-top-link {
+  margin-inline-start: auto;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid rgba(230, 199, 122, 0.55);
+  border-radius: 999px;
+  color: #F4DC9E;
+  font-weight: 700;
+  text-decoration: none;
+}
+.f-legal-link.f-top-link:hover,
+.f-legal-link.f-top-link:focus-visible {
+  background: rgba(230, 199, 122, 0.14);
+  color: #FFF4CC;
+}
 @media (prefers-reduced-motion: reduce) {
   .back-to-top {
     transition: none;
