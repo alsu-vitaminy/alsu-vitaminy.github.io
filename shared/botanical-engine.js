@@ -331,6 +331,77 @@
       box.querySelector(".gm-close").focus({ preventScroll: true });
     }
 
+    var SELLER_MODE_KEY = "alsu_seller_share_v1";
+    var sellerMode = false;
+
+    function loadSellerMode() {
+      try {
+        sellerMode = global.localStorage.getItem(SELLER_MODE_KEY) === "1";
+      } catch (error) {
+        sellerMode = false;
+      }
+    }
+
+    function setSellerMode(enabled, notify) {
+      sellerMode = Boolean(enabled);
+      try {
+        if (sellerMode) {
+          global.localStorage.setItem(SELLER_MODE_KEY, "1");
+        } else {
+          global.localStorage.removeItem(SELLER_MODE_KEY);
+        }
+      } catch (error) {
+        // Keep in-memory state when browser storage is unavailable.
+      }
+      if (notify) {
+        toast(sellerMode
+          ? "Режим Алсу включён: в карточках доступна кнопка «Поделиться»"
+          : "Режим Алсу выключен");
+      }
+    }
+
+    function checkSellerModeFromUrl(notify) {
+      var action = null;
+      var nextSearch = String(global.location.search || "");
+      var nextHash = String(global.location.hash || "");
+      if (/^#alsu$/i.test(nextHash)) {
+        action = "on";
+        nextHash = "";
+      } else if (/^#alsu-off$/i.test(nextHash)) {
+        action = "off";
+        nextHash = "";
+      }
+      try {
+        if (global.URLSearchParams && nextSearch) {
+          var params = new global.URLSearchParams(nextSearch);
+          var qVal = params.get("alsu");
+          if (qVal === "1" || qVal === "true") {
+            action = "on";
+            params.delete("alsu");
+            var qsOn = params.toString();
+            nextSearch = qsOn ? "?" + qsOn : "";
+          } else if (qVal === "0" || qVal === "false") {
+            action = "off";
+            params.delete("alsu");
+            var qsOff = params.toString();
+            nextSearch = qsOff ? "?" + qsOff : "";
+          }
+        }
+      } catch (error) {
+        // Ignore query parsing errors.
+      }
+      if (!action) return false;
+      setSellerMode(action === "on", notify);
+      try {
+        if (global.history && global.history.replaceState) {
+          global.history.replaceState(null, "", (global.location.pathname || "/") + nextSearch + nextHash);
+        }
+      } catch (error) {
+        // Ignore history restrictions in sandboxed/file contexts.
+      }
+      return true;
+    }
+
     function buildProductShareUrl(product) {
       var id = product && product.id ? String(product.id) : "";
       var hash = id ? "#item=" + encodeURIComponent(id) : "";
@@ -451,17 +522,23 @@
       var p = S.getProductById(id);
       if (!p) return;
       if (!refreshing) trackGoal("open_product", { id: p.id, title: p.title });
-      if (!opts || !opts.skipHashUpdate) {
+      if (sellerMode && (!opts || !opts.skipHashUpdate)) {
         setItemHashInUrl(p.id);
       }
       var qty = S.getQty(p.id);
       var waUrl = S.getProductWhatsAppUrl(p);
       var box = document.getElementById("greenDetailBox");
+      var shareHeadHtml = sellerMode
+        ? '<button type="button" class="gm-share-btn" id="gmShareHeadBtn" aria-label="Поделиться ссылкой на товар">' +
+            SHARE_ICON_SVG + '<span>Поделиться</span>' +
+          '</button>'
+        : "";
+      var shareActionHtml = sellerMode
+        ? '<button type="button" class="btn-outline btn-share" id="gmShareBtn">' + SHARE_ICON_SVG + '<span>Поделиться ссылкой на товар</span></button>'
+        : "";
       box.innerHTML =
         '<div class="gm-head">' +
-          '<button type="button" class="gm-share-btn" id="gmShareHeadBtn" aria-label="Поделиться ссылкой на товар">' +
-            SHARE_ICON_SVG + '<span>Поделиться</span>' +
-          '</button>' +
+          shareHeadHtml +
           '<button type="button" class="gm-close" data-close="greenDetailOverlay" aria-label="Закрыть">×</button>' +
         '</div>' +
         '<img class="gm-img" src="' + esc(p.image) + '" alt="' + esc(p.title) + '" />' +
@@ -472,7 +549,7 @@
           '<a class="btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">Заказать в WhatsApp</a>' +
           '<a class="btn-tg" href="' + esc(S.getProductTelegramUrl(p)) + '" target="_blank" rel="noopener">Заказать в Telegram</a>' +
           '<button type="button" class="btn-cart-add" id="gmAddBtn">' + (qty ? 'В корзине: ' + qty + ' шт. (+ ещё 1)' : '+ Добавить в корзину') + '</button>' +
-          '<button type="button" class="btn-outline btn-share" id="gmShareBtn">' + SHARE_ICON_SVG + '<span>Поделиться ссылкой на товар</span></button>' +
+          shareActionHtml +
           '<a class="btn-outline" href="' + esc(info.phoneHref || "tel:+79375280789") + '">Позвонить ' + esc(info.phoneDisplay || "+7 937 528-07-89") + '</a>' +
         '</div>';
 
@@ -482,9 +559,13 @@
         toast("Добавлено в корзину: " + p.title);
         openDetail(p.id, true, { skipHashUpdate: true });
       };
-      var handleShare = function () { shareProduct(p); };
-      document.getElementById("gmShareHeadBtn").onclick = handleShare;
-      document.getElementById("gmShareBtn").onclick = handleShare;
+      if (sellerMode) {
+        var handleShare = function () { shareProduct(p); };
+        var headShareBtn = document.getElementById("gmShareHeadBtn");
+        var bodyShareBtn = document.getElementById("gmShareBtn");
+        if (headShareBtn) headShareBtn.onclick = handleShare;
+        if (bodyShareBtn) bodyShareBtn.onclick = handleShare;
+      }
       var detailOverlay = document.getElementById("greenDetailOverlay");
       detailOverlay.classList.add("is-open");
       detailOverlay.setAttribute("aria-hidden", "false");
@@ -761,6 +842,7 @@
     mountBackToTop();
 
     function syncProductFromUrl() {
+      checkSellerModeFromUrl(true);
       var linkedId = getItemIdFromUrl();
       if (linkedId) {
         openDetail(linkedId, false, { skipHashUpdate: true });
@@ -772,6 +854,8 @@
       }
     }
 
+    loadSellerMode();
+    checkSellerModeFromUrl(true);
     var initialItemId = getItemIdFromUrl();
     if (initialItemId) {
       openDetail(initialItemId, false, { skipHashUpdate: true });
