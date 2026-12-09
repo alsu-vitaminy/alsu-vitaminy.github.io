@@ -104,7 +104,54 @@
     var esc = S.escapeHtml;
     var catalog = S.getCatalog();
     var info = catalog.storeInfo || {};
-    var products = catalog.products || [];
+    var products = S.getProducts();
+
+    (function applyStoreInfo() {
+      if (info.heroTitle) {
+        var h1 = document.querySelector(".hero h1");
+        if (h1) h1.textContent = info.heroTitle;
+      }
+      if (info.heroEyebrow) {
+        var eb = document.querySelector(".hero-eyebrow");
+        if (eb) {
+          eb.innerHTML = '<span class="eyebrow-dot" aria-hidden="true"></span> ' + esc(info.heroEyebrow);
+        }
+      }
+      if (info.phoneHref || info.phoneDisplay) {
+        var telLinks = document.querySelectorAll('a[href^="tel:"]');
+        Array.prototype.forEach.call(telLinks, function (a) {
+          if (info.phoneHref) a.setAttribute("href", info.phoneHref);
+          if (info.phoneDisplay) {
+            var hasEmoji = a.textContent.indexOf("📞") !== -1;
+            a.textContent = (hasEmoji ? "📞 " : "") + info.phoneDisplay;
+          }
+        });
+      }
+      if (info.whatsappUrl) {
+        var waLinks = document.querySelectorAll('a[href^="https://wa.me/"]');
+        Array.prototype.forEach.call(waLinks, function (a) {
+          var href = a.getAttribute("href") || "";
+          var qIdx = href.indexOf("?");
+          var suffix = qIdx !== -1 ? href.slice(qIdx) : "";
+          a.setAttribute("href", info.whatsappUrl.replace(/\?.*$/, "") + suffix);
+        });
+      }
+      if (info.telegramUrl) {
+        var tgLinks = document.querySelectorAll('a[href^="https://t.me/"]');
+        Array.prototype.forEach.call(tgLinks, function (a) {
+          var href = a.getAttribute("href") || "";
+          var qIdx = href.indexOf("?");
+          var suffix = qIdx !== -1 ? href.slice(qIdx) : "";
+          a.setAttribute("href", info.telegramUrl.replace(/\?.*$/, "") + suffix);
+        });
+      }
+      if (info.hours) {
+        var footSmall = document.querySelector("footer .f-row small");
+        if (footSmall && info.phoneDisplay) {
+          footSmall.innerHTML = 'Телефон: <a href="' + esc(info.phoneHref || "tel:+79375280789") + '">' + esc(info.phoneDisplay) + '</a> · ' + esc(info.hours);
+        }
+      }
+    })();
 
     var state = {
       mainSection: "all",

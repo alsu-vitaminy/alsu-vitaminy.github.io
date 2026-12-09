@@ -43,9 +43,11 @@
     return global.ALSU_CATALOG || { storeInfo: {}, products: [] };
   }
 
-  function getProducts() {
+  function getProducts(includeHidden) {
     var cat = getCatalog();
-    return Array.isArray(cat.products) ? cat.products : [];
+    var list = Array.isArray(cat.products) ? cat.products : [];
+    if (includeHidden) return list;
+    return list.filter(function (p) { return !p.hidden; });
   }
 
   function getStoreInfo() {
@@ -173,6 +175,9 @@
     var o = opts || {};
     var q = (o.query || "").trim().toLowerCase();
     var list = products.filter(function (p) {
+      if (!o.includeHidden && p.hidden) {
+        return false;
+      }
       if (o.category && o.category !== "all" && p.categories.indexOf(o.category) === -1) {
         return false;
       }

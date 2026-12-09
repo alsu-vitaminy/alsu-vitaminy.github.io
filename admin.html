@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Кабинет владельца — Витамины для здоровья</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='32%25' cy='28%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23257857'/%3E%3Cstop offset='100%25' stop-color='%230E3325'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)' stroke='%23E6C77A' stroke-width='2.6'/%3E%3Cpath d='M32 48V24' stroke='%23F3DC9B' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M32 36C21 36 16 28 17 20C25 20 31 26 32 36Z' fill='%23E6C77A' stroke='%23FFF0BC' stroke-width='1.2'/%3E%3Cpath d='M32 31C42 30 48 23 47 15C39 15 33 21 32 31Z' fill='%23F3DC9B' stroke='%23FFF0BC' stroke-width='1.1'/%3E%3Ccircle cx='32' cy='18' r='2.8' fill='%23FFF2C6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EFF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F6FBF8;
+      --forest: #123D2D;
+      --forest-mid: #1E5D46;
+      --ink: #132B21;
+      --ink-soft: #4F685C;
+      --primary: #1B6B4B;
+      --primary-hover: #14543A;
+      --primary-soft: #E1F3EA;
+      --bloom: #E6C77A;
+      --bloom-bright: #F7E4A6;
+      --line: #CEE2D6;
+      --danger: #C53939;
+      --danger-soft: #FDECEC;
+      --warn: #B86B14;
+      --warn-soft: #FEF5E7;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 10px 30px rgba(14, 48, 35, 0.08);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--sans); font-size: 15px; line-height: 1.45;
+      overflow-x: clip;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    img { max-width: 100%; display: block; }
+    [hidden] { display: none !important; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 50, 37, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #F4FBF6;
+      border-bottom: 1px solid rgba(230, 199, 122, 0.34);
+      box-shadow: 0 6px 24px rgba(8, 30, 21, 0.16);
+    }
+    .topbar-row {
+      min-height: 64px; padding: 10px 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #fff; text-decoration: none;
+    }
+    .brand-title { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1; }
+    .brand-sub { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bloom-bright); }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 42px; padding: 9px 16px;
+      border-radius: 999px; border: 1px solid transparent;
+      font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 4px 14px rgba(27, 107, 75, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-gold {
+      background: linear-gradient(135deg, #F3DC9B 0%, #DFB962 100%);
+      color: #103326; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(230, 199, 122, 0.28);
+    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.04); }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08); color: #F4FBF6;
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+    .btn-ghost-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+    .btn-outline {
+      background: var(--surface); color: var(--ink); border-color: var(--line);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-soft); border-color: var(--primary); }
+    .btn-danger-soft {
+      background: var(--danger-soft); color: var(--danger); border-color: #F5C2C2;
+    }
+    .btn-danger-soft:hover:not(:disabled) { background: #FBD9D9; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+
+    .badge-cnt {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; padding: 0 6px;
+      border-radius: 999px; background: #103326; color: #F7E4A6;
+      font-size: 12px; font-weight: 800;
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label, .field-label {
+      font-size: 13px; font-weight: 700; color: var(--ink);
+    }
+    .field-hint { font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; }
+    .input, .select, .textarea {
+      width: 100%; min-height: 44px; padding: 10px 13px;
+      border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+      background: #FAFCFB; color: var(--ink); font-size: 15px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none; border-color: var(--primary);
+      background: #fff; box-shadow: 0 0 0 3px rgba(27, 107, 75, 0.14);
+    }
+    .textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap .input { padding-right: 92px; }
+    .input-toggle {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      border: 0; background: var(--primary-soft); color: var(--primary);
+      border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer;
+    }
+
+    .check-row {
+      display: flex; align-items: center; gap: 9px; cursor: pointer;
+      font-size: 14px; font-weight: 600; color: var(--ink); user-select: none;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex: 0 0 auto;
+    }
+
+    /* Login screen */
+    .login-shell { max-width: 520px; margin: 36px auto; }
+    .login-head { margin-bottom: 18px; }
+    .login-head h1 {
+      font-family: var(--serif); font-size: 32px; font-weight: 700;
+      margin: 0 0 6px; color: var(--forest); line-height: 1.1;
+    }
+    .login-head p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+    .login-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    /* Details / collapsible */
+    details.fold {
+      margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+      background: var(--surface-soft); padding: 12px 14px;
+    }
+    details.fold summary {
+      cursor: pointer; font-weight: 700; font-size: 14px; color: var(--forest);
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+    }
+    details.fold summary::-webkit-details-marker { display: none; }
+    details.fold summary::after { content: "▾"; font-size: 14px; transition: transform 0.2s; }
+    details.fold[open] summary::after { transform: rotate(180deg); }
+    .fold-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .help-steps { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); }
+    .help-steps li { margin-bottom: 6px; }
+
+    /* Alerts */
+    .alert {
+      border-radius: var(--radius-sm); padding: 12px 14px;
+      font-size: 14px; font-weight: 600; margin-bottom: 16px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .alert-info { background: var(--primary-soft); color: var(--forest); border: 1px solid #B7DEC9; }
+    .alert-warn { background: var(--warn-soft); color: #7C4709; border: 1px solid #F3D19E; }
+    .alert-err { background: var(--danger-soft); color: var(--danger); border: 1px solid #F3BDBD; }
+
+    /* Workspace */
+    .workspace { padding: 20px 0 60px; }
+    .toolbar {
+      display: grid; grid-template-columns: 1fr 220px auto; gap: 10px;
+      align-items: end; margin-bottom: 14px;
+    }
+    .stats-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; font-size: 13.5px; color: var(--ink-soft); font-weight: 600;
+    }
+    .pill-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-tab {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+      border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .pill-tab.is-active { background: var(--forest); color: #fff; border-color: var(--forest); }
+
+    /* Product list */
+    .prod-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .prod-item {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 12px; display: grid; grid-template-columns: 78px 1fr; gap: 12px;
+      align-items: start; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .prod-item:hover { border-color: #9CC7B1; box-shadow: 0 6px 20px rgba(18, 61, 45, 0.07); }
+    .prod-item.is-hidden { opacity: 0.66; background: #F5F7F6; }
+    .prod-thumb {
+      width: 78px; height: 78px; border-radius: 12px; object-fit: cover;
+      background: #E6F0EA; border: 1px solid var(--line);
+    }
+    .prod-title { font-size: 15px; font-weight: 800; color: var(--ink); margin: 0 0 4px; line-height: 1.25; }
+    .prod-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .prod-price { font-size: 14.5px; font-weight: 800; color: var(--primary); }
+    .prod-price.is-req { color: var(--warn); }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; background: var(--primary-soft); color: var(--forest);
+    }
+    .tag-hit { background: #FFF2CC; color: #7C5600; }
+    .tag-new { background: #E3F2FD; color: #0D47A1; }
+    .tag-off { background: #E9ECEF; color: #495057; }
+    .prod-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Modal */
+    .overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(11, 35, 26, 0.56); backdrop-filter: blur(4px);
+      display: none; align-items: flex-start; justify-content: center;
+      padding: 20px 14px; overflow-y: auto;
+    }
+    .overlay.is-open { display: flex; }
+    .modal {
+      width: min(640px, 100%); background: var(--surface);
+      border-radius: 20px; border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(8, 28, 20, 0.28);
+      padding: 20px; margin: auto 0;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line);
+    }
+    .modal-head h2 { margin: 0; font-family: var(--serif); font-size: 26px; color: var(--forest); line-height: 1.1; }
+    .btn-close {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--surface-soft); color: var(--ink); font-size: 22px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .photo-box {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 12px; border: 1.5px dashed #A8CEBA; border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+    }
+    .photo-preview {
+      width: 96px; height: 96px; border-radius: 12px; object-fit: cover;
+      background: #E2EFE8; border: 1px solid var(--line); flex: 0 0 96px;
+    }
+    .photo-info { flex: 1 1 200px; }
+    .photo-info p { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .toggles-row {
+      display: flex; flex-wrap: wrap; gap: 14px 22px;
+      padding: 12px 14px; border-radius: var(--radius-sm);
+      background: var(--surface-soft); border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .chips-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .modal-footer {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+    }
+    .modal-footer-main { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+      background: #103326; color: #fff; padding: 12px 18px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 200;
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 780px) {
+      .toolbar { grid-template-columns: 1fr; }
+      .prod-list { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .topbar-row { gap: 8px; }
+      .brand-title { font-size: 21px; }
+      .modal { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="index.html" target="_blank" rel="noopener">
+        <div>
+          <div class="brand-title">Кабинет каталога</div>
+          <div class="brand-sub">Витамины для здоровья</div>
+        </div>
+      </a>
+      <div class="topbar-actions" id="topActions" hidden>
+        <button type="button" class="btn btn-gold" id="publishBtn">
+          <span>Сохранить на сайт</span>
+          <span class="badge-cnt" id="dirtyBadge" hidden>0</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="addProductBtn">+ Добавить товар</button>
+        <a class="btn btn-ghost-dark btn-sm" href="index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <button type="button" class="btn btn-ghost-dark btn-sm" id="logoutBtn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Экран входа -->
+    <section class="login-shell" id="loginView">
+      <div class="card">
+        <div class="login-head">
+          <h1>Вход для владельца</h1>
+          <p>Введите ключ доступа, чтобы менять цены, фото, описания и добавлять новые товары прямо с телефона или компьютера.</p>
+        </div>
+
+        <div class="alert alert-err" id="loginError" hidden></div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="field">
+            <label for="tokenInput">Ключ доступа</label>
+            <div class="input-wrap">
+              <input type="password" id="tokenInput" class="input" placeholder="Вставьте ключ (начинается с github_pat_...)" required />
+              <button type="button" class="input-toggle" id="toggleTokenBtn">Показать</button>
+            </div>
+            <span class="field-hint">Ключ хранится только в вашем браузере и нужен, чтобы посторонние не могли менять сайт.</span>
+          </div>
+
+          <label class="check-row" style="margin-bottom: 14px;">
+            <input type="checkbox" id="rememberToken" checked />
+            <span>Запомнить ключ на этом устройстве</span>
+          </label>
+
+          <div class="login-actions">
+            <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Войти в кабинет</button>
+            <button type="button" class="btn btn-outline" id="demoViewBtn">Посмотреть без ключа</button>
+          </div>
+        </form>
+
+        <details class="fold">
+          <summary>Где взять ключ доступа (если входите впервые)</summary>
+          <div class="fold-body">
+            <ol class="help-steps">
+              <li>Откройте GitHub под аккаунтом <strong>alsu-vitaminy</strong> → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+              <li>Название: например <strong>Кабинет каталога</strong>, срок действия — 1 год.</li>
+              <li>В пункте <strong>Repository access</strong> выберите <strong>Only select repositories</strong> → <strong>alsu-vitaminy.github.io</strong>.</li>
+              <li>В разделе <strong>Repository permissions</strong> найдите <strong>Contents</strong> и выберите <strong>Read and write</strong>.</li>
+              <li>Нажмите <strong>Generate token</strong>, скопируйте ключ и вставьте его в поле выше.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Рабочая область -->
+    <section class="workspace" id="appView" hidden>
+      <div class="alert alert-warn" id="demoBanner" hidden>
+        <span>Вы в режиме просмотра без ключа. Правки можно примерить, но чтобы сохранить их на сайт, войдите с ключом доступа.</span>
+        <button type="button" class="btn btn-sm btn-primary" id="enterKeyFromDemoBtn">Ввести ключ</button>
+      </div>
+
+      <div class="alert alert-info" id="publishSuccessBanner" hidden>
+        <span id="publishSuccessText">Изменения отправлены на сайт! Обычно сайт обновляется за 30–60 секунд.</span>
+        <a class="btn btn-sm btn-primary" href="index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+      </div>
+
+      <div class="alert alert-err" id="appErrorBanner" hidden></div>
+
+      <!-- Сворачиваемые настройки сайта и контактов -->
+      <details class="fold" style="margin-top: 0; margin-bottom: 16px;" id="settingsFold">
+        <summary>Настройки сайта и контакты (заголовок, телефон, WhatsApp, Telegram)</summary>
+        <div class="fold-body">
+          <div class="field">
+            <label for="setHeroTitle">Главный заголовок на сайте</label>
+            <input type="text" id="setHeroTitle" class="input" placeholder="Оригинальные витамины, БАДы и коллагены из Турции и США" />
+          </div>
+          <div class="field">
+            <label for="setHeroEyebrow">Подпись над заголовком</label>
+            <input type="text" id="setHeroEyebrow" class="input" placeholder="В наличии и под заказ · Турция, США, Канада" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="setPhone">Телефон</label>
+              <input type="text" id="setPhone" class="input" placeholder="+7 937 528-07-89" />
+            </div>
+            <div class="field">
+              <label for="setHours">Часы работы</label>
+              <input type="text" id="setHours" class="input" placeholder="Ежедневно 09:00-22:00" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="setWa">Ссылка на WhatsApp</label>
+              <input type="url" id="setWa" class="input" placeholder="https://wa.me/79375280789" />
+            </div>
+            <div class="field">
+              <label for="setTg">Ссылка на Telegram</label>
+              <input type="url" id="setTg" class="input" placeholder="https://t.me/+79375280789" />
+            </div>
+          </div>
+          <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="applySettingsBtn">Применить настройки</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- Поиск и фильтры -->
+      <div class="toolbar">
+        <div class="field" style="margin-bottom: 0;">
+          <label for="searchInput">Поиск товара</label>
+          <input type="search" id="searchInput" class="input" placeholder="Например: магний, коллаген, омега..." />
+        </div>
+        <div class="field" style="margin-bottom: 0;">
+          <label for="sectionFilter">Раздел</label>
+          <select id="sectionFilter" class="select">
+            <option value="all">Все разделы</option>
+            <option value="adults">Витамины для взрослых</option>
+            <option value="kids">Детские витамины</option>
+            <option value="collagen">Коллагены</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-outline" id="reloadBtn" title="Загрузить актуальную версию с сайта">Обновить список</button>
+      </div>
+
+      <div class="stats-bar">
+        <div class="pill-tabs" id="statusTabs">
+          <button type="button" class="pill-tab is-active" data-status="all">Все</button>
+          <button type="button" class="pill-tab" data-status="visible">На сайте</button>
+          <button type="button" class="pill-tab" data-status="hidden">Скрытые</button>
+          <button type="button" class="pill-tab" data-status="no_price">По запросу</button>
+        </div>
+        <span id="statsText">Загрузка...</span>
+      </div>
+
+      <div class="prod-list" id="productList"></div>
+    </section>
+  </main>
+
+  <!-- Модальное окно редактирования товара -->
+  <div class="overlay" id="editOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">Редактировать товар</h2>
+        <button type="button" class="btn-close" id="closeModalBtn" aria-label="Закрыть">×</button>
+      </div>
+
+      <form id="productForm">
+        <input type="hidden" id="fId" />
+
+        <!-- Фото -->
+        <div class="field">
+          <span class="field-label">Фотография товара</span>
+          <div class="photo-box">
+            <img id="fPhotoPreview" class="photo-preview" src="" alt="Предпросмотр фото" />
+            <div class="photo-info">
+              <label class="btn btn-outline btn-sm" for="fPhotoInput" style="cursor:pointer;">Выбрать фото с устройства</label>
+              <input type="file" id="fPhotoInput" accept="image/*" hidden />
+              <p id="fPhotoHint">Фото автоматически сожмётся, чтобы сайт быстро открывался на телефоне.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fTitle">Название товара</label>
+          <input type="text" id="fTitle" class="input" placeholder="Например: Магний 5 в 1 · 120 капсул" required />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fPrice">Цена, ₽</label>
+            <input type="number" id="fPrice" class="input" min="0" step="1" inputmode="numeric" placeholder="Оставьте пустым для «По запросу»" />
+          </div>
+          <div class="field">
+            <label for="fSection">Раздел каталога</label>
+            <select id="fSection" class="select">
+              <option value="adults">Витамины для взрослых</option>
+              <option value="kids">Детские витамины</option>
+              <option value="collagen">Коллагены</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fDesc">Описание</label>
+          <textarea id="fDesc" class="textarea" placeholder="Состав, количество капсул/таблеток, производитель..."></textarea>
+        </div>
+
+        <div class="toggles-row">
+          <label class="check-row">
+            <input type="checkbox" id="fVisible" checked />
+            <span>Показывать на сайте</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="fHit" />
+            <span>Отметить как «Хит»</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="fNew" />
+            <span>Отметить как «Новинка»</span>
+          </label>
+        </div>
+
+        <!-- Главные кнопки сохранения прямо рядом с основными полями -->
+        <div class="modal-footer">
+          <div class="modal-footer-main">
+            <button type="submit" class="btn btn-primary" id="saveItemBtn">Применить</button>
+            <button type="button" class="btn btn-gold" id="saveAndPublishBtn">Применить и на сайт</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="cancelModalBtn">Отмена</button>
+        </div>
+
+        <!-- Второстепенные параметры в сворачиваемом блоке -->
+        <details class="fold" id="extraFold">
+          <summary>Дополнительные параметры и удаление</summary>
+          <div class="fold-body">
+            <div class="grid-2">
+              <div class="field">
+                <label for="fBrand">Бренд</label>
+                <input type="text" id="fBrand" class="input" placeholder="Например: Universe Vitamins" />
+              </div>
+              <div class="field">
+                <label for="fCountry">Страна</label>
+                <input type="text" id="fCountry" class="input" placeholder="Турция, США, Канада..." />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fPack">Упаковка</label>
+                <input type="text" id="fPack" class="input" placeholder="Например: 120 капсул" />
+              </div>
+              <div class="field">
+                <label for="fForm">Форма выпуска</label>
+                <input type="text" id="fForm" class="input" placeholder="капсулы, капли, саше..." />
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label">Направления (для фильтров и подбора)</span>
+              <div class="chips-grid" id="fCategories">
+                <label class="check-row"><input type="checkbox" value="women" /><span>Женщинам</span></label>
+                <label class="check-row"><input type="checkbox" value="magnesium" /><span>Магний</span></label>
+                <label class="check-row"><input type="checkbox" value="vitamins" /><span>Витамины</span></label>
+                <label class="check-row"><input type="checkbox" value="kids" /><span>Детям</span></label>
+                <label class="check-row"><input type="checkbox" value="omega" /><span>Омега и Q10</span></label>
+                <label class="check-row"><input type="checkbox" value="detox" /><span>ЖКТ и детокс</span></label>
+              </div>
+            </div>
+            <div id="deleteWrap" style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);">
+              <button type="button" class="btn btn-danger-soft btn-sm" id="deleteItemBtn">Удалить товар навсегда</button>
+            </div>
+          </div>
+        </details>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/catalog.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var REPO_OWNER = "alsu-vitaminy";
+      var REPO_NAME = "alsu-vitaminy.github.io";
+      var BRANCH = "main";
+      var TOKEN_KEY = "alsu_admin_token_v1";
+      var PLACEHOLDER_IMG = "data:image/svg+xml," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" fill="#E6F2EC"/><text x="80" y="86" text-anchor="middle" fill="#4F685C" font-family="sans-serif" font-size="14">Нет фото</text></svg>'
+      );
+
+      var SECTION_NAMES = {
+        adults: "Взрослым",
+        kids: "Детские",
+        collagen: "Коллагены"
+      };
+
+      var state = {
+        token: "",
+        demoMode: false,
+        catalog: null,
+        baseCommitSha: null,
+        dirtyCount: 0,
+        pendingUploads: {}, // path -> { base64, previewUrl }
+        search: "",
+        section: "all",
+        statusFilter: "all",
+        editingId: null,
+        tempPhoto: null
+      };
+
+      // DOM
+      var $loginView = document.getElementById("loginView");
+      var $appView = document.getElementById("appView");
+      var $topActions = document.getElementById("topActions");
+      var $loginForm = document.getElementById("loginForm");
+      var $tokenInput = document.getElementById("tokenInput");
+      var $toggleTokenBtn = document.getElementById("toggleTokenBtn");
+      var $rememberToken = document.getElementById("rememberToken");
+      var $loginError = document.getElementById("loginError");
+      var $loginSubmitBtn = document.getElementById("loginSubmitBtn");
+      var $demoViewBtn = document.getElementById("demoViewBtn");
+      var $demoBanner = document.getElementById("demoBanner");
+      var $enterKeyFromDemoBtn = document.getElementById("enterKeyFromDemoBtn");
+      var $publishSuccessBanner = document.getElementById("publishSuccessBanner");
+      var $publishSuccessText = document.getElementById("publishSuccessText");
+      var $appErrorBanner = document.getElementById("appErrorBanner");
+      var $publishBtn = document.getElementById("publishBtn");
+      var $dirtyBadge = document.getElementById("dirtyBadge");
+      var $addProductBtn = document.getElementById("addProductBtn");
+      var $logoutBtn = document.getElementById("logoutBtn");
+      var $reloadBtn = document.getElementById("reloadBtn");
+      var $searchInput = document.getElementById("searchInput");
+      var $sectionFilter = document.getElementById("sectionFilter");
+      var $statusTabs = document.getElementById("statusTabs");
+      var $statsText = document.getElementById("statsText");
+      var $productList = document.getElementById("productList");
+
+      // Settings fields
+      var $setHeroTitle = document.getElementById("setHeroTitle");
+      var $setHeroEyebrow = document.getElementById("setHeroEyebrow");
+      var $setPhone = document.getElementById("setPhone");
+      var $setHours = document.getElementById("setHours");
+      var $setWa = document.getElementById("setWa");
+      var $setTg = document.getElementById("setTg");
+      var $applySettingsBtn = document.getElementById("applySettingsBtn");
+
+      // Modal fields
+      var $editOverlay = document.getElementById("editOverlay");
+      var $modalTitle = document.getElementById("modalTitle");
+      var $productForm = document.getElementById("productForm");
+      var $fId = document.getElementById("fId");
+      var $fPhotoPreview = document.getElementById("fPhotoPreview");
+      var $fPhotoInput = document.getElementById("fPhotoInput");
+      var $fPhotoHint = document.getElementById("fPhotoHint");
+      var $fTitle = document.getElementById("fTitle");
+      var $fPrice = document.getElementById("fPrice");
+      var $fSection = document.getElementById("fSection");
+      var $fDesc = document.getElementById("fDesc");
+      var $fVisible = document.getElementById("fVisible");
+      var $fHit = document.getElementById("fHit");
+      var $fNew = document.getElementById("fNew");
+      var $fBrand = document.getElementById("fBrand");
+      var $fCountry = document.getElementById("fCountry");
+      var $fPack = document.getElementById("fPack");
+      var $fForm = document.getElementById("fForm");
+      var $fCategories = document.getElementById("fCategories");
+      var $deleteWrap = document.getElementById("deleteWrap");
+      var $deleteItemBtn = document.getElementById("deleteItemBtn");
+      var $saveAndPublishBtn = document.getElementById("saveAndPublishBtn");
+      var $closeModalBtn = document.getElementById("closeModalBtn");
+      var $cancelModalBtn = document.getElementById("cancelModalBtn");
+      var $extraFold = document.getElementById("extraFold");
+      var $toast = document.getElementById("toast");
+      var toastTimer = null;
+
+      function toast(msg) {
+        $toast.textContent = msg;
+        $toast.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { $toast.classList.remove("is-show"); }, 2800);
+      }
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatPriceLabel(price) {
+        if (price === null || price === undefined || price === "" || isNaN(Number(price))) {
+          return "По запросу";
+        }
+        var n = Math.round(Number(price));
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + ",00\u00A0₽";
+      }
+
+      function slugify(text) {
+        var map = {
+          а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"y",
+          к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",
+          х:"h",ц:"ts",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"
+        };
+        return String(text || "product").toLowerCase().split("").map(function (ch) {
+          return map[ch] !== undefined ? map[ch] : ch;
+        }).join("").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "product";
+      }
+
+      function uniqueId(base) {
+        var list = (state.catalog && state.catalog.products) || [];
+        var id = base;
+        var i = 2;
+        while (list.some(function (p) { return p.id === id; })) {
+          id = base + "-" + i;
+          i++;
+        }
+        return id;
+      }
+
+      function utf8ToBase64(str) {
+        var bytes = new TextEncoder().encode(str);
+        var bin = "";
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function base64ToUtf8(b64) {
+        var bin = atob(b64.replace(/\s/g, ""));
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder("utf-8").decode(bytes);
+      }
+
+      function ghRequest(path, opts) {
+        var o = opts || {};
+        var headers = Object.assign({
+          "Accept": "application/vnd.github+json",
+          "Authorization": "Bearer " + state.token
+        }, o.headers || {});
+        if (o.body && !headers["Content-Type"]) {
+          headers["Content-Type"] = "application/json";
+        }
+        return fetch("https://api.github.com" + path, {
+          method: o.method || "GET",
+          headers: headers,
+          body: o.body ? JSON.stringify(o.body) : undefined,
+          cache: "no-store"
+        }).then(function (res) {
+          return res.text().then(function (txt) {
+            var data = null;
+            try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+            if (!res.ok) {
+              var msg = (data && data.message) ? data.message : ("Ошибка HTTP " + res.status);
+              var err = new Error(msg);
+              err.status = res.status;
+              throw err;
+            }
+            return data;
+          });
+        });
+      }
+
+      function explainGhError(err) {
+        if (!err) return "Неизвестная ошибка.";
+        if (err.status === 401) return "Ключ доступа не подошёл или истёк. Проверьте, что скопировали его полностью.";
+        if (err.status === 403) return "У этого ключа нет прав на изменение файлов. Выдайте право Contents: Read and write.";
+        if (err.status === 404) return "Репозиторий или файл каталога не найден. Проверьте, что ключ выдан для alsu-vitaminy.github.io.";
+        if (err.status === 409 || err.status === 422) return "Каталог был изменён на другом устройстве. Нажмите «Обновить список» и повторите правку.";
+        return "Ошибка связи с сайтом: " + err.message;
+      }
+
+      function loadCatalogFromGitHub() {
+        return ghRequest("/repos/" + REPO_OWNER + "/" + REPO_NAME + "/git/ref/heads/" + BRANCH)
+          .then(function (refData) {
+            state.baseCommitSha = refData.object.sha;
+            return ghRequest("/repos/" + REPO_OWNER + "/" + REPO_NAME + "/contents/data/catalog.json?ref=" + BRANCH);
+          })
+          .then(function (fileData) {
+            var text = base64ToUtf8(fileData.content || "");
+            state.catalog = JSON.parse(text);
+            state.dirtyCount = 0;
+            state.pendingUploads = {};
+            syncSettingsUI();
+            updateDirtyUI();
+            renderList();
+          });
+      }
+
+      function loadCatalogLocalDemo() {
+        if (!window.ALSU_CATALOG) {
+          showLoginError("Не удалось загрузить локальный каталог.");
+          return;
+        }
+        state.catalog = JSON.parse(JSON.stringify(window.ALSU_CATALOG));
+        state.demoMode = true;
+        state.token = "";
+        state.dirtyCount = 0;
+        state.pendingUploads = {};
+        showApp();
+        syncSettingsUI();
+        updateDirtyUI();
+        renderList();
+      }
+
+      function showLoginError(msg) {
+        if (!msg) {
+          $loginError.hidden = true;
+          $loginError.textContent = "";
+          return;
+        }
+        $loginError.textContent = msg;
+        $loginError.hidden = false;
+      }
+
+      function showAppError(msg) {
+        if (!msg) {
+          $appErrorBanner.hidden = true;
+          $appErrorBanner.textContent = "";
+          return;
+        }
+        $appErrorBanner.textContent = msg;
+        $appErrorBanner.hidden = false;
+      }
+
+      function showApp() {
+        $loginView.hidden = true;
+        $appView.hidden = false;
+        $topActions.hidden = false;
+        $demoBanner.hidden = !state.demoMode;
+        $saveAndPublishBtn.hidden = state.demoMode;
+      }
+
+      function showLogin() {
+        $appView.hidden = true;
+        $topActions.hidden = true;
+        $loginView.hidden = false;
+        showAppError("");
+        $publishSuccessBanner.hidden = true;
+      }
+
+      function markDirty() {
+        state.dirtyCount++;
+        $publishSuccessBanner.hidden = true;
+        updateDirtyUI();
+      }
+
+      function updateDirtyUI() {
+        if (state.dirtyCount > 0) {
+          $dirtyBadge.textContent = String(state.dirtyCount);
+          $dirtyBadge.hidden = false;
+          $publishBtn.disabled = false;
+        } else {
+          $dirtyBadge.hidden = true;
+          $publishBtn.disabled = !state.demoMode && state.dirtyCount === 0;
+        }
+      }
+
+      function syncSettingsUI() {
+        var info = (state.catalog && state.catalog.storeInfo) || {};
+        $setHeroTitle.value = info.heroTitle || "Оригинальные витамины, БАДы и коллагены из Турции и США";
+        $setHeroEyebrow.value = info.heroEyebrow || "В наличии и под заказ · Турция, США, Канада";
+        $setPhone.value = info.phoneDisplay || "+7 937 528-07-89";
+        $setHours.value = info.hours || "Ежедневно 09:00-22:00";
+        $setWa.value = info.whatsappUrl || "https://wa.me/79375280789";
+        $setTg.value = info.telegramUrl || "https://t.me/+79375280789";
+      }
+
+      function getProductPreviewSrc(p) {
+        if (p.image && state.pendingUploads[p.image]) {
+          return state.pendingUploads[p.image].previewUrl;
+        }
+        return p.image || PLACEHOLDER_IMG;
+      }
+
+      function renderList() {
+        var all = (state.catalog && state.catalog.products) || [];
+        var q = state.search.trim().toLowerCase();
+        var hiddenTotal = all.filter(function (p) { return !!p.hidden; }).length;
+
+        var filtered = all.filter(function (p) {
+          if (state.section !== "all" && p.mainSection !== state.section) return false;
+          if (state.statusFilter === "visible" && p.hidden) return false;
+          if (state.statusFilter === "hidden" && !p.hidden) return false;
+          if (state.statusFilter === "no_price" && typeof p.price === "number") return false;
+          if (q) {
+            var hay = [p.title, p.brand, p.shortDesc, p.fullText, p.pack].join(" ").toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        $statsText.textContent = "Показано: " + filtered.length + " из " + all.length + (hiddenTotal ? " (скрыто: " + hiddenTotal + ")" : "");
+
+        if (!filtered.length) {
+          $productList.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--ink-soft);">Ничего не найдено. Попробуйте изменить поиск или фильтр.</div>';
+          return;
+        }
+
+        $productList.innerHTML = filtered.map(function (p) {
+          var imgSrc = getProductPreviewSrc(p);
+          var isReq = typeof p.price !== "number";
+          var priceTxt = isReq ? "По запросу" : (Number(p.price).toLocaleString("ru-RU") + " ₽");
+          var secLabel = SECTION_NAMES[p.mainSection] || "Взрослым";
+
+          return (
+            '<article class="prod-item' + (p.hidden ? ' is-hidden' : '') + '">' +
+              '<img class="prod-thumb" src="' + esc(imgSrc) + '" alt="' + esc(p.title) + '" loading="lazy" />' +
+              '<div>' +
+                '<h3 class="prod-title">' + esc(p.title) + '</h3>' +
+                '<div class="prod-meta">' +
+                  '<span class="prod-price' + (isReq ? ' is-req' : '') + '">' + esc(priceTxt) + '</span>' +
+                  '<span class="tag">' + esc(secLabel) + '</span>' +
+                  (p.isHit ? '<span class="tag tag-hit">Хит</span>' : '') +
+                  (p.isNew ? '<span class="tag tag-new">Новинка</span>' : '') +
+                  (p.hidden ? '<span class="tag tag-off">Скрыт</span>' : '') +
+                '</div>' +
+                '<div class="prod-actions">' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-edit="' + esc(p.id) + '">Изменить</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-toggle-hide="' + esc(p.id) + '">' + (p.hidden ? 'Показать' : 'Скрыть') + '</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function openModal(product) {
+        var isNew = !product;
+        state.editingId = isNew ? null : product.id;
+        state.tempPhoto = null;
+        $extraFold.open = false;
+
+        $modalTitle.textContent = isNew ? "Новый товар" : "Редактировать товар";
+        $fId.value = isNew ? "" : product.id;
+        $fTitle.value = isNew ? "" : (product.title || "");
+        $fPrice.value = (!isNew && typeof product.price === "number") ? String(product.price) : "";
+        $fSection.value = isNew ? "adults" : (product.mainSection || "adults");
+        $fDesc.value = isNew ? "" : (product.fullText || product.shortDesc || "");
+        $fVisible.checked = isNew ? true : !product.hidden;
+        $fHit.checked = isNew ? false : !!product.isHit;
+        $fNew.checked = isNew ? true : !!product.isNew;
+        $fBrand.value = isNew ? "" : (product.brand || "");
+        $fCountry.value = isNew ? "" : (product.country || "");
+        $fPack.value = isNew ? "" : (product.pack || "");
+        $fForm.value = isNew ? "" : (product.form || "");
+
+        var cats = isNew ? [] : (product.categories || []);
+        Array.prototype.forEach.call($fCategories.querySelectorAll('input[type="checkbox"]'), function (cb) {
+          cb.checked = cats.indexOf(cb.value) !== -1;
+        });
+
+        $fPhotoInput.value = "";
+        $fPhotoPreview.src = isNew ? PLACEHOLDER_IMG : getProductPreviewSrc(product);
+        $fPhotoHint.textContent = "Фото автоматически сожмётся, чтобы сайт быстро открывался на телефоне.";
+        $deleteWrap.hidden = isNew;
+
+        $editOverlay.classList.add("is-open");
+        $editOverlay.setAttribute("aria-hidden", "false");
+        setTimeout(function () { $fTitle.focus(); }, 40);
+      }
+
+      function closeModal() {
+        $editOverlay.classList.remove("is-open");
+        $editOverlay.setAttribute("aria-hidden", "true");
+        state.tempPhoto = null;
+      }
+
+      function compressImageFile(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onerror = function () { reject(new Error("Не удалось прочитать файл.")); };
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onerror = function () { reject(new Error("Файл не похож на изображение.")); };
+            img.onload = function () {
+              var maxSide = 1000;
+              var w = img.width;
+              var h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) {
+                  h = Math.round(h * maxSide / w);
+                  w = maxSide;
+                } else {
+                  w = Math.round(w * maxSide / h);
+                  h = maxSide;
+                }
+              }
+              var canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#FFFFFF";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              var dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+              var base64 = dataUrl.split(",")[1];
+              var kb = Math.round(base64.length * 0.75 / 1024);
+              resolve({ dataUrl: dataUrl, base64: base64, kb: kb, width: w, height: h });
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function saveFormToState() {
+        var title = $fTitle.value.trim();
+        if (!title) {
+          toast("Укажите название товара");
+          $fTitle.focus();
+          return false;
+        }
+        var rawPrice = $fPrice.value.trim();
+        var price = rawPrice === "" ? null : Math.max(0, Math.round(Number(rawPrice)));
+        if (rawPrice !== "" && isNaN(price)) price = null;
+
+        var section = $fSection.value || "adults";
+        var desc = $fDesc.value.trim();
+        var cats = [];
+        Array.prototype.forEach.call($fCategories.querySelectorAll('input[type="checkbox"]:checked'), function (cb) {
+          cats.push(cb.value);
+        });
+        if (!cats.length) {
+          if (section === "kids") cats.push("kids");
+          else if (section === "collagen") cats.push("women");
+          else cats.push("vitamins");
+        }
+
+        var products = state.catalog.products;
+        var existing = state.editingId ? products.find(function (p) { return p.id === state.editingId; }) : null;
+        var id = existing ? existing.id : uniqueId(slugify(title));
+
+        var imgPath = existing ? existing.image : "";
+        if (state.tempPhoto) {
+          imgPath = "assets/products/" + id + "-" + Date.now().toString(36) + ".jpg";
+          state.pendingUploads[imgPath] = {
+            base64: state.tempPhoto.base64,
+            previewUrl: state.tempPhoto.dataUrl
+          };
+        }
+
+        var updated = Object.assign({}, existing || {
+          id: id,
+          num: products.length + 1,
+          goals: [],
+          composition: [],
+          badge: ""
+        }, {
+          id: id,
+          title: title,
+          brand: $fBrand.value.trim(),
+          country: $fCountry.value.trim(),
+          pack: $fPack.value.trim(),
+          form: $fForm.value.trim(),
+          price: price,
+          priceLabel: formatPriceLabel(price),
+          categories: cats,
+          mainSection: section,
+          audience: section === "kids" ? "kids" : (cats.indexOf("women") !== -1 ? "women" : "adults"),
+          shortDesc: desc,
+          fullText: desc,
+          image: imgPath,
+          isHit: $fHit.checked,
+          isNew: $fNew.checked,
+          hidden: !$fVisible.checked
+        });
+
+        if (existing) {
+          var idx = products.indexOf(existing);
+          products[idx] = updated;
+        } else {
+          products.unshift(updated);
+        }
+
+        markDirty();
+        renderList();
+        closeModal();
+        toast(existing ? "Изменения применены" : "Товар добавлен в список");
+        return true;
+      }
+
+      function publishToGitHub() {
+        if (state.demoMode || !state.token) {
+          toast("Чтобы сохранить на сайт, войдите с ключом доступа");
+          showLogin();
+          return Promise.resolve();
+        }
+        if (state.dirtyCount === 0) {
+          toast("Нет несохранённых изменений");
+          return Promise.resolve();
+        }
+
+        showAppError("");
+        $publishSuccessBanner.hidden = true;
+        $publishBtn.disabled = true;
+        var origHtml = $publishBtn.innerHTML;
+        $publishBtn.textContent = "Сохраняем на сайт...";
+
+        // Пересчёт метаданных
+        var now = new Date();
+        var yyyy = now.getFullYear();
+        var mm = String(now.getMonth() + 1).padStart(2, "0");
+        var dd = String(now.getDate()).padStart(2, "0");
+        var hh = String(now.getHours()).padStart(2, "0");
+        var mi = String(now.getMinutes()).padStart(2, "0");
+
+        state.catalog.version = yyyy + "-" + mm + "-" + dd;
+        state.catalog.products.forEach(function (p, i) { p.num = i + 1; });
+        state.catalog.totalCount = state.catalog.products.filter(function (p) { return !p.hidden; }).length;
+
+        var jsonText = JSON.stringify(state.catalog, null, 2) + "\n";
+        var jsText = "window.ALSU_CATALOG = " + JSON.stringify(state.catalog, null, 2) + ";\n";
+
+        var uploadPaths = Object.keys(state.pendingUploads).filter(function (path) {
+          return state.catalog.products.some(function (p) { return p.image === path; });
+        });
+
+        var currentCommitSha = null;
+        var baseTreeSha = null;
+
+        return ghRequest("/repos/" + REPO_OWNER + "/" + REPO_NAME + "/git/ref/heads/" + BRANCH)
+          .then(function (refData) {
+            currentCommitSha = refData.object.sha;
+            if (state.baseCommitSha && currentCommitSha !== state.baseCommitSha) {
+              var conflictErr = new Error("Conflict");
+              conflictErr.status = 409;
+              throw conflictErr;
+            }
+            return ghRequest("/repos/" + REPO_OWNER + "/" + REPO_NAME + "/git/commits/" + currentCommitSha);
+          })
+          .then(function (commitData) {
+            baseTreeSha = commitData.tree.sha;
+            var blobPromises = [];
+
+            // Blobs для фото
+            uploadPaths.forEach(function (path) {
+              blobPromises.push(
+                ghRequest("/repos/" + REPO_OWNER + "/" + REPO_NAME + "/git/blobs", {
+                  method: "POST",
+                  body: { content: state.pendingUploads[path].base64, encoding: "base64" }
+                }).then(function (b) {
+                  return { path: path, mode: "100644", type: "blob", sha: b.sha };
+                })
+              );
+            });
+
+            // Blobs для catalog.json и catalog.js
+            blobPromises.push(
+              ghRequest("/repos/" + REPO_OWNER + "/" + REPO_NAME + "/git/blobs", {
+                method: "POST",
+                body: { content: utf8ToBase64(jsonText), encoding: "base64" }
+              }).then(function (b) {
+                return { path: "data/catalog.json", mode: "100644", type: "blob", sha: b.sha };
+              })
+            );
+            blobPromises.push(
+              ghRequest("/repos/" + REPO_OWNER + "/" + REPO_NAME + "/git/blobs", {
+                method: "POST",
+                body: { content: utf8ToBase64(jsText), encoding: "base64" }
+              }).then(function (b) {
+                return { path: "data/catalog.js", mode: "100644", type: "blob", sha: b.sha };
+              })
+            );
+
+            return Promise.all(blobPromises);
+          })
+          .then(function (treeItems) {
+            return ghRequest("/repos/" + REPO_OWNER + "/" + REPO_NAME + "/git/trees", {
+              method: "POST",
+              body: { base_tree: baseTreeSha, tree: treeItems }
+            });
+          })
+          .then(function (newTree) {
+            return ghRequest("/repos/" + REPO_OWNER + "/" + REPO_NAME + "/git/commits", {
+              method: "POST",
+              body: {
+                message: "Обновление каталога через кабинет (" + yyyy + "-" + mm + "-" + dd + " " + hh + ":" + mi + ")",
+                tree: newTree.sha,
+                parents: [currentCommitSha]
+              }
+            });
+          })
+          .then(function (newCommit) {
+            return ghRequest("/repos/" + REPO_OWNER + "/" + REPO_NAME + "/git/refs/heads/" + BRANCH, {
+              method: "PATCH",
+              body: { sha: newCommit.sha, force: false }
+            }).then(function () { return newCommit.sha; });
+          })
+          .then(function (newSha) {
+            state.baseCommitSha = newSha;
+            state.dirtyCount = 0;
+            state.pendingUploads = {};
+            $publishBtn.innerHTML = origHtml;
+            $dirtyBadge = document.getElementById("dirtyBadge");
+            updateDirtyUI();
+            $publishSuccessText.textContent = "Готово! Изменения отправлены на сайт (" + hh + ":" + mi + "). Страница обновится за 30–60 секунд.";
+            $publishSuccessBanner.hidden = false;
+            toast("Сохранено на сайт!");
+          })
+          .catch(function (err) {
+            $publishBtn.innerHTML = origHtml;
+            $dirtyBadge = document.getElementById("dirtyBadge");
+            updateDirtyUI();
+            showAppError(explainGhError(err));
+          });
+      }
+
+      // Events
+      $toggleTokenBtn.addEventListener("click", function () {
+        var isPwd = $tokenInput.type === "password";
+        $tokenInput.type = isPwd ? "text" : "password";
+        $toggleTokenBtn.textContent = isPwd ? "Скрыть" : "Показать";
+      });
+
+      $loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var tok = $tokenInput.value.trim();
+        if (!tok) return;
+        showLoginError("");
+        $loginSubmitBtn.disabled = true;
+        $loginSubmitBtn.textContent = "Проверяем ключ...";
+
+        state.token = tok;
+        state.demoMode = false;
+
+        loadCatalogFromGitHub()
+          .then(function () {
+            if ($rememberToken.checked) {
+              try { localStorage.setItem(TOKEN_KEY, tok); } catch (err) {}
+            } else {
+              try { localStorage.removeItem(TOKEN_KEY); } catch (err) {}
+            }
+            $loginSubmitBtn.disabled = false;
+            $loginSubmitBtn.textContent = "Войти в кабинет";
+            showApp();
+            toast("Каталог загружен");
+          })
+          .catch(function (err) {
+            state.token = "";
+            $loginSubmitBtn.disabled = false;
+            $loginSubmitBtn.textContent = "Войти в кабинет";
+            showLoginError(explainGhError(err));
+          });
+      });
+
+      $demoViewBtn.addEventListener("click", loadCatalogLocalDemo);
+      $enterKeyFromDemoBtn.addEventListener("click", showLogin);
+
+      $logoutBtn.addEventListener("click", function () {
+        if (state.dirtyCount > 0 && !confirm("Есть несохранённые правки. Всё равно выйти?")) return;
+        try { localStorage.removeItem(TOKEN_KEY); } catch (err) {}
+        state.token = "";
+        state.demoMode = false;
+        state.dirtyCount = 0;
+        $tokenInput.value = "";
+        showLogin();
+      });
+
+      $reloadBtn.addEventListener("click", function () {
+        if (state.dirtyCount > 0 && !confirm("Несохранённые правки будут сброшены. Обновить список с сайта?")) return;
+        if (state.demoMode) {
+          loadCatalogLocalDemo();
+          toast("Список обновлён");
+          return;
+        }
+        $reloadBtn.disabled = true;
+        showAppError("");
+        loadCatalogFromGitHub()
+          .then(function () {
+            $reloadBtn.disabled = false;
+            toast("Загружена свежая версия каталога");
+          })
+          .catch(function (err) {
+            $reloadBtn.disabled = false;
+            showAppError(explainGhError(err));
+          });
+      });
+
+      $publishBtn.addEventListener("click", publishToGitHub);
+      $addProductBtn.addEventListener("click", function () { openModal(null); });
+
+      $searchInput.addEventListener("input", function () {
+        state.search = $searchInput.value;
+        renderList();
+      });
+      $sectionFilter.addEventListener("change", function () {
+        state.section = $sectionFilter.value;
+        renderList();
+      });
+      $statusTabs.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-status]");
+        if (!btn) return;
+        state.statusFilter = btn.getAttribute("data-status");
+        Array.prototype.forEach.call($statusTabs.querySelectorAll(".pill-tab"), function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+        renderList();
+      });
+
+      $productList.addEventListener("click", function (e) {
+        var editBtn = e.target.closest("[data-edit]");
+        if (editBtn) {
+          var id = editBtn.getAttribute("data-edit");
+          var item = state.catalog.products.find(function (p) { return p.id === id; });
+          if (item) openModal(item);
+          return;
+        }
+        var hideBtn = e.target.closest("[data-toggle-hide]");
+        if (hideBtn) {
+          var hid = hideBtn.getAttribute("data-toggle-hide");
+          var target = state.catalog.products.find(function (p) { return p.id === hid; });
+          if (target) {
+            target.hidden = !target.hidden;
+            markDirty();
+            renderList();
+            toast(target.hidden ? "Товар скрыт с витрины" : "Товар снова виден на сайте");
+          }
+        }
+      });
+
+      $applySettingsBtn.addEventListener("click", function () {
+        var info = state.catalog.storeInfo || (state.catalog.storeInfo = {});
+        info.heroTitle = $setHeroTitle.value.trim();
+        info.heroEyebrow = $setHeroEyebrow.value.trim();
+        var phoneDisp = $setPhone.value.trim();
+        if (phoneDisp) {
+          info.phoneDisplay = phoneDisp;
+          var digits = phoneDisp.replace(/\D/g, "");
+          if (digits.length === 11 && digits[0] === "8") digits = "7" + digits.slice(1);
+          if (digits) {
+            info.phoneRaw = digits;
+            info.phoneHref = "tel:+" + digits;
+          }
+        }
+        info.hours = $setHours.value.trim();
+        if ($setWa.value.trim()) info.whatsappUrl = $setWa.value.trim();
+        if ($setTg.value.trim()) info.telegramUrl = $setTg.value.trim();
+        markDirty();
+        toast("Настройки применены — нажмите «Сохранить на сайт»");
+      });
+
+      $fPhotoInput.addEventListener("change", function () {
+        var file = $fPhotoInput.files && $fPhotoInput.files[0];
+        if (!file) return;
+        $fPhotoHint.textContent = "Сжимаем фото...";
+        compressImageFile(file)
+          .then(function (res) {
+            state.tempPhoto = res;
+            $fPhotoPreview.src = res.dataUrl;
+            $fPhotoHint.textContent = "Фото готово: " + res.width + "×" + res.height + " px (~" + res.kb + " КБ).";
+          })
+          .catch(function (err) {
+            $fPhotoHint.textContent = err.message;
+            toast(err.message);
+          });
+      });
+
+      $productForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        saveFormToState();
+      });
+
+      $saveAndPublishBtn.addEventListener("click", function () {
+        if (saveFormToState()) {
+          publishToGitHub();
+        }
+      });
+
+      $deleteItemBtn.addEventListener("click", function () {
+        if (!state.editingId) return;
+        var item = state.catalog.products.find(function (p) { return p.id === state.editingId; });
+        if (!item) return;
+        if (!confirm("Удалить товар «" + item.title + "» навсегда? Если товар просто закончился, удобнее его скрыть.")) return;
+        state.catalog.products = state.catalog.products.filter(function (p) { return p.id !== state.editingId; });
+        markDirty();
+        renderList();
+        closeModal();
+        toast("Товар удалён из списка");
+      });
+
+      $closeModalBtn.addEventListener("click", closeModal);
+      $cancelModalBtn.addEventListener("click", closeModal);
+      $editOverlay.addEventListener("click", function (e) { if (e.target === $editOverlay) closeModal(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && $editOverlay.classList.contains("is-open")) closeModal();
+      });
+
+      window.addEventListener("beforeunload", function (e) {
+        if (state.dirtyCount > 0) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+
+      // Авто-вход, если ключ уже сохранён на устройстве
+      (function autoLogin() {
+        var saved = "";
+        try { saved = localStorage.getItem(TOKEN_KEY) || ""; } catch (err) {}
+        if (saved) {
+          $tokenInput.value = saved;
+          state.token = saved;
+          $loginSubmitBtn.disabled = true;
+          $loginSubmitBtn.textContent = "Загружаем каталог...";
+          loadCatalogFromGitHub()
+            .then(function () {
+              $loginSubmitBtn.disabled = false;
+              $loginSubmitBtn.textContent = "Войти в кабинет";
+              showApp();
+            })
+            .catch(function (err) {
+              state.token = "";
+              $loginSubmitBtn.disabled = false;
+              $loginSubmitBtn.textContent = "Войти в кабинет";
+              showLoginError(explainGhError(err));
+            });
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
