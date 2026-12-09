@@ -98,6 +98,35 @@
   line-height: 1;
   flex-shrink: 0;
 }
+.gm-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #B9D7C5;
+  background: #EAF5EE;
+  color: var(--forest, #123D2D);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.gm-share-btn:hover {
+  background: #D9EFE2;
+  border-color: var(--primary, #1B6B4B);
+}
+.gm-share-btn:active {
+  transform: scale(0.97);
+}
+.gm-share-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+}
 .gm-img {
   width: 100%;
   max-height: 300px;
@@ -212,6 +241,9 @@
 .btn-tg { background: #229ED9; color: #fff; }
 .btn-outline { background: transparent; color: var(--ink, #172B1F); border-color: var(--line, #D7E7DC); }
 .btn-outline:hover { border-color: var(--primary, #2A7B4F); }
+.btn-share { background: #EAF5EE; color: var(--forest, #123D2D); border-color: #B9D7C5; }
+.btn-share:hover { background: #D9EFE2; border-color: var(--primary, #1B6B4B); }
+.btn-share svg { width: 16px; height: 16px; flex: 0 0 16px; }
 
 @media (max-width: 600px) {
   .g-overlay {

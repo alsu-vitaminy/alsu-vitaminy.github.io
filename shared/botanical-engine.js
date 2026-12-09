@@ -331,9 +331,103 @@
       box.querySelector(".gm-close").focus({ preventScroll: true });
     }
 
+    function buildProductShareUrl(product) {
+      var id = product && product.id ? String(product.id) : "";
+      var hash = id ? "#item=" + encodeURIComponent(id) : "";
+      try {
+        var loc = global.location;
+        if (loc && loc.origin && loc.origin !== "null" && /^https?:/i.test(loc.protocol || "")) {
+          return loc.origin + (loc.pathname || "/") + hash;
+        }
+      } catch (error) {
+        // Fallback to public GitHub Pages URL below.
+      }
+      return "https://alsu-vitaminy.github.io/" + hash;
+    }
+
+    function getItemIdFromUrl() {
+      var raw = "";
+      try {
+        var h = String(global.location.hash || "");
+        var match = h.match(/^#item=(.+)$/i);
+        if (match && match[1]) {
+          raw = decodeURIComponent(match[1]);
+        } else if (global.URLSearchParams && global.location.search) {
+          var q = new global.URLSearchParams(global.location.search).get("item");
+          if (q) raw = q;
+        }
+      } catch (error) {
+        raw = "";
+      }
+      if (!raw) return null;
+      return S.getProductById(raw) ? raw : null;
+    }
+
+    function setItemHashInUrl(id) {
+      try {
+        if (!id || !global.history || !global.history.replaceState) return;
+        var nextHash = "#item=" + encodeURIComponent(id);
+        if (global.location.hash !== nextHash) {
+          global.history.replaceState(null, "", (global.location.pathname || "/") + (global.location.search || "") + nextHash);
+        }
+      } catch (error) {
+        // Ignore history restrictions in sandboxed/file contexts.
+      }
+    }
+
+    function clearItemHashInUrl() {
+      try {
+        if (!global.history || !global.history.replaceState) return;
+        if (/^#item=/i.test(String(global.location.hash || ""))) {
+          global.history.replaceState(null, "", (global.location.pathname || "/") + (global.location.search || ""));
+        }
+      } catch (error) {
+        // Ignore history restrictions in sandboxed/file contexts.
+      }
+    }
+
+    function copyProductLink(url) {
+      S.copyOrPrompt(url, {
+        title: "Ссылка на товар",
+        hint: "Скопируйте прямую ссылку на этот товар и отправьте клиенту:",
+        onCopied: function () {
+          toast("Ссылка на товар скопирована");
+        }
+      });
+    }
+
+    function shareProduct(product) {
+      if (!product) return;
+      var url = buildProductShareUrl(product);
+      var shareText = product.title + (product.priceLabel ? " — " + product.priceLabel : "");
+      trackGoal("share_product", { id: product.id, title: product.title });
+      if (global.navigator && typeof global.navigator.share === "function") {
+        try {
+          var promise = global.navigator.share({
+            title: product.title,
+            text: shareText,
+            url: url
+          });
+          if (promise && typeof promise.catch === "function") {
+            promise.catch(function (err) {
+              if (err && err.name === "AbortError") return;
+              copyProductLink(url);
+            });
+          }
+          return;
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+        }
+      }
+      copyProductLink(url);
+    }
+
     function closeOverlay(overlay) {
       overlay.classList.remove("is-open");
       overlay.setAttribute("aria-hidden", "true");
+      if (overlay.id === "greenDetailOverlay") {
+        clearItemHashInUrl();
+      }
       if (overlay.id === "greenLegalOverlay" && legalTrigger) {
         var trigger = legalTrigger;
         legalTrigger = null;
@@ -343,16 +437,31 @@
       }
     }
 
-    function openDetail(id, refreshing) {
+    var SHARE_ICON_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<circle cx="18" cy="5" r="3"></circle>' +
+        '<circle cx="6" cy="12" r="3"></circle>' +
+        '<circle cx="18" cy="19" r="3"></circle>' +
+        '<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>' +
+        '<line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>' +
+      '</svg>';
+
+    function openDetail(id, refreshing, opts) {
       ensureModals();
       var p = S.getProductById(id);
       if (!p) return;
       if (!refreshing) trackGoal("open_product", { id: p.id, title: p.title });
+      if (!opts || !opts.skipHashUpdate) {
+        setItemHashInUrl(p.id);
+      }
       var qty = S.getQty(p.id);
       var waUrl = S.getProductWhatsAppUrl(p);
       var box = document.getElementById("greenDetailBox");
       box.innerHTML =
         '<div class="gm-head">' +
+          '<button type="button" class="gm-share-btn" id="gmShareHeadBtn" aria-label="Поделиться ссылкой на товар">' +
+            SHARE_ICON_SVG + '<span>Поделиться</span>' +
+          '</button>' +
           '<button type="button" class="gm-close" data-close="greenDetailOverlay" aria-label="Закрыть">×</button>' +
         '</div>' +
         '<img class="gm-img" src="' + esc(p.image) + '" alt="' + esc(p.title) + '" />' +
@@ -363,6 +472,7 @@
           '<a class="btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">Заказать в WhatsApp</a>' +
           '<a class="btn-tg" href="' + esc(S.getProductTelegramUrl(p)) + '" target="_blank" rel="noopener">Заказать в Telegram</a>' +
           '<button type="button" class="btn-cart-add" id="gmAddBtn">' + (qty ? 'В корзине: ' + qty + ' шт. (+ ещё 1)' : '+ Добавить в корзину') + '</button>' +
+          '<button type="button" class="btn-outline btn-share" id="gmShareBtn">' + SHARE_ICON_SVG + '<span>Поделиться ссылкой на товар</span></button>' +
           '<a class="btn-outline" href="' + esc(info.phoneHref || "tel:+79375280789") + '">Позвонить ' + esc(info.phoneDisplay || "+7 937 528-07-89") + '</a>' +
         '</div>';
 
@@ -370,9 +480,14 @@
         S.add(p.id);
         trackGoal("add_to_cart", { id: p.id });
         toast("Добавлено в корзину: " + p.title);
-        openDetail(p.id, true);
+        openDetail(p.id, true, { skipHashUpdate: true });
       };
-      document.getElementById("greenDetailOverlay").classList.add("is-open");
+      var handleShare = function () { shareProduct(p); };
+      document.getElementById("gmShareHeadBtn").onclick = handleShare;
+      document.getElementById("gmShareBtn").onclick = handleShare;
+      var detailOverlay = document.getElementById("greenDetailOverlay");
+      detailOverlay.classList.add("is-open");
+      detailOverlay.setAttribute("aria-hidden", "false");
     }
 
     function openCart() {
@@ -644,6 +759,24 @@
     renderGrid();
     updateCartBadges();
     mountBackToTop();
+
+    function syncProductFromUrl() {
+      var linkedId = getItemIdFromUrl();
+      if (linkedId) {
+        openDetail(linkedId, false, { skipHashUpdate: true });
+      } else {
+        var detailOverlay = document.getElementById("greenDetailOverlay");
+        if (detailOverlay && detailOverlay.classList.contains("is-open")) {
+          closeOverlay(detailOverlay);
+        }
+      }
+    }
+
+    var initialItemId = getItemIdFromUrl();
+    if (initialItemId) {
+      openDetail(initialItemId, false, { skipHashUpdate: true });
+    }
+    global.addEventListener("hashchange", syncProductFromUrl);
   }
 
   global.AlsuBotanical = {
